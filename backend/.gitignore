@@ -1,0 +1,4 @@
+test_smtp.py
+.env
+venv/
+.venv/
