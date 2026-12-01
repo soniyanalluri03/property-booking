@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="w-full xl:w-3/4 2xl:w-2/3 mx-auto px-6 bg-gray-900 py-10">
         <div className=" grid grid-cols-1 md:grid-cols-3 gap-8 ">
           <div>
-            <img src="./logo_footer.svg" alt="" className="w-35 mb-6" />
+            <img src="./logo_footer.png" alt="" className="w-35 mb-6" />
             <p className="text-sm">
               Discover and book your perfect stay — from budget-friendly rooms
               to luxury hotels, all in one place.

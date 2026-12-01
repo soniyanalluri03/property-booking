@@ -6,6 +6,7 @@ import {
   IoChevronBack,
   IoChevronForward,
 } from "react-icons/io5";
+import { FiUsers, FiArrowUpRight } from "react-icons/fi";
 import AmenityIcon from "./AmenityIcon";
 
 export default function HotelCard({ hotel }) {
@@ -30,7 +31,9 @@ export default function HotelCard({ hotel }) {
 
   const hasMultipleImages = galleryImages.length > 1;
 
-  // Reset carousel when the displayed property changes
+  const currentImage =
+    galleryImages[activeImageIndex] || previewImage;
+
   useEffect(() => {
     setActiveImageIndex(0);
   }, [hotel.id]);
@@ -38,16 +41,17 @@ export default function HotelCard({ hotel }) {
   const nextImage = (e) => {
     e.stopPropagation();
 
-    setActiveImageIndex((current) =>
-      (current + 1) % galleryImages.length
+    setActiveImageIndex(
+      (current) => (current + 1) % galleryImages.length
     );
   };
 
   const previousImage = (e) => {
     e.stopPropagation();
 
-    setActiveImageIndex((current) =>
-      (current - 1 + galleryImages.length) % galleryImages.length
+    setActiveImageIndex(
+      (current) =>
+        (current - 1 + galleryImages.length) % galleryImages.length
     );
   };
 
@@ -64,15 +68,11 @@ export default function HotelCard({ hotel }) {
 
     if (Math.abs(difference) < 40) return;
 
-    if (difference > 0) {
-      setActiveImageIndex((current) =>
-        (current + 1) % galleryImages.length
-      );
-    } else {
-      setActiveImageIndex((current) =>
-        (current - 1 + galleryImages.length) % galleryImages.length
-      );
-    }
+    setActiveImageIndex((current) =>
+      difference > 0
+        ? (current + 1) % galleryImages.length
+        : (current - 1 + galleryImages.length) % galleryImages.length
+    );
   };
 
   const amenities = hotel.amenities || [];
@@ -84,7 +84,10 @@ export default function HotelCard({ hotel }) {
   );
 
   const propertyType = String(
-    hotel.propertyType || hotel.property_type || hotel.type || ""
+    hotel.propertyType ||
+      hotel.property_type ||
+      hotel.type ||
+      ""
   )
     .trim()
     .toLowerCase()
@@ -144,145 +147,269 @@ export default function HotelCard({ hotel }) {
     });
   };
 
-  return (
+  const rating = Number(hotel.guestRating || 0);
+
+ 
+return (
+  <article
+    onClick={navigateToProperty}
+    className="group w-full bg-white rounded-2xl
+      overflow-hidden cursor-pointer
+      border border-[#E5ECF5]
+      shadow-[0_2px_12px_rgba(32,36,76,0.04)]
+      hover:shadow-[0_8px_24px_rgba(32,36,76,0.10)]
+      hover:border-[#C8DDF3]
+      transition-all duration-300"
+  >
+
+    {/* PROPERTY IMAGE */}
     <div
-      onClick={navigateToProperty}
-      className="bg-white shadow-md rounded-xl overflow-hidden hover:shadow-lg hover:scale-[1.02] transition duration-300 cursor-pointer"
+      className="relative w-full h-52 sm:h-56
+        overflow-hidden bg-[#EDF3FA]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
-      {/* IMAGE CAROUSEL */}
-      <div
-        className="relative w-full h-56 sm:h-64 overflow-hidden"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <img
-          src={
-            galleryImages[activeImageIndex] || previewImage
-          }
-          alt={`${hotel.name} - Image ${activeImageIndex + 1}`}
-          draggable="false"
-          className="w-full h-full object-cover select-none transition-opacity duration-300"
-        />
+      <img
+        src={currentImage}
+        alt={hotel.name || "StayLuxe property"}
+        draggable="false"
+        className="w-full h-full object-cover
+          select-none transition-transform duration-500
+          group-hover:scale-[1.025]"
+      />
 
-        {/* Previous Image */}
-        {hasMultipleImages && (
-          <>
-            <button
-              type="button"
-              onClick={previousImage}
-              aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#20244c]/70 hover:bg-[#20244c] text-white flex items-center justify-center shadow-md transition"
-            >
-              <IoChevronBack size={22} />
-            </button>
+      {/* Subtle image overlay */}
+      <div className="absolute inset-0
+        bg-gradient-to-t from-[#20244c]/25
+        via-transparent to-[#20244c]/5
+        pointer-events-none"
+      />
 
-            {/* Next Image */}
-            <button
-              type="button"
-              onClick={nextImage}
-              aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#20244c]/70 hover:bg-[#20244c] text-white flex items-center justify-center shadow-md transition"
-            >
-              <IoChevronForward size={22} />
-            </button>
+      {/* PROPERTY TYPE */}
+      <div className="absolute top-3 left-3">
+        <span className="inline-flex items-center gap-1.5
+          bg-white/95 backdrop-blur-md
+          px-3 py-1.5 rounded-lg
+          text-[#20244c] text-[11px]
+          font-semibold shadow-sm capitalize">
 
-            {/* Image Counter */}
-            <div className="absolute bottom-3 right-3 bg-[#20244c]/85 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
-              {activeImageIndex + 1}/{galleryImages.length}
-            </div>
-          </>
-        )}
+          <span className="w-1.5 h-1.5 rounded-full bg-[#078BDA]" />
+
+          {String(hotel.type || propertyType).replace(/_/g, " ")}
+        </span>
       </div>
 
-      {/* PROPERTY DETAILS */}
-      <div className="p-4 flex flex-col gap-3">
-        <div>
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="text-lg sm:text-xl font-semibold text-gray-800">
-              {hotel.name}
-            </h3>
+      {/* DISCOUNT */}
+      {discount > 0 && (
+        <div className="absolute top-3 right-3">
+          <span className="bg-[#F5CC00] text-[#20244c]
+            text-[11px] font-bold
+            px-3 py-1.5 rounded-lg shadow-sm">
+            {discount}% OFF
+          </span>
+        </div>
+      )}
 
-            <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#20244c]">
-              {hotel.type}
-            </span>
+      {/* IMAGE NAVIGATION */}
+      {hasMultipleImages && (
+        <>
+          <button
+            type="button"
+            onClick={previousImage}
+            aria-label="Previous image"
+            className="absolute left-3 top-1/2
+              -translate-y-1/2 w-8 h-8
+              rounded-full bg-white/90
+              text-[#20244c] flex items-center
+              justify-center shadow-sm
+              hover:bg-[#20244c] hover:text-white
+              transition-all"
+          >
+            <IoChevronBack size={18} />
+          </button>
+
+          <button
+            type="button"
+            onClick={nextImage}
+            aria-label="Next image"
+            className="absolute right-3 top-1/2
+              -translate-y-1/2 w-8 h-8
+              rounded-full bg-white/90
+              text-[#20244c] flex items-center
+              justify-center shadow-sm
+              hover:bg-[#20244c] hover:text-white
+              transition-all"
+          >
+            <IoChevronForward size={18} />
+          </button>
+
+          {/* IMAGE COUNTER */}
+          <div className="absolute bottom-3 right-3
+            bg-[#20244c]/75 backdrop-blur-md
+            text-white text-[10px] font-medium
+            px-2.5 py-1 rounded-md">
+            {activeImageIndex + 1}/{galleryImages.length}
           </div>
-
-          <div className="text-sm text-gray-500 flex items-center gap-1 mt-1">
-            <IoLocationOutline size={16} />
-            <p>
-              {hotel.area}, {hotel.city}
-            </p>
-          </div>
-        </div>
-
-        {/* AMENITIES */}
-        <div className="flex flex-wrap gap-2">
-          {visibleAmenities.map((a) => (
-            <span
-              key={a}
-              className="text-xs px-3 py-1 bg-blue-100 text-gray-700 rounded-full border border-blue-200 flex items-center gap-2"
-            >
-              <AmenityIcon amenity={a} size={16} />
-              <span>{a}</span>
-            </span>
-          ))}
-
-          {remainingCount > 0 && (
-            <span className="text-xs px-1 py-1 text-gray-700">
-              +{remainingCount} more
-            </span>
-          )}
-        </div>
-
-        {/* PRICE */}
-        <div>
-          <p className="font-bold text-base sm:text-xl text-black">
-            ₹{price.toLocaleString("en-IN")}
-
-            {originalPrice > price && (
-              <span className="text-sm text-gray-500 ml-2 line-through">
-                ₹{originalPrice.toLocaleString("en-IN")}
-              </span>
-            )}
-
-            {discount > 0 && (
-              <span className="text-sm ml-2 text-secondary">
-                {discount}% off
-              </span>
-            )}
-          </p>
-
-          <p className="text-xs text-gray-600">
-            {propertyType === "resort"
-              ? `From ${cheapestRoom?.name || "room"} · per room per night`
-              : "Base price · per night"}
-          </p>
-
-          {propertyType !== "function_hall" &&
-            hotel.minGuests &&
-            hotel.maxGuests && (
-              <p className="text-xs text-gray-500 mt-1">
-                Guest limit: {hotel.minGuests}–{hotel.maxGuests}
-              </p>
-            )}
-
-          {propertyType === "function_hall" &&
-            hotel.maxCapacity && (
-              <p className="text-xs text-gray-500 mt-1">
-                Capacity: up to {hotel.maxCapacity} guests
-              </p>
-            )}
-        </div>
-
-        {/* RATINGS */}
-        <div className="w-full flex items-center gap-2 text-gray-600 text-xs mt-1">
-          <p className="text-white text-center px-1 rounded-md text-sm bg-primary">
-            {Number(hotel.guestRating || 0).toFixed(1)} ★
-          </p>
-
-          <p>({hotel.reviewsCount || 0} reviews)</p>
-        </div>
-      </div>
+        </>
+      )}
     </div>
-  );
+
+    {/* PROPERTY DETAILS */}
+    <div className="p-4 flex flex-col gap-3">
+
+      {/* NAME AND LOCATION */}
+      <div>
+        <div className="flex items-center justify-between gap-2">
+
+          <h3 className="text-[16px] sm:text-[17px]
+            font-bold text-[#20244c]
+            leading-snug truncate
+            group-hover:text-[#078BDA]
+            transition-colors">
+            {hotel.name}
+          </h3>
+
+          <FiArrowUpRight
+            className="shrink-0 text-[#A4B0C0]
+              group-hover:text-[#078BDA]
+              transition-colors"
+          />
+
+        </div>
+
+        <div className="flex items-center gap-1.5 mt-1.5
+          text-[12px] text-[#8290A5]">
+
+          <IoLocationOutline
+            size={15}
+            className="text-[#078BDA] shrink-0"
+          />
+
+          <span className="truncate">
+            {hotel.area}, {hotel.city}
+          </span>
+
+        </div>
+      </div>
+
+      {/* AMENITIES */}
+   
+{amenities.length > 0 && (
+  <div className="flex items-center gap-2 overflow-hidden">
+    {visibleAmenities.map((a) => (
+      <span
+        key={a}
+        className="inline-flex shrink-0 items-center gap-1.5
+          px-2.5 py-1.5 rounded-full
+          bg-[#F4F7FB]
+          text-[#53647D] text-[10px]
+          font-medium"
+      >
+        <span className="text-[#078BDA]">
+          <AmenityIcon amenity={a} size={13} />
+        </span>
+        {a}
+      </span>
+    ))}
+
+    {remainingCount > 0 && (
+      <span className="shrink-0 text-[10px]
+        font-semibold text-[#078BDA]">
+        +{remainingCount} more
+      </span>
+    )}
+  </div>
+)}
+      {/* SOFT DIVIDER */}
+      <div className="border-t border-[#EDF1F7]" />
+
+      {/* PRICE AND RATING */}
+
+<div className="flex items-end justify-between gap-2 pt-3
+  border-t border-[#EAEFF5]">
+
+  {/* PRICE */}
+  <div className="min-w-0">
+    <p className="text-[10px] font-medium text-[#8995A7] mb-1">
+      Starting price
+    </p>
+
+    <div className="flex items-baseline gap-1.5 flex-wrap">
+      <span className="text-[21px] font-extrabold
+        tracking-tight text-[#20244c]">
+        ₹{price.toLocaleString("en-IN")}
+      </span>
+
+      {originalPrice > price && (
+        <span className="text-[11px] text-[#A2ACB9] line-through">
+          ₹{originalPrice.toLocaleString("en-IN")}
+        </span>
+      )}
+    </div>
+
+    <p className="text-[10px] text-[#8995A7] mt-0.5">
+      {propertyType === "resort"
+        ? "Per room / night"
+        : "Base price"}
+    </p>
+  </div>
+
+  {/* RATING */}
+  <div className="flex flex-col items-end gap-1 shrink-0">
+    <div className="flex items-center gap-1.5
+      bg-[#20244c] px-3 py-2 rounded-xl">
+
+      <span className="text-[#F5CC00] text-sm">★</span>
+
+      <span className="text-white text-xs font-bold">
+        {rating.toFixed(1)}
+      </span>
+    </div>
+
+    <span className="text-[10px] text-[#8995A7]">
+      {hotel.reviewsCount || 0} reviews
+    </span>
+  </div>
+</div>
+
+{/* GUEST INFORMATION */}
+{propertyType !== "function_hall" &&
+  hotel.minGuests &&
+  hotel.maxGuests && (
+    <div className="flex items-center gap-2
+      bg-[#F5F8FC] rounded-lg px-3 py-2
+      text-[11px] text-[#65758B]">
+
+      <FiUsers className="text-[#078BDA]" size={14} />
+
+      <span>
+        Accommodates{" "}
+        <strong className="text-[#20244c] font-semibold">
+          {hotel.minGuests}–{hotel.maxGuests} guests
+        </strong>
+      </span>
+    </div>
+  )}
+
+{propertyType === "function_hall" &&
+  hotel.maxCapacity && (
+    <div className="flex items-center gap-2
+      bg-[#F5F8FC] rounded-lg px-3 py-2
+      text-[11px] text-[#65758B]">
+
+      <FiUsers className="text-[#078BDA]" size={14} />
+
+      <span>
+        Capacity:{" "}
+        <strong className="text-[#20244c] font-semibold">
+          Up to {hotel.maxCapacity} guests
+        </strong>
+      </span>
+    </div>
+  )}
+
+    </div>
+  </article>
+);
+
 }

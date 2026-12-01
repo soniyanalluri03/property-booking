@@ -12,6 +12,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import { RiArrowDownWideFill } from "react-icons/ri";
+import { VscLocation } from "react-icons/vsc";
 import.meta.env.VITE_GEOCODE_MAPS_API_KEY;
 
 const DEFAULT_LOCATION = {
@@ -361,7 +362,7 @@ export default function LocationSelector({
         onClick={handleOpen}
         className="group flex items-center gap-1 cursor-pointer text-sm md:text-base font-medium text-primary transition-all duration-300 hover:text-secondary"
       >
-        <FaMapMarkerAlt className="text-[#20244c]" />
+        <VscLocation className="text-[#20244c]" />
 
         <span>{selected?.name || selected?.city || "Select location"}</span>
 

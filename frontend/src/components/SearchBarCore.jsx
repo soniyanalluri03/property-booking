@@ -696,7 +696,7 @@ export default function SearchBarCore({ onSearch, value }) {
         {/* SEARCH BUTTON */}
         <button
           onClick={handleSearch}
-          className="w-full lg:w-auto bg-[#20244c] text-white px-4 py-3 lg:mr-1 mt-2 lg:mt-0 rounded-xl hover:bg-[#fc7303] duration-300 cursor-pointer flex items-center justify-center gap-2 text-md font-medium"
+          className="w-full lg:w-auto bg-[#078BDA] hover:bg-[#20244c] text-white px-4 py-3 lg:mr-1 mt-2 lg:mt-0 rounded-xl duration-300 cursor-pointer flex items-center justify-center gap-2 text-md font-medium"
         >
           <FiSearch className="text-xl" /> Search
         </button>
