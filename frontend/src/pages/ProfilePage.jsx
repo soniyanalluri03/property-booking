@@ -1,15 +1,22 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import {
-  FaCalendarCheck,
   FaCheckCircle,
   FaEnvelope,
-  FaHotel,
   FaPhoneAlt,
   FaUser,
   FaPen,
+  FaCalendarCheck,
+  FaHotel,
 } from "react-icons/fa";
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiShield,
+  FiMail,
+  FiX,
+} from "react-icons/fi";
 import Loader from "../components/Loader";
 
 import {
@@ -27,20 +34,23 @@ export default function ProfilePage() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const [savingName, setSavingName] = useState(false);
   const [nameMessage, setNameMessage] = useState("");
+
+  const [editingEmail, setEditingEmail] = useState(false);
+  const [emailInput, setEmailInput] = useState("");
+  const [savingEmail, setSavingEmail] = useState(false);
+  const [emailMessage, setEmailMessage] = useState("");
+
   const [verificationOpen, setVerificationOpen] = useState(false);
   const [otp, setOtp] = useState("");
   const [verificationMessage, setVerificationMessage] = useState("");
   const [sendingVerification, setSendingVerification] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
   const [resendSeconds, setResendSeconds] = useState(0);
-  const [editingEmail, setEditingEmail] = useState(false);
-  const [emailInput, setEmailInput] = useState("");
-  const [savingEmail, setSavingEmail] = useState(false);
-  const [emailMessage, setEmailMessage] = useState("");
 
   useEffect(() => {
     const token = localStorage.getItem("access_token");
@@ -69,10 +79,6 @@ export default function ProfilePage() {
           email_verified: verified,
         };
 
-        // await updateCurrentUser({
-        //   email_verified: verified,
-        // });
-
         setUser(updatedUser);
         setNameInput(updatedUser.name || "");
       } catch (err) {
@@ -94,6 +100,53 @@ export default function ProfilePage() {
 
     return () => clearInterval(timer);
   }, [resendSeconds]);
+
+  const handleEditName = () => {
+    setNameInput(user?.name || "");
+    setNameMessage("");
+    setEditingName(true);
+  };
+
+  const handleCancelName = () => {
+    setNameInput(user?.name || "");
+    setNameMessage("");
+    setEditingName(false);
+  };
+
+  const handleSaveName = async () => {
+    const name = nameInput.trim();
+
+    if (!name) {
+      setNameMessage("Name cannot be empty.");
+      return;
+    }
+
+    try {
+      setSavingName(true);
+      setNameMessage("");
+
+      const updatedUser = await updateCurrentUser({ name });
+
+      setUser((currentUser) => ({
+        ...currentUser,
+        ...updatedUser,
+      }));
+
+      setNameInput(updatedUser.name || "");
+      setEditingName(false);
+      setNameMessage("Name updated successfully.");
+    } catch (err) {
+      setNameMessage(getApiError(err, "Unable to update name"));
+    } finally {
+      setSavingName(false);
+    }
+  };
+
+  const handleEditEmail = () => {
+    setEmailInput(user?.email || "");
+    setEmailMessage("");
+    setEditingEmail(true);
+  };
 
   const handleAddEmail = async () => {
     const email = emailInput.trim().toLowerCase();
@@ -126,11 +179,6 @@ export default function ProfilePage() {
     }
   };
 
-  const handleEditEmail = () => {
-    setEmailInput(user?.email || "");
-    setEmailMessage("");
-    setEditingEmail(true);
-  };
   const handleSendVerification = async () => {
     if (!user?.email) {
       handleEditEmail();
@@ -164,7 +212,7 @@ export default function ProfilePage() {
       }
 
       setVerificationMessage(
-        getApiError(err, "Unable to send verification code"),
+        getApiError(err, "Unable to send verification code")
       );
     } finally {
       setSendingVerification(false);
@@ -198,178 +246,201 @@ export default function ProfilePage() {
     }
   };
 
-  const handleEditName = () => {
-    setNameInput(user?.name || "");
-    setNameMessage("");
-    setEditingName(true);
+  const closeVerification = () => {
+    setVerificationOpen(false);
+    setVerificationMessage("");
+    setOtp("");
   };
-
-  const handleCancelName = () => {
-    setNameInput(user?.name || "");
-    setNameMessage("");
-    setEditingName(false);
-  };
-
-  const handleSaveName = async () => {
-    const name = nameInput.trim();
-
-    if (!name) {
-      setNameMessage("Name cannot be empty.");
-      return;
-    }
-
-    try {
-      setSavingName(true);
-      setNameMessage("");
-
-      const updatedUser = await updateCurrentUser({
-        name,
-      });
-
-      setUser(updatedUser);
-      setNameInput(updatedUser.name || "");
-      setEditingName(false);
-      setNameMessage("Name updated successfully.");
-    } catch (err) {
-      setNameMessage(getApiError(err, "Unable to update name"));
-    } finally {
-      setSavingName(false);
-    }
-  };
-
-  // -------------------------------------------------------
-  // LOADING
-  // -------------------------------------------------------
 
   if (loading) {
     return <Loader text="Loading profile..." />;
   }
 
-  // -------------------------------------------------------
-  // NOT LOGGED IN
-  // -------------------------------------------------------
-
   if (!user) {
     return (
-      <div className="min-h-[70vh] pt-28 flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white border border-gray-200 rounded-2xl shadow-sm p-8 text-center">
-          <FaUser className="mx-auto text-5xl text-gray-300 mb-4" />
+      <div className="min-h-[75vh] bg-[#F7FAFE] flex items-center justify-center px-4 pt-28">
+        <div className="max-w-md w-full rounded-2xl bg-white border border-slate-200 p-8 text-center shadow-sm">
+          <div className="w-14 h-14 mx-auto rounded-full bg-[#EFF6FF] text-[#2685E8] flex items-center justify-center text-xl">
+            <FaUser />
+          </div>
 
-          <h2 className="text-xl font-bold text-[#20244c]">Login Required</h2>
-          <p className="mt-2 text-sm text-gray-500">
-            {error || "Please login to view your profile."}
+          <h2 className="mt-5 text-2xl font-serif text-[#142B50]">
+            Welcome to StayLuxe
+          </h2>
+
+          <p className="mt-3 text-sm leading-6 text-slate-500">
+            {error || "Please log in to view and manage your profile."}
           </p>
+
           <button
             onClick={() => navigate("/login")}
-            className="mt-6 bg-[#20244c] text-white px-6 py-2.5 rounded-lg font-medium hover:bg-[#004b91] transition cursor-pointer"
+            className="mt-6 rounded-lg bg-[#142B50] px-7 py-3 text-sm font-semibold text-white hover:bg-[#2685E8] transition"
           >
-            Login
+            Login to Continue
           </button>
         </div>
       </div>
     );
   }
+
   const initial = user.name?.charAt(0)?.toUpperCase() || "U";
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] pt-28 pb-14">
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 ">
-        {/* PAGE HEADING */}
+    <div className="min-h-screen bg-[#F7FAFE] pt-24 sm:pt-28 pb-16">
 
-        <div className="mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#fc7303]">
-            My Account
-          </p>
-
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
-            My Profile
-          </h1>
-
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-500 sm:text-base">
-            Manage your personal information, account security, and TripAlt
-            bookings.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] xl:gap-8">
-          {/* =================================================
-              LEFT PROFILE CARD
-          ================================================= */}
-
-          <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-[0_8px_30px_rgba(32,36,76,0.07)] transition-shadow duration-300 hover:shadow-[0_12px_36px_rgba(32,36,76,0.12)]">
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#20244c] via-[#292f60] to-[#151832] px-6 py-9 text-center">
-              <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-4 border-white/70 bg-white shadow-xl ring-4 ring-[#fc7303]/25">
-                <span className="text-4xl font-bold text-[#20244c]">
-                  {initial}
-                </span>
+      {/* COMPACT PAGE HEADER */}
+      <section className="bg-white border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10 bg-secondary">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+            <div >
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+                <span className="w-6 h-px bg-[#2685E8]" />
+                StayLuxe Account
               </div>
 
-              <h2 className="mt-4 text-xl font-bold text-white">{user.name}</h2>
+              <h1 className="mt-3 text-3xl sm:text-4xl font-serif text-primary">
+                My Profile
+              </h1>
 
-              <p className="mt-1 text-sm text-blue-100 break-all">
-                {user.email || user.phone || ""}
+              <p className="mt-2 text-sm text-slate-500">
+                Manage your personal details and account information.
               </p>
             </div>
 
-            <div className="p-5">
-              <div className="flex items-center justify-between py-3 border-b border-gray-100">
-                <span className="text-sm text-gray-500">Account</span>
-
-                <span
-                  className={`text-sm font-semibold ${
-                    user.is_active ? "text-green-600" : "text-red-600"
-                  }`}
-                >
-                  {user.is_active ? "Active" : "Inactive"}
-                </span>
+            <div className="flex items-center gap-3 rounded-xl bg-[#EFF6FF] px-4 py-3 w-fit">
+              <div className="w-9 h-9 rounded-full bg-[#142B50] text-white flex items-center justify-center font-semibold">
+                {initial}
               </div>
-
-              <div className="flex items-center justify-between gap-3 border-b border-gray-100 py-3">
-                <span className="text-sm text-gray-500">Email</span>
-
-                {!user.email ? (
-                  <button
-                    type="button"
-                    onClick={handleEditEmail}
-                    className="text-sm font-semibold text-orange-500 hover:text-orange-600"
-                  >
-                    Add Email
-                  </button>
-                ) : user.email_verified ? (
-                  <span className="flex items-center gap-1 text-sm font-semibold text-green-600">
-                    <FaCheckCircle />
-                    Verified
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleSendVerification}
-                    disabled={sendingVerification}
-                    className="text-sm font-semibold text-orange-500 hover:text-orange-600 disabled:opacity-50"
-                  >
-                    {sendingVerification ? "Sending..." : "Verify Email"}
-                  </button>
-                )}
+              <div>
+                <p className="text-sm font-semibold text-[#142B50]">
+                  {user.name || "StayLuxe Member"}
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  {user.is_active ? "Active account" : "Inactive account"}
+                </p>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* =================================================
-              RIGHT CONTENT
-          ================================================= */}
+      {/* MAIN PROFILE CONTENT */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-9 sm:py-12">
 
-          <div className="space-y-6">
-            {/* ACCOUNT DETAILS */}
+        <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
 
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_6px_24px_rgba(32,36,76,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(32,36,76,0.09)] sm:p-7">
-              <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          {/* LEFT PROFILE CARD */}
+          <aside className="space-y-5">
+
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <div className="bg-[#EFF6FF] px-6 py-8 text-center">
+                <div className="w-20 h-20 mx-auto rounded-full bg-[#142B50] border-4 border-white shadow-md flex items-center justify-center">
+                  <span className="text-3xl font-serif text-white">
+                    {initial}
+                  </span>
+                </div>
+
+                <h2 className="mt-4 text-xl font-serif text-[#142B50]">
+                  {user.name || "StayLuxe Member"}
+                </h2>
+
+                <p className="mt-1.5 text-sm text-slate-500 break-all">
+                  {user.email || user.phone || "Welcome to StayLuxe"}
+                </p>
+
+                <span className={`inline-flex items-center gap-2 mt-4 rounded-full px-3 py-1.5 text-xs font-semibold ${
+                  user.is_active
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-red-50 text-red-600"
+                }`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${
+                    user.is_active ? "bg-emerald-500" : "bg-red-500"
+                  }`} />
+                  {user.is_active ? "Active Account" : "Inactive Account"}
+                </span>
+              </div>
+
+              <div className="p-5">
+                <div className="flex items-center justify-between py-3 border-b border-slate-100">
+                  <span className="text-sm text-slate-500">Account</span>
+                  <span className={`text-sm font-semibold ${
+                    user.is_active ? "text-emerald-600" : "text-red-500"
+                  }`}>
+                    {user.is_active ? "Active" : "Inactive"}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 py-3">
+                  <span className="text-sm text-slate-500">Email</span>
+
+                  {!user.email ? (
+                    <span className="text-xs text-slate-400">Not added</span>
+                  ) : user.email_verified ? (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
+                      <FaCheckCircle />
+                      Verified
+                    </span>
+                  ) : (
+                    <span className="text-xs font-semibold text-amber-600">
+                      Pending
+                    </span>
+                  )}
+                </div>
+
+                {!user.email || !user.email_verified ? (
+                  <button
+                    type="button"
+                    onClick={user.email ? handleSendVerification : handleEditEmail}
+                    disabled={sendingVerification}
+                    className="mt-3 w-full rounded-lg bg-[#142B50] px-4 py-3 text-sm font-semibold text-white hover:bg-[#2685E8] transition disabled:opacity-50"
+                  >
+                    {!user.email
+                      ? "Add Email Address"
+                      : sendingVerification
+                        ? "Sending..."
+                        : "Verify Email"}
+                  </button>
+                ) : (
+                  <div className="mt-3 rounded-lg bg-emerald-50 px-3 py-3 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                    <FiShield />
+                    Email successfully verified
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#EFF6FF] border border-blue-100 p-5">
+              <div className="flex items-start gap-3">
+                <FiShield className="text-xl text-[#2685E8] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xl font-bold text-[#20244c]">
+                  <h3 className="text-sm font-semibold text-[#142B50]">
+                    Keep your details updated
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-500">
+                    Make sure your contact information is correct for
+                    important booking updates.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </aside>
+
+          {/* RIGHT PERSONAL INFORMATION */}
+          <main className="space-y-6">
+
+            <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7">
+
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-slate-100">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2685E8]">
+                    Account Details
+                  </p>
+                  <h2 className="mt-2 text-2xl font-serif text-[#142B50]">
                     Personal Information
                   </h2>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    Your account details registered with TripAlt.
+                  <p className="mt-1.5 text-sm text-slate-500">
+                    Your registered account information.
                   </p>
                 </div>
 
@@ -377,92 +448,109 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     onClick={handleEditName}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#fc7303]/50 hover:bg-orange-50/50"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#2685E8] hover:text-[#142B50] transition"
                   >
                     <FaPen className="text-xs" />
-                    Edit Profile
+                    Edit Name
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:border-slate-300 hover:shadow-sm">
-                  <div className="mb-2 flex items-center gap-2 text-sm text-gray-500">
-                    <span className="text-[#20244c]">
-                      <FaUser />
-                    </span>
+              <div className="divide-y divide-slate-100">
+
+                {/* NAME */}
+                <div className="py-5">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <FaUser className="text-[#2685E8]" />
                     Full Name
                   </div>
 
                   {!editingName ? (
-                    <p className="font-semibold text-gray-900 break-words">
-                      {user.name}
+                    <p className="mt-2.5 text-sm font-semibold text-[#142B50]">
+                      {user.name || "Not added"}
                     </p>
                   ) : (
-                    <div>
+                    <div className="mt-3 max-w-lg">
                       <input
                         type="text"
                         value={nameInput}
                         onChange={(e) => setNameInput(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-[#20244c] outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-orange-50/30 focus:ring-2 focus:ring-[#fc7303]/10"
                         placeholder="Enter your name"
+                        className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2685E8] focus:ring-2 focus:ring-blue-100"
                       />
+
+                      <div className="flex gap-2 mt-3">
+                        <button
+                          type="button"
+                          onClick={handleSaveName}
+                          disabled={savingName}
+                          className="rounded-lg bg-[#142B50] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2685E8] disabled:opacity-50"
+                        >
+                          {savingName ? "Saving..." : "Save Changes"}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleCancelName}
+                          disabled={savingName}
+                          className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+                        >
+                          Cancel
+                        </button>
+                      </div>
                     </div>
                   )}
 
                   {nameMessage && (
-                    <p
-                      className={`mt-2 text-sm ${
-                        nameMessage.includes("successfully")
-                          ? "text-green-600"
-                          : "text-red-600"
-                      }`}
-                    >
+                    <p className={`mt-2 text-xs ${
+                      nameMessage.includes("successfully")
+                        ? "text-emerald-600"
+                        : "text-red-500"
+                    }`}>
                       {nameMessage}
                     </p>
                   )}
                 </div>
 
-                <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <span className="text-[#20244c]">
-                        <FaEnvelope />
-                      </span>
+                {/* EMAIL */}
+                <div className="py-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <FaEnvelope className="text-[#2685E8]" />
                       Email Address
                     </div>
 
-                    {!editingEmail && user.email && user.email_verified && (
+                    {!editingEmail && user.email && (
                       <button
                         type="button"
                         onClick={handleEditEmail}
-                        className="flex items-center gap-1 text-sm font-semibold text-[#20244c] hover:text-[#fc7303]"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2685E8] hover:text-[#142B50]"
                       >
-                        <FaPen className="text-xs" />
+                        <FaPen />
                         Edit
                       </button>
                     )}
                   </div>
 
                   {editingEmail ? (
-                    <div className="space-y-3">
+                    <div className="mt-3 max-w-lg space-y-3">
                       <input
                         type="email"
                         value={emailInput}
                         onChange={(e) => setEmailInput(e.target.value)}
                         placeholder="Enter your email address"
                         disabled={savingEmail}
-                        className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#fc7303] focus:ring-2 focus:ring-[#fc7303]/10"
+                        className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2685E8] focus:ring-2 focus:ring-blue-100"
                       />
 
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={handleAddEmail}
                           disabled={savingEmail || !emailInput.trim()}
-                          className="rounded-lg bg-[#20244c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#fc7303] disabled:opacity-50"
+                          className="rounded-lg bg-[#142B50] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2685E8] disabled:opacity-50"
                         >
-                          {savingEmail ? "Saving..." : "Save"}
+                          {savingEmail ? "Saving..." : "Save Email"}
                         </button>
 
                         <button
@@ -473,245 +561,275 @@ export default function ProfilePage() {
                             setEmailMessage("");
                           }}
                           disabled={savingEmail}
-                          className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                          className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50"
                         >
                           Cancel
                         </button>
                       </div>
                     </div>
                   ) : (
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="break-all font-semibold text-gray-900">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-3">
+                      <p className="text-sm font-semibold text-[#142B50] break-all">
                         {user.email || "Not added"}
                       </p>
 
-                      {!user.email ? (
+                      {user.email && (
+                        <span className={`inline-flex items-center gap-1 text-xs font-semibold ${
+                          user.email_verified
+                            ? "text-emerald-600"
+                            : "text-amber-600"
+                        }`}>
+                          {user.email_verified && <FaCheckCircle />}
+                          {user.email_verified ? "Verified" : "Not verified"}
+                        </span>
+                      )}
+
+                      {!user.email && (
                         <button
                           type="button"
                           onClick={handleEditEmail}
-                          className="text-sm font-semibold text-orange-500 hover:text-orange-600"
+                          className="text-xs font-semibold text-[#2685E8]"
                         >
                           Add Email
-                        </button>
-                      ) : user.email_verified ? (
-                        <span className="flex items-center gap-1 text-sm font-semibold text-green-600">
-                          <FaCheckCircle />
-                          Verified
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={handleSendVerification}
-                          disabled={sendingVerification}
-                          className="text-sm font-semibold text-orange-500 hover:text-orange-600 disabled:opacity-50"
-                        >
-                          {sendingVerification ? "Sending..." : "Verify Email"}
                         </button>
                       )}
                     </div>
                   )}
 
                   {emailMessage && (
-                    <p
-                      className={`mt-2 text-sm ${
-                        emailMessage.includes("successfully")
-                          ? "text-green-600"
-                          : "text-red-600"
-                      }`}
-                    >
+                    <p className={`mt-2 text-xs ${
+                      emailMessage.includes("successfully")
+                        ? "text-emerald-600"
+                        : "text-red-500"
+                    }`}>
                       {emailMessage}
                     </p>
                   )}
+
+                  {user.email && !user.email_verified && !editingEmail && (
+                    <button
+                      type="button"
+                      onClick={handleSendVerification}
+                      disabled={sendingVerification}
+                      className="mt-2 text-xs font-semibold text-[#2685E8] hover:text-[#142B50] disabled:opacity-50"
+                    >
+                      {sendingVerification ? "Sending..." : "Verify your email"}
+                    </button>
+                  )}
                 </div>
 
-                <ProfileField
+                <ProfileDetail
                   icon={<FaPhoneAlt />}
                   label="Phone Number"
                   value={user.phone || "Not added"}
                 />
 
-                <ProfileField
-                  icon={<FaCheckCircle />}
+                <ProfileDetail
+                  icon={<FiShield />}
                   label="Account Status"
                   value={user.is_active ? "Active" : "Inactive"}
                 />
+
               </div>
+            </section>
 
-              {/* SAVE AND CANCEL - BELOW PERSONAL INFORMATION */}
-              {editingName && (
-                <div className="mt-6 flex flex-col gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm text-slate-500">
-                    Save your changes to update your profile.
-                  </p>
-
-                  <div className="flex justify-end gap-3">
-                    <button
-                      type="button"
-                      onClick={handleCancelName}
-                      disabled={savingName}
-                      className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
-                    >
-                      Cancel
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleSaveName}
-                      disabled={savingName}
-                      className="rounded-xl bg-[#20244c] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2b3065] focus:outline-none focus:ring-2 focus:ring-[#20244c]/15 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      {savingName ? "Saving..." : "Save Changes"}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* QUICK ACTIONS */}
-
-            <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6">
-              <h2 className="text-xl font-bold text-[#20244c]">
-                Quick Actions
-              </h2>
-
-              <p className="mt-1 text-sm text-gray-500">
-                Quickly access your TripAlt activity.
+            {/* QUICK LINKS */}
+            <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2685E8]">
+                Explore StayLuxe
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-                <button
-                  type="button"
-                  onClick={() => navigate("/my-bookings")}
-                  className="group flex min-w-0 items-center gap-4 rounded-xl border border-gray-200/80 bg-white p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fc7303]/50 hover:shadow-[0_8px_22px_rgba(32,36,76,0.08)]"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#20244c]/5 text-lg text-[#20244c] transition-colors group-hover:bg-[#20244c] group-hover:text-white">
-                    <FaCalendarCheck />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <p className=" cursor-pointer font-semibold leading-6 text-gray-900 transition-colors group-hover:text-[#20244c]">
-                      My Bookings
-                    </p>
-                    <p className="mt-1 text-sm leading-5 text-gray-500">
-                      View your booking history
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigate("/")}
-                  className="group flex min-w-0 items-center gap-4 rounded-xl border border-gray-200/80 bg-white p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#fc7303]/50 hover:shadow-[0_8px_22px_rgba(32,36,76,0.08)]"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fc7303]/10 text-lg text-[#fc7303] transition-colors group-hover:bg-[#fc7303] group-hover:text-white">
-                    <FaHotel />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <p className=" cursor-pointer font-semibold leading-6 text-gray-900 transition-colors group-hover:text-[#20244c]">
-                      Explore Properties
-                    </p>
-                    <p className="mt-1 text-sm leading-5 text-gray-500">
-                      Find your next stay
-                    </p>
-                  </div>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      {verificationOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-[#20244c]">
-                Verify Your Email
+              <h2 className="mt-2 text-2xl font-serif text-[#142B50]">
+                Your next experience
               </h2>
+
+              <p className="mt-2 text-sm text-slate-500">
+                Manage your reservations or discover your next stay.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+
+                <QuickLink
+                  icon={<FaCalendarCheck />}
+                  title="My Bookings"
+                  description="View your booking history and reservations."
+                  onClick={() => navigate("/my-bookings")}
+                />
+
+                <QuickLink
+                  icon={<FaHotel />}
+                  title="Explore Properties"
+                  description="Discover places for your next memorable stay."
+                  onClick={() => navigate("/")}
+                />
+
+              </div>
+            </section>
+
+          </main>
+        </div>
+      </section>
+
+      {/* COMPACT CTA */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-12">
+        <div className="rounded-2xl bg-[#142B50] px-6 sm:px-9 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200">
+              StayLuxe
+            </p>
+            <h2 className="mt-2 text-2xl font-serif text-white">
+              Stay Better. Live Luxuriously.
+            </h2>
+            <p className="mt-2 text-sm text-blue-100/70">
+              Discover your next memorable experience.
+            </p>
+          </div>
+
+          <button
+            onClick={() => navigate("/")}
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#142B50] hover:bg-blue-50 transition"
+          >
+            Explore Properties
+            <FiArrowRight />
+          </button>
+        </div>
+      </section>
+
+      {/* EMAIL VERIFICATION MODAL */}
+      {verificationOpen && (
+        <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-[#142B50]/50 backdrop-blur-sm px-4 py-6">
+          <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
+
+            <div className="flex items-center justify-between bg-[#142B50] px-6 py-5">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-blue-200">
+                  Account Security
+                </p>
+                <h2 className="mt-1 text-xl font-serif text-white">
+                  Verify Your Email
+                </h2>
+              </div>
 
               <button
                 type="button"
-                onClick={() => {
-                  setVerificationOpen(false);
-                  setVerificationMessage("");
-                  setOtp("");
-                }}
-                className="text-xl text-gray-400 hover:text-gray-600"
+                onClick={closeVerification}
+                className="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20"
+                aria-label="Close verification modal"
               >
-                ×
+                <FiX />
               </button>
             </div>
 
-            <p className="mt-2 text-sm text-gray-500">
-              Enter the 6-digit verification code sent to{" "}
-              <span className="font-semibold text-gray-700">{user.email}</span>.
-            </p>
-
-            <input
-              type="text"
-              inputMode="numeric"
-              maxLength={6}
-              value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-              placeholder="Enter 6-digit OTP"
-              className="mt-5 w-full rounded-lg border border-gray-300 px-4 py-3 text-center text-lg tracking-[0.4em] outline-none focus:border-[#20244c]"
-            />
-
-            {verificationMessage && (
-              <p
-                className={`mt-3 text-sm ${
-                  verificationMessage.toLowerCase().includes("sent")
-                    ? "text-green-600"
-                    : "text-red-600"
-                }`}
-              >
-                {verificationMessage}
+            <div className="p-6">
+              <p className="text-sm leading-6 text-slate-500">
+                Enter the 6-digit verification code sent to{" "}
+                <span className="font-semibold text-[#142B50] break-all">
+                  {user.email}
+                </span>.
               </p>
-            )}
 
-            <button
-              type="button"
-              onClick={handleVerifyEmail}
-              disabled={verifyingOtp || otp.length !== 6}
-              className="mt-5 w-full rounded-lg bg-[#20244c] px-4 py-3 text-sm font-semibold text-white hover:bg-[#004b91] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {verifyingOtp ? "Verifying..." : "Verify Email"}
-            </button>
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                value={otp}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+                placeholder="000000"
+                className="mt-5 w-full rounded-lg border border-slate-200 bg-[#F7FAFE] px-4 py-4 text-center text-2xl font-bold tracking-[0.5em] text-[#142B50] outline-none focus:border-[#2685E8] focus:ring-2 focus:ring-blue-100"
+              />
 
-            <div className="mt-4 text-center">
-              {resendSeconds > 0 ? (
-                <p className="text-sm text-gray-500">
-                  Resend code in {resendSeconds}s
+              {verificationMessage && (
+                <p className={`mt-3 text-xs text-center ${
+                  verificationMessage.toLowerCase().includes("sent")
+                    ? "text-emerald-600"
+                    : "text-red-500"
+                }`}>
+                  {verificationMessage}
                 </p>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleSendVerification}
-                  disabled={sendingVerification}
-                  className="text-sm font-semibold text-orange-500 hover:text-orange-600 disabled:opacity-50"
-                >
-                  {sendingVerification ? "Sending..." : "Resend Code"}
-                </button>
               )}
+
+              <button
+                type="button"
+                onClick={handleVerifyEmail}
+                disabled={verifyingOtp || otp.length !== 6}
+                className="mt-5 w-full rounded-lg bg-[#142B50] px-4 py-3 text-sm font-semibold text-white hover:bg-[#2685E8] transition disabled:opacity-50"
+              >
+                {verifyingOtp ? "Verifying..." : "Verify Email"}
+              </button>
+
+              <div className="mt-4 text-center">
+                {resendSeconds > 0 ? (
+                  <p className="text-xs text-slate-400">
+                    Resend code in{" "}
+                    <span className="font-semibold text-[#142B50]">
+                      {resendSeconds}s
+                    </span>
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleSendVerification}
+                    disabled={sendingVerification}
+                    className="text-sm font-semibold text-[#2685E8] hover:text-[#142B50] disabled:opacity-50"
+                  >
+                    {sendingVerification ? "Sending..." : "Resend Code"}
+                  </button>
+                )}
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 flex justify-center items-center gap-2 text-[11px] text-slate-400">
+                <FiShield />
+                Your account information is protected.
+              </div>
             </div>
           </div>
         </div>
       )}
+
     </div>
   );
 }
 
-function ProfileField({ icon, label, value }) {
+function ProfileDetail({ icon, label, value }) {
   return (
-    <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-      <div className="mb-2 flex items-center gap-2 text-sm text-gray-500">
-        <span className="text-[#20244c]">{icon}</span>
+    <div className="py-5">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <span className="text-[#2685E8]">{icon}</span>
         {label}
       </div>
 
-      <p className="break-all font-semibold text-gray-900">
+      <p className="mt-2.5 text-sm font-semibold text-[#142B50]">
         {value || "Not added"}
       </p>
     </div>
+  );
+}
+
+function QuickLink({ icon, title, description, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group flex items-start gap-4 rounded-xl border border-slate-200 p-4 text-left hover:border-blue-200 hover:bg-[#F8FBFF] transition-all"
+    >
+      <div className="w-11 h-11 shrink-0 rounded-xl bg-[#EFF6FF] text-[#2685E8] flex items-center justify-center text-lg group-hover:bg-[#142B50] group-hover:text-white transition">
+        {icon}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <h3 className="text-sm font-semibold text-[#142B50]">
+          {title}
+        </h3>
+
+        <p className="mt-1 text-xs leading-5 text-slate-500">
+          {description}
+        </p>
+
+        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2685E8]">
+          Explore
+          <FiArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+        </span>
+      </div>
+    </button>
   );
 }
