@@ -63,7 +63,7 @@ export default function Footer() {
               href="https://www.facebook.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-secondary transition duration-300 "
+              className="hover:text-primary transition duration-300 "
             >
               <FaFacebookF />
             </a>
@@ -71,7 +71,7 @@ export default function Footer() {
               href="https://www.youtube.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-secondary transition duration-300 "
+              className="hover:text-primary transition duration-300 "
             >
               <FaYoutube />
             </a>
@@ -79,7 +79,7 @@ export default function Footer() {
               href="https://www.instagram.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-secondary transition duration-300 "
+              className="hover:text-primary transition duration-300 "
             >
               <FaInstagram />
             </a>
@@ -87,7 +87,7 @@ export default function Footer() {
               href="https://www.linkedin.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-secondary transition duration-300 "
+              className="hover:text-primary transition duration-300 "
             >
               <FaLinkedinIn />
             </a>
@@ -95,7 +95,7 @@ export default function Footer() {
               href="https://www.x.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-secondary transition duration-300 "
+              className="hover:text-primary transition duration-300 "
             >
               <FaXTwitter />
             </a>
