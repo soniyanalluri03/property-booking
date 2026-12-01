@@ -1,397 +1,364 @@
+
 import React from "react";
 import {
-  FaHotel,
-  FaSmileBeam,
-  FaShieldAlt,
-  FaUsers,
-  FaCheckCircle,
-  FaSearch,
-  FaCalendarCheck,
-  FaHeadset,
-  FaTags,
-  FaHeart,
+  FaHouse,
   FaArrowRight,
-} from "react-icons/fa";
+  FaArrowUpRightFromSquare,
+  FaGem,
+  FaUsers,
+  FaLeaf,
+  FaHeart,
+  FaShieldHalved,
+} from "react-icons/fa6";
+
+const propertyTypes = [
+  {
+    name: "Hotels",
+    description: "Comfort, convenience and a great stay, wherever you go.",
+    image:
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Resorts",
+    description: "Relax, recharge and escape the ordinary.",
+    image:
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Farmhouses",
+    description: "Private retreats for family time and memorable gatherings.",
+    image:
+      "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Function Halls",
+    description: "Elegant spaces for celebrations and special occasions.",
+    image:
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85",
+  },
+];
+
+const values = [
+  {
+    icon: <FaGem />,
+    title: "Trust",
+    description: "A transparent and reliable experience.",
+  },
+  {
+    icon: <FaUsers />,
+    title: "Choice",
+    description: "A diverse range of curated properties.",
+  },
+  {
+    icon: <FaLeaf />,
+    title: "Experience",
+    description: "Spaces that turn plans into lasting memories.",
+  },
+];
 
 const AboutUs = () => {
-  const features = [
-    {
-      icon: <FaHotel />,
-      title: "Verified Quality Hotels",
-      desc: "Discover trusted stays selected to make your travel experience comfortable and reliable.",
-    },
-    {
-      icon: <FaUsers />,
-      title: "Happy Travellers",
-      desc: "We are building a growing community of travellers who value simple and reliable bookings.",
-    },
-    {
-      icon: <FaShieldAlt />,
-      title: "Secure Bookings",
-      desc: "Your booking journey is designed with security and transparency at every step.",
-    },
-    {
-      icon: <FaSmileBeam />,
-      title: "Support That Cares",
-      desc: "Our support team is here to help whenever you need assistance with your journey.",
-    },
-    {
-      icon: <FaCheckCircle />,
-      title: "Transparent Pricing",
-      desc: "Clear pricing helps you understand what you are paying for before completing your booking.",
-    },
-    {
-      icon: <FaHeart />,
-      title: "Travel Made Better",
-      desc: "Every TripAlt experience is designed around convenience, comfort, and your needs.",
-    },
-  ];
-
-  const bookingSteps = [
-    {
-      icon: <FaSearch />,
-      number: "01",
-      title: "Discover",
-      text: "Explore properties and find a stay that fits your plans.",
-    },
-    {
-      icon: <FaCalendarCheck />,
-      number: "02",
-      title: "Choose",
-      text: "Review availability, pricing, amenities, and booking details.",
-    },
-    {
-      icon: <FaCheckCircle />,
-      number: "03",
-      title: "Book",
-      text: "Complete your reservation through a simple and secure process.",
-    },
-    {
-      icon: <FaHeadset />,
-      number: "04",
-      title: "Enjoy",
-      text: "Travel with confidence knowing support is available when needed.",
-    },
-  ];
-
   return (
-    <main className="min-h-screen bg-linear-to-b from-[#F4F7FA] via-white to-orange-50/40 pb-24">
-      <div className="flex justify-center">
-        <div className="w-full xl:w-3/4 2xl:w-2/3 px-4 sm:px-6 mt-24 xl:px-0">
+    <main className="min-h-screen bg-white text-[#142B50]">
 
-          {/* HERO SECTION */}
-          <section className="relative overflow-hidden rounded-2xl bg-linear-to-r from-[#0D2A4A] via-[#20244c] to-[#071A2F] p-7 text-white shadow-2xl sm:p-12">
-            <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-orange-400/10 blur-3xl" />
-            <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
-            <div className="absolute right-[18%] top-10 h-24 w-24 rounded-full border border-white/10" />
+      {/* HERO */}
+      <section className="relative flex min-h-[480px] items-center overflow-hidden sm:min-h-[540px] lg:min-h-[590px]">
 
-            <div className="relative z-10 text-center">
-              <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-xs font-semibold tracking-[0.18em] text-white/80 backdrop-blur-md">
-                <FaHotel className="text-orange-300" />
-                ABOUT TRIPALT
-              </div>
+        <img
+          src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2200&q=90"
+          alt="Luxury villa overlooking a beautiful landscape"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
 
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-                Travel Better With{" "}
-                <span className="text-orange-300">
-                  TripAlt
-                </span>
-              </h1>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#071D35]/95 via-[#102B49]/75 to-transparent" />
 
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
-                Your trusted partner for discovering stays you'll love —
-                with simple booking, transparent pricing, reliable properties,
-                and support when you need it.
-              </p>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 lg:px-12">
 
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <div className="rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium backdrop-blur-md">
-                  Safe & Verified Hotels
-                </div>
+          <div className="max-w-2xl">
 
-                <div className="rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium backdrop-blur-md">
-                  Easy Booking
-                </div>
-
-                <div className="rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg">
-                  Travel With Confidence
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* WHO WE ARE */}
-          <section className="mt-8 grid gap-6 lg:grid-cols-[1fr_0.82fr]">
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
-              <div className="flex items-center gap-3">
-                <div className="h-1 w-12 rounded-full bg-[#20244c]" />
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#fc7303]">
-                  Who We Are
-                </span>
-              </div>
-
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#071A2F] sm:text-3xl">
-                Making Travel Simple
-              </h2>
-
-              <p className="mt-4 text-[15px] leading-7 text-gray-600">
-                We’re a passionate travel-tech brand that believes booking a
-                stay shouldn’t feel complicated. TripAlt brings property
-                discovery, availability, booking, and support together in one
-                simple experience.
-              </p>
-
-              <p className="mt-3 text-[15px] leading-7 text-gray-600">
-                From finding the right property to completing your reservation,
-                our goal is to make every step clear, convenient, and
-                enjoyable.
-              </p>
-            </div>
-
-            {/* BRAND HIGHLIGHT */}
-            <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-orange-50 via-white to-[#EAF1F7] p-6 shadow-sm sm:p-8">
-              <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-orange-200/30 blur-2xl" />
-
-              <div className="relative">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#20244c] text-xl text-white shadow-md">
-                  <FaHeart />
-                </div>
-
-                <h3 className="mt-5 text-2xl font-bold text-[#071A2F]">
-                  Built Around You
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-gray-600">
-                  Every part of TripAlt is designed with travellers and
-                  property partners in mind — from easy discovery to a smooth
-                  booking experience.
-                </p>
-
-                <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#20244c]">
-                  <span className="h-1 w-8 rounded-full bg-[#fc7303]" />
-                  Convenience. Trust. Comfort.
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* WHAT WE STAND FOR */}
-          <section className="mt-8">
-            <div className="mb-6 flex items-end justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-3">
-                  <div className="h-1 w-12 rounded-full bg-[#fc7303]" />
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#20244c]">
-                    What We Stand For
-                  </span>
-                </div>
-
-                <h2 className="mt-3 text-2xl font-bold text-[#071A2F] sm:text-3xl">
-                  Everything You Need For A Better Stay
-                </h2>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {features.map((item, index) => (
-                <div
-                  key={index}
-                  className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#20244c]/20 hover:shadow-lg"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#20244c]/10 text-xl text-[#20244c] transition group-hover:bg-orange-50 group-hover:text-[#fc7303]">
-                    {item.icon}
-                  </div>
-
-                  <h3 className="mt-4 text-lg font-bold text-[#071A2F]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-gray-500">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* MISSION + VISION */}
-          <section className="mt-8 overflow-hidden rounded-2xl border border-[#20244c]/10 bg-linear-to-r from-[#EAF1F7] via-white to-orange-50 p-6 shadow-sm sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-              <div>
-                <div className="flex items-center gap-3">
-                  <div className="h-1 w-10 rounded-full bg-[#20244c]" />
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#20244c]">
-                    Our Mission
-                  </span>
-                </div>
-
-                <h2 className="mt-3 text-2xl font-bold text-[#071A2F] sm:text-3xl">
-                  Simplifying The Way You Travel
-                </h2>
-
-                <p className="mt-4 text-[15px] leading-7 text-gray-600">
-                  To revolutionize the hotel booking experience with smart
-                  technology, transparent systems, and a user experience that
-                  feels effortless.
-                </p>
-              </div>
-
-              <div className="border-t border-[#20244c]/10 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-                <div className="flex items-center gap-3">
-                  <div className="h-1 w-10 rounded-full bg-[#fc7303]" />
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#fc7303]">
-                    Our Vision
-                  </span>
-                </div>
-
-                <h2 className="mt-3 text-2xl font-bold text-[#071A2F] sm:text-3xl">
-                  Creating Better Travel Experiences
-                </h2>
-
-                <p className="mt-4 text-[15px] leading-7 text-gray-600">
-                  To become India’s most trusted hotel booking platform —
-                  built around convenience, reliability, and memorable travel
-                  experiences.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* HOW IT WORKS */}
-          <section className="mt-8 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex items-center gap-3">
-              <div className="h-1 w-12 rounded-full bg-[#fc7303]" />
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#20244c]">
-                How TripAlt Works
+            <div className="mb-6 flex items-center gap-4">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-blue-200">
+                Our Story
               </span>
+              <span className="h-px w-12 bg-blue-300" />
             </div>
 
-            <h2 className="mt-3 text-2xl font-bold text-[#071A2F] sm:text-3xl">
-              From Search To Stay
-            </h2>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {bookingSteps.map((item, index) => (
-                <div
-                  key={index}
-                  className="relative rounded-xl border border-gray-100 bg-[#F8FAFC] p-5 transition hover:border-[#20244c]/15 hover:bg-orange-50/50"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#20244c]/10 text-[#20244c]">
-                      {item.icon}
-                    </div>
-
-                    <span className="text-xs font-bold tracking-[0.16em] text-orange-400">
-                      {item.number}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-bold text-[#071A2F]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-gray-500">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* WHY CHOOSE US */}
-          <section className="mt-8">
-            <div className="flex items-center gap-3">
-              <div className="h-1 w-12 rounded-full bg-[#20244c]" />
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#fc7303]">
-                Why Choose Us?
+            <h1 className="font-serif text-5xl font-semibold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-7xl">
+              A better place to
+              <span className="block text-blue-200">
+                find your place.
               </span>
-            </div>
+            </h1>
 
-            <h2 className="mt-3 text-2xl font-bold text-[#071A2F] sm:text-3xl">
-              Designed For A Better Booking Experience
-            </h2>
+            <p className="mt-7 max-w-lg text-base leading-7 text-white/80 sm:text-lg">
+              StayLuxe brings together exceptional stays and unique
+              spaces — from relaxing getaways to grand celebrations —
+              all in one trusted platform.
+            </p>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  title: "Best Rated Stays",
-                  desc: "We partner with trusted properties to help you find comfortable places to stay.",
-                },
-                {
-                  title: "Effortless Booking",
-                  desc: "A simple and intuitive experience helps you complete reservations with ease.",
-                },
-                {
-                  title: "Friendly Support",
-                  desc: "Our support team is available to guide you when you need assistance.",
-                },
-                {
-                  title: "Full Transparency",
-                  desc: "Clear information and pricing help you make confident booking decisions.",
-                },
-                {
-                  title: "Smart Deals",
-                  desc: "Discover offers and value-driven options for your travel plans.",
-                },
-                {
-                  title: "Customer-First Design",
-                  desc: "Every feature is designed around the needs of travellers and property partners.",
-                },
-              ].map((item, index) => (
-                <div
-                  key={index}
-                  className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:bg-orange-50/50 hover:shadow-lg"
-                >
-                  <div className="mb-4 h-1 w-8 rounded-full bg-[#fc7303] transition-all group-hover:w-12" />
+            <a
+              href="#spaces"
+              className="mt-8 inline-flex items-center gap-4 border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:border-blue-400 hover:bg-[#2685E8] hover:text-white"
+            >
+              Discover StayLuxe
+              <FaArrowRight />
+            </a>
 
-                  <h3 className="text-lg font-bold text-[#071A2F]">
-                    {item.title}
-                  </h3>
+          </div>
+        </div>
+      </section>
 
-                  <p className="mt-2 text-sm leading-6 text-gray-500">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+      {/* BRAND STORY */}
+      <section id="story" className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-12 lg:py-24">
 
-          {/* CONTACT CTA */}
-          <section className="mt-8 overflow-hidden rounded-2xl bg-linear-to-r from-[#0D2A4A] via-[#20244c] to-[#071A2F] p-7 text-white shadow-xl sm:p-10">
-            <div className="relative flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
-              <div className="absolute -right-16 -top-20 h-48 w-48 rounded-full bg-orange-400/10 blur-3xl" />
+        <div className="max-w-xl">
 
-              <div className="relative">
-                <div className="flex items-center justify-center gap-3 sm:justify-start">
-                  <div className="h-1 w-10 rounded-full bg-[#fc7303]" />
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/60">
-                    Need Assistance?
-                  </span>
-                </div>
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#2685E8]">
+            The StayLuxe Story
+          </span>
 
-                <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
-                  We're Here To Help
-                </h2>
+          <h2 className="mt-5 font-serif text-4xl font-semibold leading-tight text-[#142B50] sm:text-5xl">
+            Every journey deserves a setting worth remembering.
+          </h2>
 
-                <p className="mt-2 max-w-xl text-sm leading-6 text-white/70">
-                  Our support team is here to guide you with bookings,
-                  cancellations, or any questions about TripAlt.
-                </p>
-              </div>
+          <div className="mt-6 h-1 w-14 bg-[#2685E8]" />
 
-              <a
-                href="tel:+919876543210"
-                className="relative inline-flex shrink-0 items-center gap-2 rounded-full bg-[#fc7303] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-500 hover:shadow-xl"
-              >
-                <FaHeadset />
-                Call Us
-                <FaArrowRight className="text-xs" />
-              </a>
-            </div>
-          </section>
+          <p className="mt-6 text-[15px] leading-7 text-slate-600">
+            StayLuxe was created with a simple belief — finding the
+            right space should be effortless, enjoyable and inspiring.
+            We bring together a curated range of hotels, resorts,
+            farmhouses and function halls, giving you more choices
+            for the moments that matter.
+          </p>
+
+          <p className="mt-4 text-[15px] leading-7 text-slate-600">
+            Whether you are planning a peaceful escape, a family
+            gathering or a special celebration, we make it easier
+            to discover spaces that fit your plans.
+          </p>
+
+          <a
+            href="#spaces"
+            className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#2685E8] transition hover:gap-5"
+          >
+            Explore our spaces
+            <FaArrowRight />
+          </a>
 
         </div>
-      </div>
+
+        <div className="relative">
+
+          <img
+            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85"
+            alt="Beautiful luxury property interior"
+            className="h-[350px] w-full object-cover sm:h-[460px]"
+          />
+
+          <div className="absolute -bottom-5 -left-5 hidden bg-[#142B50] px-7 py-6 text-white sm:block">
+            <p className="font-serif text-3xl">StayLuxe</p>
+            <p className="mt-1 text-xs tracking-widest text-blue-200">
+              STAY BETTER. LIVE LUXURIOUSLY.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* PROPERTY COLLECTION */}
+      <section id="spaces" className="bg-[#F8F6F1] py-20 sm:py-24">
+
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+
+          <div className="mb-10 text-center">
+
+            <div className="flex items-center justify-center gap-5">
+              <span className="h-px w-10 bg-[#2685E8]" />
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#142B50]">
+                Our Spaces
+              </span>
+              <span className="h-px w-10 bg-[#2685E8]" />
+            </div>
+
+            <h2 className="mt-5 font-serif text-4xl font-semibold text-[#142B50] sm:text-5xl">
+              Spaces for every kind of escape.
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-500">
+              From peaceful stays to unforgettable celebrations,
+              discover spaces that make every occasion special.
+            </p>
+
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            {propertyTypes.map((item) => (
+              <article
+                key={item.name}
+                className="group relative h-[340px] overflow-hidden bg-[#142B50]"
+              >
+
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+
+                  <h3 className="font-serif text-2xl font-semibold">
+                    {item.name}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-white/80">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-4 flex items-center gap-2 text-xs font-semibold tracking-wide text-blue-200 opacity-0 transition duration-300 group-hover:opacity-100">
+                    DISCOVER
+                    <FaArrowUpRightFromSquare />
+                  </div>
+
+                </div>
+              </article>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      {/* GUESTS AND PROPERTY OWNERS */}
+      <section className="grid lg:min-h-[460px] lg:grid-cols-2">
+
+        <div className="relative min-h-[340px] overflow-hidden lg:min-h-full">
+
+          <img
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85"
+            alt="Friends enjoying time together"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+
+        </div>
+
+        <div className="flex items-center bg-[#142B50] px-7 py-16 text-white sm:px-12 lg:px-16">
+
+          <div className="max-w-xl">
+
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-blue-300">
+              Made for every occasion
+            </span>
+
+            <h2 className="mt-5 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+              For guests. For hosts.
+              <span className="block text-blue-200">
+                For every occasion.
+              </span>
+            </h2>
+
+            <div className="mt-6 h-1 w-14 bg-[#2685E8]" />
+
+            <p className="mt-6 text-[15px] leading-7 text-blue-100/75">
+              Whether you're planning a quick getaway, a family
+              reunion, a destination celebration or an elegant event,
+              StayLuxe helps you find the right space.
+            </p>
+
+            <p className="mt-4 text-[15px] leading-7 text-blue-100/75">
+              For property owners, we provide a platform to showcase
+              properties, manage bookings and connect with potential
+              guests.
+            </p>
+
+            <a
+              href="#contact"
+              className="mt-8 inline-flex items-center gap-4 border border-white/60 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#2685E8] hover:bg-[#2685E8]"
+            >
+              Discover the StayLuxe experience
+              <FaArrowRight />
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      {/* OUR VALUES */}
+      <section className="border-b border-slate-100 bg-white py-16">
+
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 sm:px-10 md:grid-cols-2 lg:grid-cols-[0.9fr_2.1fr] lg:items-center lg:px-12">
+
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#2685E8]">
+              What Drives Us
+            </span>
+
+            <h2 className="mt-3 font-serif text-4xl font-semibold text-[#142B50]">
+              Our Values
+            </h2>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-3">
+
+            {values.map((item) => (
+              <div key={item.title} className="flex gap-4">
+
+                <div className="shrink-0 pt-1 text-2xl text-[#2685E8]">
+                  {item.icon}
+                </div>
+
+                <div>
+                  <h3 className="font-serif text-xl font-semibold text-[#142B50]">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                    {item.description}
+                  </p>
+                </div>
+
+              </div>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="relative overflow-hidden bg-[#102945] px-6 py-20 text-center sm:py-24">
+
+        <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
+
+        <div className="relative mx-auto max-w-3xl">
+
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-blue-300">
+            Let's Connect
+          </span>
+
+          <h2 className="mt-5 font-serif text-4xl font-semibold text-white sm:text-5xl">
+            Your next experience starts here.
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-blue-100/70">
+            Have a question, need assistance or interested in
+            partnering with StayLuxe? We'd love to hear from you.
+          </p>
+
+          <a
+            href="/contact"
+            className="mt-9 inline-flex items-center gap-4 bg-[#2685E8] px-8 py-4 text-sm font-bold text-white transition hover:bg-blue-500"
+          >
+            Get in Touch
+            <FaArrowRight />
+          </a>
+
+        </div>
+      </section>
+
     </main>
   );
 };
