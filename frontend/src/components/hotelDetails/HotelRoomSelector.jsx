@@ -56,20 +56,20 @@ export default function HotelRoomSelector({
       {/* SECTION HEADING */}
       <div className="mb-7">
         <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-[#fc7303]" />
+          <span className="h-px w-8 bg-[#078BDA]" />
 
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#fc7303]">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#078BDA]">
             Accommodation
           </span>
         </div>
 
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#062b4f] md:text-3xl">
+        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#20244c] md:text-3xl">
           Choose Your Room
         </h2>
 
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
           Select the room that best matches your stay and enjoy a comfortable
-          TripAlt experience.
+          StayLuxe experience.
         </p>
       </div>
 
@@ -136,7 +136,7 @@ export default function HotelRoomSelector({
                   unavailable
                     ? "cursor-not-allowed border-slate-200 opacity-60"
                     : isSelected
-                      ? "cursor-pointer border-[#fc7303] shadow-[0_10px_35px_rgba(6,43,79,0.12)]"
+                     ? "cursor-pointer border-[#078BDA] shadow-[0_10px_35px_rgba(7,139,218,0.12)]"
                       : "cursor-pointer border-slate-200 shadow-[0_6px_24px_rgba(6,43,79,0.06)] hover:-translate-y-0.5 hover:border-[#c7d4df] hover:shadow-[0_12px_32px_rgba(6,43,79,0.10)]"
                 }
               `}
@@ -148,7 +148,7 @@ export default function HotelRoomSelector({
                   overflow-hidden border-b px-5 py-3.5
                   ${
                     isSelected
-                      ? "border-[#173f61] bg-gradient-to-r from-[#062b4f] to-[#0b426d]"
+                      ? "border-[#173f61] bg-gradient-to-r from-[#20244c] to-[#164F78]"
                       : "border-slate-100 bg-[#f8fafc]"
                   }
                 `}
@@ -170,7 +170,7 @@ export default function HotelRoomSelector({
                     ${
                       isSelected
                         ? "border-white/[0.05]"
-                        : "border-[#062b4f]/[0.035]"
+                        : "border-[#20244c]/[0.035]"
                     }
                   `}
                 />
@@ -183,8 +183,8 @@ export default function HotelRoomSelector({
                       rounded-xl
                       ${
                         isSelected
-                          ? "bg-[#fc7303] text-white shadow-md shadow-black/10"
-                          : "bg-white text-[#062b4f] shadow-sm ring-1 ring-slate-200"
+                          ? "bg-[#078BDA] text-white shadow-md shadow-black/10"
+                          : "bg-white text-[#20244c] shadow-sm ring-1 ring-slate-200"
                       }
                     `}
                   >
@@ -204,7 +204,7 @@ export default function HotelRoomSelector({
                     <p
                       className={`
                         mt-0.5 truncate text-sm font-bold
-                        ${isSelected ? "text-white" : "text-[#062b4f]"}
+                        ${isSelected ? "text-white" : "text-[#20244c]"}
                       `}
                     >
                       {isSelected ? "Your selected room" : "Available category"}
@@ -222,11 +222,11 @@ export default function HotelRoomSelector({
                         ${
                           isSelected
                             ? "border border-white/15 bg-white/10 text-white"
-                            : "border border-slate-200 bg-white text-[#062b4f]"
+                            : "border border-slate-200 bg-white text-[#20244c]"
                         }
                       `}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
                       {availableRooms} room
                       {availableRooms !== 1 ? "s" : ""} available
                     </span>
@@ -272,8 +272,8 @@ export default function HotelRoomSelector({
                     ) &&
                       !unavailable && (
                         <div className="absolute bottom-3 left-3">
-                          <div className="flex items-center gap-2 rounded-lg bg-[#062b4f]/90 px-3.5 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm">
-                            <span className="text-[#fc7303]">◉</span>
+                          <div className="flex items-center gap-2 rounded-lg bg-[#20244c]/90 px-3.5 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm">
+                            <span className="text-[#078BDA]">◉</span>
                             View Photos
                           </div>
                         </div>
@@ -287,13 +287,13 @@ export default function HotelRoomSelector({
 
                   {/* FULLY BOOKED */}
                   {unavailable && (
-                    <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-[#062b4f]/60">
+                    <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-[#20244c]/60">
                       <div className="rounded-xl bg-white px-5 py-3 text-center shadow-xl">
                         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
                           Availability
                         </p>
 
-                        <p className="mt-1 text-sm font-extrabold text-[#062b4f]">
+                        <p className="mt-1 text-sm font-extrabold text-[#20244c]">
                           Fully Booked
                         </p>
                       </div>
@@ -305,18 +305,18 @@ export default function HotelRoomSelector({
                 <div className="flex flex-1 flex-col justify-center">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#fc7303]">
+                      <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#078BDA]">
                         Room Type
                       </p>
 
-                      <h3 className="text-xl font-extrabold tracking-tight text-[#062b4f] md:text-2xl">
+                      <h3 className="text-xl font-extrabold tracking-tight text-[#20244c] md:text-2xl">
                         {room.name}
                       </h3>
                     </div>
 
                     {isSelected && (
-                      <span className="flex items-center gap-1.5 rounded-full bg-[#fff3e9] px-3 py-1.5 text-xs font-bold text-[#d95e00]">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#fc7303] text-[9px] text-white">
+                      <span className="flex items-center gap-1.5 rounded-full bg-[#EAF5FD] px-3 py-1.5 text-xs font-bold text-[#078BDA]">
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#078BDA] text-[9px] text-white">
                           ✓
                         </span>
                         Selected
@@ -327,18 +327,18 @@ export default function HotelRoomSelector({
                   {/* ROOM BASICS */}
                   <div className="mt-5 flex flex-wrap gap-2.5">
                     <span className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm">
-                      <FaBed className="text-[#fc7303]" />
+                      <FaBed className="text-[#078BDA]" />
                       {room.bedType || room.bed_type || "King Bed"}
                     </span>
 
                     <span className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm">
-                      <FaUsers className="text-[#0b5b91]" />
+                      <FaUsers className="text-[#078BDA]" />
                       {room.bedCount ?? room.bed_count ?? 1} Bed(s)
                     </span>
 
                     {room.size && (
                       <span className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm">
-                        <span className="text-[#fc7303]">▣</span>
+                        <span className="text-[#078BDA]">▣</span>
                         {room.size}
                       </span>
                     )}
@@ -346,13 +346,13 @@ export default function HotelRoomSelector({
 
                   {/* CAPACITY */}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="flex items-center gap-2 rounded-xl border border-[#d9e5ee] bg-[#f5f9fc] px-3 py-2 text-xs font-semibold text-[#062b4f]">
-                      <FaUsers className="text-[#fc7303]" />
+                    <span className="flex items-center gap-2 rounded-xl border border-[#DCEAF5] bg-[#F5F9FF] px-3 py-2 text-xs font-semibold text-[#20244c]">
+                      <FaUsers className="text-[#078BDA]" />
                       {maxAdults} Adults / room
                     </span>
 
-                    <span className="flex items-center gap-2 rounded-xl border border-[#f5ddcd] bg-[#fff8f3] px-3 py-2 text-xs font-semibold text-[#9c470c]">
-                      <MdFamilyRestroom className="text-[#fc7303]" />
+                    <span className="flex items-center gap-2 rounded-xl border border-[#CFE8F8] bg-[#F2F8FD] px-3 py-2 text-xs font-semibold text-[#20244c]">
+                      <MdFamilyRestroom className="text-[#078BDA]" />
                       {maxChildren} Children / room
                     </span>
                   </div>
@@ -362,10 +362,10 @@ export default function HotelRoomSelector({
                       room.extraBedAvailable ?? room.extra_bed_available,
                     ) &&
                     maxExtraBeds > 0 && (
-                      <div className="mt-5 rounded-xl border border-[#f5ddcd] bg-[#fff8f3] p-4">
+                      <div className="mt-5 rounded-xl border border-[#CFE8F8] bg-[#F2F8FD] p-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <p className="text-sm font-bold text-[#062b4f]">
+                            <p className="text-sm font-bold text-[#20244c]">
                               Extra Beds
                             </p>
                             <p className="mt-1 text-xs text-slate-500">
@@ -387,12 +387,12 @@ export default function HotelRoomSelector({
                                 );
                               }}
                               disabled={Number(selectedExtraBeds) <= 0}
-                              className="flex h-9 w-9 items-center justify-center  text-lg font-bold text-[#fc7303] disabled:cursor-not-allowed disabled:opacity-40"
+                              className="flex h-9 w-9 items-center justify-center  text-lg font-bold text-[#078BDA] disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               <CiCircleMinus className="text-3xl" />
                             </button>
 
-                            <span className="min-w-8 text-center text-base font-bold text-[#062b4f]">
+                            <span className="min-w-8 text-center text-base font-bold text-[#20244c]">
                               {selectedExtraBeds}
                             </span>
 
@@ -411,7 +411,7 @@ export default function HotelRoomSelector({
                                 Number(selectedExtraBeds) >=
                                 maxExtraBeds * requestedRooms
                               }
-                              className="flex h-9 w-9 items-center justify-center rounded-lg text-[#fc7303] text-lg font-bold  disabled:cursor-not-allowed disabled:opacity-40"
+                              className="flex h-9 w-9 items-center justify-center rounded-lg text-[#078BDA] text-lg font-bold  disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               <CiCirclePlus className="text-3xl" />
                             </button>
@@ -439,19 +439,19 @@ export default function HotelRoomSelector({
 
                       <div className="flex flex-wrap gap-2">
                         {mealOptions.includes("Breakfast included") && (
-                          <span className="rounded-lg bg-[#f5f8fb] px-3 py-1.5 text-xs font-semibold text-[#062b4f]">
+                          <span className="rounded-lg bg-[#f5f8fb] px-3 py-1.5 text-xs font-semibold text-[#20244c]">
                             🍳 Breakfast
                           </span>
                         )}
 
                         {mealOptions.includes("Lunch included") && (
-                          <span className="rounded-lg bg-[#f5f8fb] px-3 py-1.5 text-xs font-semibold text-[#062b4f]">
+                          <span className="rounded-lg bg-[#f5f8fb] px-3 py-1.5 text-xs font-semibold text-[#20244c]">
                             🍱 Lunch
                           </span>
                         )}
 
                         {mealOptions.includes("Dinner included") && (
-                          <span className="rounded-lg bg-[#fff5ec] px-3 py-1.5 text-xs font-semibold text-[#a34c0a]">
+                          <span className="rounded-lg bg-[#EAF5FD] px-3 py-1.5 text-xs font-semibold text-[#078BDA]">
                             🍽 Dinner
                           </span>
                         )}
@@ -465,35 +465,35 @@ export default function HotelRoomSelector({
                       <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium text-slate-500">
                         {amenities.includes("AC") && (
                           <span className="flex items-center gap-2">
-                            <FaSnowflake className="text-[#0b5b91]" />
+                            <FaSnowflake className="text-[#078BDA]" />
                             Air Conditioning
                           </span>
                         )}
 
                         {amenities.includes("TV") && (
                           <span className="flex items-center gap-2">
-                            <FaTv className="text-[#fc7303]" />
+                            <FaTv className="text-[#078BDA]" />
                             TV
                           </span>
                         )}
 
                         {amenities.includes("WiFi") && (
                           <span className="flex items-center gap-2">
-                            <FaWifi className="text-[#0b5b91]" />
+                            <FaWifi className="text-[#078BDA]" />
                             WiFi
                           </span>
                         )}
 
                         {amenities.includes("Balcony") && (
                           <span className="flex items-center gap-2">
-                            <span className="text-[#fc7303]">🌅</span>
+                            <span className="text-[#078BDA]">🌅</span>
                             Balcony
                           </span>
                         )}
 
                         {amenities.includes("Mini Bar") && (
                           <span className="flex items-center gap-2">
-                            <span className="text-[#fc7303]">🍷</span>
+                            <span className="text-[#078BDA]">🍷</span>
                             Mini Bar
                           </span>
                         )}
@@ -522,7 +522,7 @@ export default function HotelRoomSelector({
                         From
                       </span>
 
-                      <p className="text-2xl font-extrabold leading-none tracking-tight text-[#062b4f]">
+                      <p className="text-2xl font-extrabold leading-none tracking-tight text-[#20244c]">
                         ₹{Number(room.price || 0).toLocaleString("en-IN")}
                       </p>
 
@@ -543,7 +543,7 @@ export default function HotelRoomSelector({
                     </p>
 
                     {!unavailable && (
-                      <p className="mt-1 text-[10px] font-semibold text-[#0b5b91]">
+                      <p className="mt-1 text-[10px] font-semibold text-[#078BDA]">
                         {availableRooms} room
                         {availableRooms !== 1 ? "s" : ""} currently available
                       </p>
@@ -563,8 +563,8 @@ export default function HotelRoomSelector({
                         unavailable
                           ? "cursor-not-allowed bg-slate-200 text-slate-400"
                           : isSelected
-                            ? "border border-[#062b4f] bg-[#062b4f] text-white shadow-md hover:bg-[#041f39]"
-                            : "bg-[#fc7303] text-white shadow-md shadow-[#fc7303]/20 hover:-translate-y-0.5 hover:bg-[#e96800] hover:shadow-lg"
+                            ? "border border-[#20244c] bg-[#20244c] text-white shadow-md hover:bg-[#041f39]"
+                            : "bg-[#078BDA] text-white shadow-md shadow-[#078BDA]/20 hover:-translate-y-0.5 hover:bg-[#0677BD] hover:shadow-lg"
                       }
                     `}
                   >

@@ -8,7 +8,7 @@ export default function FloatingSupport({ hotel }) {
   const [open, setOpen] = useState(false);
 
   /* ---------------- SETTINGS ---------------- */
-  const WHATSAPP_NUMBER = "919876543210"; // 👉 your number
+  const WHATSAPP_NUMBER = "919848508925"; // 👉 your number
   const CALL_NUMBER = "+919848508925";
 
   /* ---------------- PAGE RULES ---------------- */
@@ -26,7 +26,7 @@ export default function FloatingSupport({ hotel }) {
   /* ---------------- MESSAGE LOGIC ---------------- */
   const message = hotel
     ? `Hi 👋 I’m interested in *${hotel.name}* at ${hotel.city}. Please help me.`
-    : "Hi 👋 I need help with hotel booking on Trip Alt";
+    : "Hi 👋 I need help with hotel booking on StayLuxe";
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     message
@@ -69,7 +69,7 @@ export default function FloatingSupport({ hotel }) {
       {/* MAIN FLOAT BUTTON */}
       <button
         onClick={() => setOpen(!open)}
-        className="relative w-14 h-14 rounded-full bg-[#0A1C4F]
+        className="relative w-14 h-14 rounded-full bg-primary
                    flex items-center justify-center shadow-xl
                    hover:scale-105 transition cursor-pointer"
 

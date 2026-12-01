@@ -252,7 +252,7 @@ export default function HotelsList() {
         {canCreate && (
           <Link
             to="/hotel/add"
-            className="ml-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/40 focus:ring-offset-2"
+            className="ml-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary focus:outline-none focus:ring-2 focus:ring-[#fc7303]/40 focus:ring-offset-2"
           >
             + Add Property
           </Link>
