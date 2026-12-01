@@ -682,22 +682,19 @@ export default function HotelDetails({
 }
 
 
-function DetailCard({
-  label,
-  value,
-  icon,
-}) {
+
+function DetailCard({ label, value, icon }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 transition hover:bg-white hover:shadow-sm">
+    <div className="rounded-xl border border-[#E5ECF5] bg-[#F5F8FC] p-4 transition-all duration-200 hover:border-[#078BDA]/30 hover:bg-white hover:shadow-sm">
       <div className="flex items-start gap-3">
         {icon && (
-          <div className="mt-0.5 text-[#fc7303]">
+          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF5FD] text-[#078BDA]">
             {icon}
           </div>
         )}
 
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-[#8995A7]">
             {label}
           </p>
 
@@ -711,13 +708,10 @@ function DetailCard({
 }
 
 
-function Detail({
-  label,
-  value,
-}) {
+function Detail({ label, value }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
-      <p className="text-xs font-medium text-gray-400">
+    <div className="rounded-xl border border-[#E5ECF5] bg-[#F5F8FC] px-4 py-3 transition-colors hover:border-[#078BDA]/30">
+      <p className="text-xs font-medium text-[#8995A7]">
         {label}
       </p>
 
@@ -727,7 +721,6 @@ function Detail({
     </div>
   );
 }
-
 
 function EmptyState({ text }) {
   return (
