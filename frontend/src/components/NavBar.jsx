@@ -247,48 +247,31 @@ const NavBar = () => {
                     
                   </button>
 
-                  {/* PROFILE DROPDOWN */}
+                  {/* CLEAN PROFILE DROPDOWN */}
                   <div
-                    className={`absolute right-0 top-full mt-3 w-[300px] bg-white rounded-2xl border border-slate-200 shadow-[0_18px_55px_rgba(20,43,80,0.16)] overflow-hidden transition-all duration-200 origin-top-right z-50 ${
+                    className={`absolute right-0 top-full z-50 mt-3 w-[280px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_35px_rgba(20,43,80,0.12)] transition-all duration-200 origin-top-right ${
                       profileOpen
-                        ? "visible opacity-100 translate-y-0 scale-100"
-                        : "invisible opacity-0 -translate-y-2 scale-[0.98]"
+                        ? "visible translate-y-0 opacity-100"
+                        : "invisible -translate-y-1 opacity-0"
                     }`}
                   >
-
-                    {/* USER INFORMATION */}
-                    <div className="relative overflow-hidden bg-[#142B50] px-5 py-5">
-                      <div className="absolute -right-8 -top-10 w-32 h-32 rounded-full border border-white/10" />
-                      <div className="absolute -right-3 -top-5 w-20 h-20 rounded-full bg-[#2685E8]/20" />
-
-                      <div className="relative flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-full bg-white/15 border border-white/20 flex items-center justify-center text-white text-lg font-bold">
-                          {userInitial}
-                        </div>
-
-                        <div className="min-w-0">
-                          <p className="text-white text-sm font-bold truncate">
-                            {userName}
-                          </p>
-                          <p className="text-blue-100/70 text-xs mt-1 truncate">
-                            {userEmail || "Welcome to StayLuxe"}
-                          </p>
-                        </div>
+                    {/* USER */}
+                    <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-sm font-bold text-[#20244c]">
+                        {userInitial}
                       </div>
-
-                      <div className="relative mt-4 flex items-center gap-2 text-[10px] font-semibold tracking-[0.15em] uppercase text-blue-100/80">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        StayLuxe Member
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-[#20244c]">
+                          {userName}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-slate-500">
+                          {userEmail || "Welcome to StayLuxe"}
+                        </p>
                       </div>
                     </div>
 
-                    {/* ACCOUNT LINKS */}
+                    {/* LINKS */}
                     <div className="p-2">
-
-                      <p className="px-3 pt-2 pb-2 text-[10px] font-bold tracking-[0.16em] uppercase text-slate-400">
-                        Your Account
-                      </p>
-
                       {profileLinks.map((item) => {
                         const Icon = item.icon;
 
@@ -296,22 +279,13 @@ const NavBar = () => {
                           <button
                             key={item.path}
                             onClick={() => navigateTo(item.path)}
-                            className="group flex items-center gap-3 w-full px-3 py-3 rounded-xl text-left hover:bg-[#EFF6FF] transition-all duration-200"
+                            className="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-[#F3F8FD]"
                           >
-                            <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-[#52627A] group-hover:bg-white group-hover:text-[#2685E8] transition-all">
-                              <Icon className="text-lg" />
-                            </div>
-
-                            <div className="flex-1">
-                              <p className="text-sm font-semibold text-[#142B50] group-hover:text-[#2685E8] transition-colors">
-                                {item.label}
-                              </p>
-                              <p className="text-[11px] text-slate-400 mt-0.5">
-                                {item.description}
-                              </p>
-                            </div>
-
-                            <FiArrowUpRight className="text-slate-300 text-sm group-hover:text-[#2685E8] transition-colors" />
+                            <Icon className="shrink-0 text-[17px] text-slate-500 transition-colors group-hover:text-[#078BDA]" />
+                            <span className="flex-1 text-[13px] font-medium text-slate-700 transition-colors group-hover:text-[#20244c]">
+                              {item.label}
+                            </span>
+                            <FiArrowUpRight className="text-xs text-slate-300 transition-colors group-hover:text-[#078BDA]" />
                           </button>
                         );
                       })}
@@ -321,23 +295,14 @@ const NavBar = () => {
                     <div className="border-t border-slate-100 p-2">
                       <button
                         onClick={handleLogout}
-                        className="flex items-center gap-3 w-full px-3 py-3 rounded-xl text-left text-red-500 hover:bg-red-50 transition-all"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-red-50"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center">
-                          <FiLogOut className="text-lg" />
-                        </div>
-
-                        <div>
-                          <p className="text-sm font-semibold">
-                            Logout
-                          </p>
-                          <p className="text-[11px] text-red-300 mt-0.5">
-                            Sign out of your account
-                          </p>
-                        </div>
+                        <FiLogOut className="shrink-0 text-[17px] text-red-500" />
+                        <span className="text-[13px] font-medium text-red-500">
+                          Logout
+                        </span>
                       </button>
                     </div>
-
                   </div>
                 </div>
               )}

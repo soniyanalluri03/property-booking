@@ -233,9 +233,9 @@ export default function SearchBarCore({ onSearch, value }) {
     const toDate = format(valueDates[1], "yyyy-MM-dd");
 
     if (isSearchPage && onSearch) {
-  onSearch(city, { travellingWithPets });
-  return;
-}
+      onSearch(city, { travellingWithPets });
+      return;
+    }
 
     const citySlug = city.toLowerCase().replace(/\s+/g, "-");
 
@@ -264,14 +264,14 @@ export default function SearchBarCore({ onSearch, value }) {
     suppressFetchRef.current = true;
 
     if (isSearchPage && onSearch) {
-  onSearch(s.name, { travellingWithPets });
-}
+      onSearch(s.name, { travellingWithPets });
+    }
   };
 
   const dayClasses = (d) => {
     if (!d) return "h-10";
 
-    if (isPast(d)) return "h-9 flex items-center justify-center text-gray-300";
+    if (isPast(d)) return "h-8 flex items-center justify-center text-gray-300";
 
     const iso = formatLocalISO(d);
     const startIso = calStart ? formatLocalISO(calStart) : null;
@@ -282,7 +282,7 @@ export default function SearchBarCore({ onSearch, value }) {
     const range = inRange(d);
 
     let base =
-      "h-9 w-9 flex items-center justify-center rounded-full text-[13px] cursor-pointer transition-all ";
+      "h-8 w-8 flex items-center justify-center rounded-full text-xs cursor-pointer transition-all ";
 
     if (isStart || isEnd)
       return base + "bg-[#20244c] text-white font-semibold shadow";
@@ -297,8 +297,8 @@ export default function SearchBarCore({ onSearch, value }) {
     setUserHasTyped(true);
     localStorage.setItem("lastSearchCity", e.target.value);
     if (isSearchPage && onSearch) {
-  onSearch(e.target.value, { travellingWithPets });
-}
+      onSearch(e.target.value, { travellingWithPets });
+    }
   };
   useEffect(() => {
     if (showCalendar && window.innerWidth < 1024) {
@@ -369,7 +369,7 @@ export default function SearchBarCore({ onSearch, value }) {
           </label>
           <button
             onClick={() => setShowCalendar((s) => !s)}
-            className="rounded-lg cursor-pointer flex justify-between items-center w-full text-sm mt-2 lg:mt-0 lg:pt-1 border border-slate-200 bg-slate-50/50 lg:border-0 p-3 lg:p-0 text-[#20244c] font-medium transition hover:bg-[#F7FBFF]"
+            className="rounded-lg cursor-pointer flex justify-between items-center w-full text-sm mt-2 lg:mt-0 lg:pt-1 border border-slate-200  lg:border-0 p-3 lg:p-0 text-[#20244c] font-medium transition "
           >
             <span className={!valueDates[0] ? "text-gray-400" : ""}>
               {valueDates[0] && valueDates[1]
@@ -391,11 +391,11 @@ export default function SearchBarCore({ onSearch, value }) {
               {/* Calendar Card */}
               <div
                 className={`mt-15  md:mt-1 fixed md:absolute inset-0 md:inset-auto top-0 left-0 md:top-[115%] md:left-1/2 md:-translate-x-1/2 
-    bg-white w-full h-full md:w-[600px] md:h-auto rounded-none md:rounded-2xl border border-slate-200 shadow-xl p-4 z-[2600] overflow-y-auto
+    bg-white w-full h-full md:w-[540px] md:h-auto rounded-none md:rounded-2xl border border-slate-200 shadow-lg p-3 z-[2600] overflow-y-auto
   `}
               >
                 {/* MONTHS */}
-                <div className="flex flex-col  md:flex-row gap-4 justify-center">
+                <div className="flex flex-col md:flex-row gap-2 justify-center">
                   {(window.innerWidth < 768 ? [weeks1] : [weeks1, weeks2]).map(
                     (weeks, mi) => {
                       const label =
@@ -410,8 +410,8 @@ export default function SearchBarCore({ onSearch, value }) {
                             });
 
                       return (
-                        <div key={mi} className="w-full sm:w-[280px]">
-                          <div className="flex items-center justify-between mb-3">
+                        <div key={mi} className="w-full sm:w-[245px]">
+                          <div className="flex items-center justify-between mb-1.5">
                             {mi === 0 && (
                               <button
                                 onClick={() =>
@@ -484,7 +484,7 @@ export default function SearchBarCore({ onSearch, value }) {
                 </div>
 
                 {/* FOOTER */}
-                <div className="mt-4 flex items-center justify-between">
+                <div className="mt-3.5 flex items-center justify-between">
                   <div className="text-sm text-primary">
                     {calStart && calEnd
                       ? `${nice(calStart)} → ${nice(calEnd)}`
@@ -529,7 +529,7 @@ export default function SearchBarCore({ onSearch, value }) {
 
           <button
             onClick={() => setShowGuestsDropdown((s) => !s)}
-            className="rounded-lg cursor-pointer flex justify-between items-center w-full text-sm mt-2 lg:mt-0 lg:pt-1 border border-slate-200 bg-slate-50/50 lg:border-0 p-3 lg:p-0 text-[#20244c] font-medium transition hover:bg-[#F7FBFF]"
+            className="rounded-lg cursor-pointer flex justify-between items-center w-full text-sm mt-2 lg:mt-0 lg:pt-1 border border-slate-200  lg:border-0 p-3 lg:p-0 text-[#20244c] font-medium transition "
           >
             {rooms} Room{rooms > 1 ? "s" : ""} • {adults} Adult
             {adults > 1 ? "s" : ""} • {children} Child
@@ -540,14 +540,14 @@ export default function SearchBarCore({ onSearch, value }) {
           {showGuestsDropdown && (
             <div
               className="
-      absolute top-full right-0 mt-3
-      w-[370px] max-w-[calc(100vw-24px)]
-      bg-white border border-gray-200
-      rounded-2xl shadow-2xl
-      p-5 z-3000
+      absolute top-full right-0 mt-2
+      w-[320px] max-w-[calc(100vw-20px)]
+      bg-white border border-slate-200
+      rounded-xl shadow-[0_12px_32px_rgba(20,43,80,0.14)]
+      p-4 z-[3000]
     "
             >
-              <div className="space-y-1">
+              <div className="space-y-0">
                 {[
                   { label: "Rooms", value: rooms, set: setRooms, min: 1 },
                   { label: "Adults", value: adults, set: setAdults, min: 1 },
@@ -560,14 +560,14 @@ export default function SearchBarCore({ onSearch, value }) {
                 ].map(({ label, value, set, min }) => (
                   <div
                     key={label}
-                    className="flex items-center justify-between py-3 border-b border-gray-100"
+                    className="flex items-center justify-between py-2 border-b border-slate-100"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-gray-800">
+                      <p className="text-[13px] font-semibold text-[#20244c]">
                         {label}
                       </p>
 
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <p className="text-[11px] text-slate-400 mt-0.5">
                         {label === "Rooms"
                           ? "Number of rooms"
                           : label === "Adults"
@@ -575,21 +575,21 @@ export default function SearchBarCore({ onSearch, value }) {
                             : "Age 0–12"}
                       </p>
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                       <CiCircleMinus
                         onClick={() => value > min && set(value - 1)}
-                        className={`text-3xl transition ${
+                        className={`text-2xl transition ${
                           value === min
                             ? "text-gray-300 cursor-not-allowed"
                             : "text-[#20244c] hover:text-blue-700 cursor-pointer"
                         }`}
                       />
-                      <span className="w-5 text-center text-sm font-semibold text-gray-800">
+                      <span className="w-4 text-center text-[13px] font-semibold text-[#20244c]">
                         {value}
                       </span>
                       <CiCirclePlus
                         onClick={() => set(value + 1)}
-                        className="text-3xl text-[#20244c] hover:text-blue-700 cursor-pointer transition"
+                        className="text-2xl text-[#20244c] hover:text-blue-700 cursor-pointer transition"
                       />
                     </div>
                   </div>
@@ -597,8 +597,8 @@ export default function SearchBarCore({ onSearch, value }) {
               </div>
 
               {children > 0 && (
-                <div className="pt-4">
-                  <p className="text-sm font-semibold text-gray-800 mb-3">
+                <div className="pt-3">
+                  <p className="text-[13px] font-semibold text-[#20244c] mb-2">
                     Age of Children
                   </p>
 
@@ -645,7 +645,7 @@ export default function SearchBarCore({ onSearch, value }) {
                 </div>
               )}
 
-              <div className="mt-4 pt-4 border-t border-gray-100">
+              <div className="mt-3 pt-3 border-t border-slate-100">
                 <label className="flex items-center gap-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -655,11 +655,11 @@ export default function SearchBarCore({ onSearch, value }) {
                   />
 
                   <div>
-                    <p className="text-sm font-semibold text-gray-800">
+                    <p className="text-[13px] font-semibold text-[#20244c]">
                       Travelling with pets?
                     </p>
 
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-[11px] text-slate-400 mt-0.5">
                       Show only pet-friendly properties
                     </p>
                   </div>
@@ -677,11 +677,11 @@ export default function SearchBarCore({ onSearch, value }) {
                   setShowGuestsDropdown(false);
                 }}
                 className="
-        w-full mt-5
-        h-11
+        w-full mt-3
+        h-9
         bg-[#20244c] text-white
-        rounded-xl
-        text-sm font-semibold
+        rounded-lg
+        text-[13px] font-semibold
         hover:bg-[#078BDA]
         transition
         cursor-pointer
