@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -5,6 +6,8 @@ import {
   Navigate,
   useLocation,
 } from "react-router-dom";
+import { useState } from "react";
+
 import NavBar from "./components/NavBar";
 import SignUp from "./pages/SignUp";
 import Home from "./pages/Home";
@@ -22,7 +25,6 @@ import PaymentPage from "./pages/PaymentPage";
 import FloatingSupport from "./components/FloatingSupport";
 import LocationPopup from "./components/LocationPopup";
 import PublicBookingTicket from "./pages/PublicBookingTicket";
-import { useState } from "react";
 import BottomNavBar from "./components/BottomNavBar";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import MobileProfile from "./pages/MobileProfile";
@@ -39,32 +41,49 @@ function AppWrapper() {
 }
 
 function App() {
-  const [, setCity] = useState(localStorage.getItem("userLocation") || "");
+  const [, setCity] = useState(
+    localStorage.getItem("userLocation") || ""
+  );
+
   const location = useLocation();
-const isPublicTicket = /^\/booking\/[^/]+\/?$/.test(location.pathname);
+
+  const isPublicTicket = /^\/booking\/[^/]+\/?$/.test(
+    location.pathname
+  );
+
+  // Hide website navigation and footer on authentication page
+  const isAuthPage = location.pathname === "/login";
+
   const hidePublicUI =
     location.pathname.startsWith("/admin") ||
     location.pathname.startsWith("/owner") ||
     location.pathname.startsWith("/hotel");
 
+  const hideGlobalUI = hidePublicUI || isAuthPage;
+
   return (
     <>
       <ScrollToTop />
-      {!isPublicTicket && <LocationPopup onLocationSet={setCity} />}
-      {!hidePublicUI && <NavBar />}
+
+      {!isPublicTicket && !isAuthPage && (
+        <LocationPopup onLocationSet={setCity} />
+      )}
+
+      {!hideGlobalUI && <NavBar />}
 
       <Routes>
-        {/* 🔐 DASHBOARD ROUTES */}
-
+        {/* Dashboard Routes */}
         <Route
           path="/owner/*"
           element={<Navigate to="/admin/dashboard" replace />}
         />
+
         <Route
           path="/hotel/*"
           element={<Navigate to="/admin/dashboard" replace />}
         />
 
+        {/* Public Routes */}
         <Route path="/" element={<Home />} />
         <Route path="/:city" element={<Home />} />
         <Route path="/properties/:propertyType" element={<SearchPage />} />
@@ -72,28 +91,43 @@ const isPublicTicket = /^\/booking\/[^/]+\/?$/.test(location.pathname);
         <Route path="/:city_area/:name" element={<HotelDetails />} />
         <Route path="/:city_area/:name/booking" element={<Booking />} />
 
+        {/* Authentication */}
         <Route path="/login" element={<SignUp />} />
+
         <Route path="/about_us" element={<AboutUs />} />
-        <Route path="/booking/:bookingId" element={<PublicBookingTicket />} />
+        <Route
+          path="/booking/:bookingId"
+          element={<PublicBookingTicket />}
+        />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/terms-conditions" element={<TermsConditions />} />
         <Route path="/mobile-profile" element={<MobileProfile />} />
         <Route path="/my-bookings" element={<MyBookings />} />
-        <Route path="/my-bookings/:bookingId" element={<BookingDetails />} />
-        <Route path="/booking-confirmation" element={<BookingConfirmation />} />
+        <Route
+          path="/my-bookings/:bookingId"
+          element={<BookingDetails />}
+        />
+        <Route
+          path="/booking-confirmation"
+          element={<BookingConfirmation />}
+        />
         <Route path="/payment" element={<PaymentPage />} />
       </Routes>
 
-      {!hidePublicUI && (
+      {/* Footer and Contact Section */}
+      {!hideGlobalUI && (
         <>
           <ContactSection />
           <Footer />
         </>
       )}
-      {!isPublicTicket && <FloatingSupport />}
-       <BottomNavBar />
+
+      {/* Floating and Mobile Navigation */}
+      {!isPublicTicket && !isAuthPage && <FloatingSupport />}
+
+      {!hideGlobalUI && <BottomNavBar />}
     </>
   );
 }

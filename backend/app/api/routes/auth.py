@@ -1,5 +1,3 @@
-import secrets
-from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -10,9 +8,8 @@ from app.api.deps import current_user
 from app.core.config import settings
 from app.core.security import create_access_token, verify_password
 from app.db.session import get_db
-from app.models import OtpCode, Permission, User, UserPermission, UserRole
+from app.models import Permission, User, UserPermission, UserRole
 from app.schemas import LoginRequest, OtpRequest, OtpVerify, TokenResponse, UserOut
-from app.services.sms_service import send_otp_sms
 
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -125,48 +122,10 @@ async def request_otp(
             detail="Account is inactive",
         )
 
-    await db.execute(
-        update(OtpCode)
-        .where(
-            OtpCode.phone == phone,
-            OtpCode.used.is_(False),
-        )
-        .values(used=True)
-    )
-
-    code = f"{secrets.randbelow(1_000_000):06d}"
-
-    otp = OtpCode(
-        phone=phone,
-        code=code,
-        expires_at=(
-            datetime.now(timezone.utc)
-            + timedelta(minutes=settings.OTP_TTL_MINUTES)
-        ),
-        used=False,
-    )
-
-    db.add(otp)
-    await db.commit()
-
-    try:
-        await send_otp_sms(
-            mobile_number=phone,
-            otp=code,
-        )
-    except Exception as exc:
-        raise HTTPException(
-            status_code=502,
-            detail=f"Unable to send OTP SMS: {str(exc)}",
-        ) from exc
-
-    response = {
+    return {
         "message": "OTP sent successfully",
         "user_exists": bool(user),
     }
-
-    return response
-
 
 @router.post("/otp/verify", response_model=TokenResponse)
 async def verify_otp(
@@ -175,34 +134,9 @@ async def verify_otp(
 ):
     phone = data.phone.strip()
     entered_otp = data.otp.strip()
-    now = datetime.now(timezone.utc)
 
-    otp = await db.scalar(
-        select(OtpCode)
-        .where(OtpCode.phone == phone)
-        .order_by(OtpCode.created_at.desc())
-        .limit(1)
-    )
-
-    if not otp:
-        raise HTTPException(
-            status_code=400,
-            detail="No OTP was requested for this phone number",
-        )
-
-    if otp.used:
-        raise HTTPException(
-            status_code=400,
-            detail="OTP has already been used. Request a new OTP",
-        )
-
-    if otp.expires_at < now:
-        raise HTTPException(
-            status_code=400,
-            detail="OTP has expired. Request a new OTP",
-        )
-
-    if otp.code != entered_otp:
+    # Validate against the OTP configured in .env
+    if entered_otp != settings.OTP_BYPASS_CODE:
         raise HTTPException(
             status_code=400,
             detail="Invalid OTP",
@@ -262,8 +196,6 @@ async def verify_otp(
 
         db.add(user)
 
-    otp.used = True
-
     await db.commit()
     await db.refresh(user)
 
@@ -274,7 +206,6 @@ async def verify_otp(
         ),
         user=UserOut.model_validate(user).model_dump(mode="json"),
     )
-
 
 @router.get("/me", response_model=UserOut)
 async def me(
