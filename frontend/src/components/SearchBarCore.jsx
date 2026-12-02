@@ -271,7 +271,7 @@ export default function SearchBarCore({ onSearch, value }) {
   const dayClasses = (d) => {
     if (!d) return "h-10";
 
-    if (isPast(d)) return "h-10 flex items-center justify-center text-gray-300";
+    if (isPast(d)) return "h-9 flex items-center justify-center text-gray-300";
 
     const iso = formatLocalISO(d);
     const startIso = calStart ? formatLocalISO(calStart) : null;
@@ -282,14 +282,14 @@ export default function SearchBarCore({ onSearch, value }) {
     const range = inRange(d);
 
     let base =
-      "h-10 w-10 flex items-center justify-center rounded-full text-sm cursor-pointer transition-all ";
+      "h-9 w-9 flex items-center justify-center rounded-full text-[13px] cursor-pointer transition-all ";
 
     if (isStart || isEnd)
       return base + "bg-[#20244c] text-white font-semibold shadow";
 
     if (range) return base + "bg-[#DDEAF8] text-[#20244c]";
 
-    return base + "hover:bg-gray-100";
+    return base + "hover:bg-primary  hover:text-white";
   };
 
   const handleCityChange = (e) => {
@@ -332,26 +332,26 @@ export default function SearchBarCore({ onSearch, value }) {
 
   return (
     <div className="w-full flex justify-center relative z-150">
-      <div className="w-full bg-white rounded-2xl shadow-lg p-4 lg:p-1 flex flex-col lg:flex-row gap-4 lg:gap-3 items-center relative">
+      <div className="w-full bg-white rounded-2xl shadow-[0_8px_28px_rgba(20,43,80,0.08)] p-4 lg:p-1 flex flex-col lg:flex-row gap-4 lg:gap-3 items-center relative border border-slate-100">
         <div
           ref={suggestionRef}
-          className="flex flex-row w-full lg:w-[30%] relative p-3 lg:p-2 lg:px-4 border border-gray-200 lg:border-0 rounded-lg lg:rounded-none"
+          className="flex flex-row w-full lg:w-[30%] min-w-0 relative p-3 lg:p-2 lg:px-4 border border-slate-200 bg-slate-50/50 lg:bg-transparent lg:border-0 rounded-lg lg:rounded-none"
         >
-          <FaHotel className="text-primary text-lg mr-2 " />
+          <FaHotel className="mr-3 shrink-0 text-[#078BDA] text-lg" />
 
           <input
             value={city}
             onChange={handleCityChange}
             placeholder="Search area, city, hotel..."
-            className="w-full text-sm outline-none"
+            className="w-full min-w-0 bg-transparent text-sm font-medium text-[#20244c] outline-none placeholder:text-slate-400"
           />
           {userHasTyped && suggestions.length > 0 && (
-            <ul className="absolute top-full mt-1 left-0 bg-white border rounded-lg shadow-lg w-full max-h-48 overflow-y-auto z-3000">
+            <ul className="absolute left-0 top-full z-[3000] mt-2 max-h-56 w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(20,43,80,0.16)]">
               {suggestions.map((s, i) => (
                 <li
                   key={i}
                   onClick={() => handleSuggestionClick(s)}
-                  className="px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 cursor-pointer"
+                  className="cursor-pointer px-4 py-3 text-sm text-slate-700 transition-colors hover:bg-[#EFF6FF] hover:text-[#078BDA]"
                 >
                   {s.full}
                 </li>
@@ -362,14 +362,14 @@ export default function SearchBarCore({ onSearch, value }) {
         {/* CALENDAR */}
         <div
           ref={calendarRef}
-          className="w-full lg:flex-1 relative lg:px-3 text-gray-700 border-gray-200 lg:border-l lg:rounded-none "
+          className="w-full lg:flex-1 min-w-0 relative lg:px-3 text-slate-700 border-slate-200 lg:border-l lg:rounded-none"
         >
-          <label className="text-xs font-medium flex items-center gap-1 text-gray-700 mb-1 px-1 lg:px-0">
-            <RxCalendar className="text-lg" /> Check-in & check-out
+          <label className="mb-2 flex items-center gap-2 px-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+            <RxCalendar className="text-lg text-primary" /> Check-in & check-out
           </label>
           <button
             onClick={() => setShowCalendar((s) => !s)}
-            className="flex justify-between items-center w-full text-sm border lg:border-0 border-gray-200 p-3 lg:p-0 mt-2 lg:mt-0 rounded-lg lg:py-1 cursor-pointer"
+            className="rounded-lg cursor-pointer flex justify-between items-center w-full text-sm mt-2 lg:mt-0 lg:pt-1 border border-slate-200 bg-slate-50/50 lg:border-0 p-3 lg:p-0 text-[#20244c] font-medium transition hover:bg-[#F7FBFF]"
           >
             <span className={!valueDates[0] ? "text-gray-400" : ""}>
               {valueDates[0] && valueDates[1]
@@ -391,11 +391,11 @@ export default function SearchBarCore({ onSearch, value }) {
               {/* Calendar Card */}
               <div
                 className={`mt-15  md:mt-1 fixed md:absolute inset-0 md:inset-auto top-0 left-0 md:top-[115%] md:left-1/2 md:-translate-x-1/2 
-    bg-white w-full h-full md:w-[680px] md:h-auto rounded-none md:rounded-3xl shadow-2xl p-5 z-2600 overflow-y-auto
+    bg-white w-full h-full md:w-[600px] md:h-auto rounded-none md:rounded-2xl border border-slate-200 shadow-xl p-4 z-[2600] overflow-y-auto
   `}
               >
                 {/* MONTHS */}
-                <div className=" flex flex-col md:flex-row gap-8 justify-center">
+                <div className="flex flex-col  md:flex-row gap-4 justify-center">
                   {(window.innerWidth < 768 ? [weeks1] : [weeks1, weeks2]).map(
                     (weeks, mi) => {
                       const label =
@@ -410,7 +410,7 @@ export default function SearchBarCore({ onSearch, value }) {
                             });
 
                       return (
-                        <div key={mi} className="w-full sm:w-[320px]">
+                        <div key={mi} className="w-full sm:w-[280px]">
                           <div className="flex items-center justify-between mb-3">
                             {mi === 0 && (
                               <button
@@ -424,13 +424,13 @@ export default function SearchBarCore({ onSearch, value }) {
                                       ),
                                   )
                                 }
-                                className="p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+                                className="p-2 rounded-full hover:bg-primary hover:text-white cursor-pointer"
                               >
                                 <MdOutlineArrowBackIos />
                               </button>
                             )}
 
-                            <p className="text-center flex-1 text-md font-semibold text-gray-700">
+                            <p className="text-center flex-1 text-md font-semibold text-secondary">
                               {label}
                             </p>
 
@@ -447,7 +447,7 @@ export default function SearchBarCore({ onSearch, value }) {
                                       ),
                                   )
                                 }
-                                className="p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+                                className="p-2 rounded-full hover:bg-primary hover:text-white cursor-pointer"
                               >
                                 <MdOutlineArrowForwardIos />
                               </button>
@@ -464,7 +464,7 @@ export default function SearchBarCore({ onSearch, value }) {
                             )}
                           </div>
 
-                          <div className="grid grid-cols-7 gap-1">
+                          <div className="grid grid-cols-7 gap-0.5">
                             {weeks.map((week, wi) =>
                               week.map((day, di) => (
                                 <div
@@ -484,8 +484,8 @@ export default function SearchBarCore({ onSearch, value }) {
                 </div>
 
                 {/* FOOTER */}
-                <div className="mt-6 md:mt-0 flex items-center justify-between">
-                  <div className="text-sm text-gray-600">
+                <div className="mt-4 flex items-center justify-between">
+                  <div className="text-sm text-primary">
                     {calStart && calEnd
                       ? `${nice(calStart)} → ${nice(calEnd)}`
                       : calStart
@@ -507,7 +507,7 @@ export default function SearchBarCore({ onSearch, value }) {
 
                     <button
                       onClick={confirmCalendar}
-                      className="px-5 py-2 rounded-lg bg-[#20244c] hover:bg-[#fc7303] text-white text-sm font-semibold cursor-pointer"
+                      className="px-5 py-2 rounded-lg bg-[#078BDA] hover:bg-[#20244c] text-white text-sm font-semibold cursor-pointer"
                     >
                       Apply
                     </button>
@@ -521,15 +521,15 @@ export default function SearchBarCore({ onSearch, value }) {
         {/* GUESTS */}
         <div
           ref={guestsRef}
-          className="w-full lg:flex-1 relative text-gray-700 lg:px-3 py-2 lg:py-0 lg:pb-2 border-gray-200 lg:border-l lg:rounded-none"
+          className="w-full lg:flex-1 min-w-0 relative text-slate-700 lg:px-3 py-2 lg:py-0 lg:pb-2 border-slate-200 lg:border-l lg:rounded-none"
         >
-          <label className="text-xs font-medium flex items-center gap-1 mb-1 px-1 lg:px-0">
-            <GoPeople className="text-lg" /> Guests & Rooms
+          <label className="mb-2 flex items-center gap-2 px-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+            <GoPeople className="text-lg text-primary" /> Guests & Rooms
           </label>
 
           <button
             onClick={() => setShowGuestsDropdown((s) => !s)}
-            className="rounded-lg cursor-pointer flex justify-between items-center  w-full text-sm mt-2 lg:mt-0 lg:pt-1 border border-gray-200 lg:border-0 p-3 lg:p-0"
+            className="rounded-lg cursor-pointer flex justify-between items-center w-full text-sm mt-2 lg:mt-0 lg:pt-1 border border-slate-200 bg-slate-50/50 lg:border-0 p-3 lg:p-0 text-[#20244c] font-medium transition hover:bg-[#F7FBFF]"
           >
             {rooms} Room{rooms > 1 ? "s" : ""} • {adults} Adult
             {adults > 1 ? "s" : ""} • {children} Child
@@ -682,7 +682,7 @@ export default function SearchBarCore({ onSearch, value }) {
         bg-[#20244c] text-white
         rounded-xl
         text-sm font-semibold
-        hover:bg-[#fc7303]
+        hover:bg-[#078BDA]
         transition
         cursor-pointer
       "
@@ -696,7 +696,7 @@ export default function SearchBarCore({ onSearch, value }) {
         {/* SEARCH BUTTON */}
         <button
           onClick={handleSearch}
-          className="w-full lg:w-auto bg-[#078BDA] hover:bg-[#20244c] text-white px-4 py-3 lg:mr-1 mt-2 lg:mt-0 rounded-xl duration-300 cursor-pointer flex items-center justify-center gap-2 text-md font-medium"
+          className="w-full lg:w-auto bg-[#078BDA] hover:bg-[#20244c] text-white px-4 py-3 lg:mr-1 mt-2 lg:mt-0 rounded-xl duration-300 cursor-pointer flex items-center justify-center gap-2 text-sm font-semibold"
         >
           <FiSearch className="text-xl" /> Search
         </button>

@@ -200,7 +200,7 @@ const NavBar = () => {
                       className={`relative px-3 lg:px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
                         active
                           ? "bg-[#EFF6FF] text-[#2685E8]"
-                          : "text-[#52627A] hover:text-[#142B50] hover:bg-slate-50"
+                          : "text-[#52627A] hover:text-secondary hover:bg-[#EFF6FF]"
                       }`}
                     >
                       {type.name}
@@ -236,30 +236,15 @@ const NavBar = () => {
                     onClick={() => setProfileOpen((prev) => !prev)}
                     aria-label="Toggle profile menu"
                     aria-expanded={profileOpen}
-                    className={`flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-full border transition-all duration-200 ${
-                      profileOpen
-                        ? "bg-[#EFF6FF] border-blue-200 shadow-sm"
-                        : "bg-white border-slate-200 hover:border-blue-200 hover:bg-slate-50"
+                    className={`flex items-center gap-3 transition-all duration-200
+                     
                     }`}
                   >
-                    <div className="w-9 h-9 rounded-full bg-[#142B50] text-white flex items-center justify-center text-sm font-bold shadow-sm">
+                    <div className="w-10 h-10 rounded-full bg-[#142B50] text-white flex items-center justify-center text-sm font-bold shadow-sm">
                       {userInitial || <FaUserCircle />}
-                    </div>
+                    </div>                 
 
-                    <div className="text-left hidden lg:block max-w-[110px]">
-                      <p className="text-xs font-bold text-[#142B50] truncate">
-                        {userName}
-                      </p>
-                      <p className="text-[10px] text-slate-400">
-                        My Account
-                      </p>
-                    </div>
-
-                    <FiChevronDown
-                      className={`text-slate-400 transition-transform duration-200 ${
-                        profileOpen ? "rotate-180" : ""
-                      }`}
-                    />
+                    
                   </button>
 
                   {/* PROFILE DROPDOWN */}
