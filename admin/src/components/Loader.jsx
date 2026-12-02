@@ -17,8 +17,8 @@ export default function Loader({ fullScreen = false, text = "" }) {
         {/* Logo */}
         <div className="absolute inset-0 flex items-center justify-center">
           <img
-            src="/icon.svg"
-            alt="TripAlt"
+            src="/icon.png"
+            alt="StayLuxe"
             className="h-6 w-6 object-contain"
           />
         </div>

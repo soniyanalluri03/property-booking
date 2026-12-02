@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { FaMapMarkerAlt, FaSearch } from "react-icons/fa";
 import { IoClose, IoLocationOutline } from "react-icons/io5";
+import { PiMapPinAreaFill, PiMapPinFill } from "react-icons/pi";
 import {
   MapContainer,
   Marker,
@@ -360,20 +362,21 @@ export default function LocationSelector({
       <button
         type="button"
         onClick={handleOpen}
-        className="group flex items-center gap-1 cursor-pointer text-sm md:text-base font-medium text-primary transition-all duration-300 hover:text-secondary"
+        className="group flex items-center gap-1 cursor-pointer text-sm md:text-base font-medium text-secondary transition-all duration-300 hover:text-primary"
       >
-        <VscLocation className="text-[#20244c]" />
+        <PiMapPinFill className="text-primary text-2xl" />
 
         <span>{selected?.name || selected?.city || "Select location"}</span>
 
-        <span className="text-xs transition-transform duration-300 group-hover:text-secondary">
+        <span className="text-xs transition-transform duration-300 group-hover:text-primary">
           <MdOutlineKeyboardArrowDown size={18} />
         </span>
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
-          <div className="relative flex h-[85vh] w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-[99999] flex items-center justify-center overflow-y-auto bg-black/50 p-4 sm:p-6">
+            <div className="relative flex h-[min(85dvh,720px)] max-h-[calc(100dvh-2rem)] min-h-[420px] w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl">
             {/* LEFT PANEL */}
             <div className="flex w-full flex-col md:w-[42%]">
               <div className="flex items-center justify-between border-b px-5 py-4">
@@ -581,9 +584,10 @@ export default function LocationSelector({
                 Confirm
               </button>
             </div>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

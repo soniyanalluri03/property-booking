@@ -337,7 +337,7 @@ export default function SearchBarCore({ onSearch, value }) {
           ref={suggestionRef}
           className="flex flex-row w-full lg:w-[30%] relative p-3 lg:p-2 lg:px-4 border border-gray-200 lg:border-0 rounded-lg lg:rounded-none"
         >
-          <FaHotel className="text-gray-600 text-lg mr-2" />
+          <FaHotel className="text-primary text-lg mr-2 " />
 
           <input
             value={city}
