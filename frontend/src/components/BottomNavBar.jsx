@@ -105,7 +105,7 @@ const getSearchPath = () => {
               >
                 <Icon
                   className={`text-[19px] ${
-                    active ? "text-[#fc7303]" : "text-slate-400"
+                    active ? "text-[#078BDA]" : "text-slate-400"
                   }`}
                 />
               </span>

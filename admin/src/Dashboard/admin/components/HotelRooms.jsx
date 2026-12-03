@@ -154,7 +154,7 @@ function RoomCard({
 
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#fc7303]/60 hover:shadow-lg">
+    <article className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#078BDA]/60 hover:shadow-lg">
       {/* Image */}
       <div className="relative h-52 overflow-hidden bg-gray-100">
         {image ? (
@@ -192,7 +192,7 @@ function RoomCard({
             </div>
 
             <div className="shrink-0 text-right">
-              <p className="text-xl font-bold text-[#fc7303]">
+              <p className="text-xl font-bold text-[#078BDA]">
                 {money(
                   room.price
                 )}
@@ -330,7 +330,7 @@ function RoomCard({
                     key={`${mealIndex}-${String(
                       meal
                     )}`}
-                    className="rounded-full border border-[#fc7303]/30 bg-[#fc7303]/10 px-3 py-1 text-xs font-medium text-[#725d00]"
+                    className="rounded-full border border-[#078BDA]/30 bg-[#078BDA]/10 px-3 py-1 text-xs font-medium text-[#725d00]"
                   >
                     {typeof meal
                       === "string"

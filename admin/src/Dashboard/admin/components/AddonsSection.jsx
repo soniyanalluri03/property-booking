@@ -33,7 +33,7 @@ export default function AddonsSection({ addons, property }) {
           {addons.map((addon) => (
             <article
               key={addon.id}
-              className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:border-[#fc7303]/50 hover:shadow-md"
+              className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:border-[#078BDA]/50 hover:shadow-md"
             >
               <div className="flex items-start justify-between gap-4 p-5">
                 <div className="min-w-0">

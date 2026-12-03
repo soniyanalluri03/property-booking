@@ -11,7 +11,7 @@ const INITIAL_FORM = {
 };
 
 const INPUT_CLASS =
-  "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/40 hover:bg-orange-50/30 focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10";
+  "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/40 hover:bg-orange-50/30 focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10";
 
 export default function AddUser() {
   const navigate = useNavigate();
@@ -74,7 +74,7 @@ export default function AddUser() {
               disabled={saving}
               aria-label="Back to users"
               title="Back to users"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:text-[#fc7303] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:text-[#078BDA] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <FaArrowLeft className="text-base" />
             </button>
@@ -105,7 +105,7 @@ export default function AddUser() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_36px_rgba(32,36,76,0.06)]"
         >
-          <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#fc7303] to-orange-200" />
+          <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#078BDA] to-orange-200" />
 
           <div className="border-b border-slate-100 bg-white px-5 py-5 sm:px-7">
             <h2 className="text-base font-bold text-[#20244c]">Customer Information</h2>
@@ -116,7 +116,7 @@ export default function AddUser() {
 
           <div className="grid gap-x-6 gap-y-5 px-5 py-6 sm:grid-cols-2 sm:px-7">
             <label className="block min-w-0">
-              <span className="text-sm font-semibold text-slate-700">Name <span className="text-[#fc7303]">*</span></span>
+              <span className="text-sm font-semibold text-slate-700">Name <span className="text-[#078BDA]">*</span></span>
               <input
                 type="text"
                 value={form.name}
@@ -129,7 +129,7 @@ export default function AddUser() {
             </label>
 
             <label className="block min-w-0">
-              <span className="text-sm font-semibold text-slate-700">Email <span className="text-[#fc7303]">*</span></span>
+              <span className="text-sm font-semibold text-slate-700">Email <span className="text-[#078BDA]">*</span></span>
               <input
                 type="email"
                 value={form.email}
@@ -154,7 +154,7 @@ export default function AddUser() {
             </label>
 
             <label className="block min-w-0">
-              <span className="text-sm font-semibold text-slate-700">Password <span className="text-[#fc7303]">*</span></span>
+              <span className="text-sm font-semibold text-slate-700">Password <span className="text-[#078BDA]">*</span></span>
               <input
                 type="password"
                 value={form.password}
@@ -181,14 +181,14 @@ export default function AddUser() {
               type="button"
               disabled={saving}
               onClick={() => navigate("/users")}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:text-[#fc7303] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:text-[#078BDA] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-[#20244c] px-6 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#fc7303] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#fc7303]/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-[#20244c] px-6 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#078BDA] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#078BDA]/20 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? "Creating..." : "Create User"}
             </button>

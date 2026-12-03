@@ -26,7 +26,7 @@ const HotelLocation = ({ embedUrl }) => {
         Location
       </h2>
 
-      <div className="h-[200px] w-full overflow-hidden rounded-xl border-2 border-[#fc7303] bg-slate-100 shadow-sm sm:h-[300px]">
+      <div className="h-[200px] w-full overflow-hidden rounded-xl border-2 border-[#078BDA] bg-slate-100 shadow-sm sm:h-[300px]">
         {embedUrl ? (
           <iframe
             title="Hotel Location Map"

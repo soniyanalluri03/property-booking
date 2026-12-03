@@ -140,8 +140,8 @@ export default function UserList() {
         {/* PAGE HEADER */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
               User management
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -152,14 +152,14 @@ export default function UserList() {
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:shadow-sm focus-within:border-[#fc7303] focus-within:ring-4 focus-within:ring-[#fc7303]/10 md:w-80">
+          <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:shadow-sm focus-within:border-[#078BDA] focus-within:ring-4 focus-within:ring-[#078BDA]/10 md:w-80">
           <input
             className="w-full bg-transparent text-sm text-[#20244c] outline-none placeholder:text-slate-400"
             placeholder="Search name, email or phone"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <FaSearch className="text-[#fc7303]" />
+          <FaSearch className="text-[#078BDA]" />
         </div>
         </div>
           
@@ -176,7 +176,7 @@ export default function UserList() {
 
           <Link
             to="/users/add"
-            className="inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/40 focus:ring-offset-2"
+            className="inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/40 focus:ring-offset-2"
           >
             <FaUserPlus />
             Add User
@@ -193,7 +193,7 @@ export default function UserList() {
       {/* TOTAL USERS */}
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-600">
-          Total users <span className="ml-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#fc7303]">{total}</span>
+          Total users <span className="ml-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#078BDA]">{total}</span>
         </p>
       </div>
  
@@ -285,7 +285,7 @@ export default function UserList() {
                           <Link
                             to={`/users/edit/${user.id}`}
                             title="Edit user"
-                            className="rounded-lg border border-orange-100 bg-orange-50 p-2.5 text-[#fc7303] transition hover:border-orange-200 hover:bg-orange-100"
+                            className="rounded-lg border border-orange-100 bg-orange-50 p-2.5 text-[#078BDA] transition hover:border-orange-200 hover:bg-orange-100"
                           >
                             <BiEdit size={18} />
 
@@ -321,7 +321,7 @@ export default function UserList() {
                 <article key={user.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]">
                         <FaUsers />
                       </div>
                       <div className="min-w-0">
@@ -353,7 +353,7 @@ export default function UserList() {
                     <button type="button" title="View user" aria-label={`View ${user.name || "user"}`} onClick={() => navigate(`/users/view/${user.id}`)} className="rounded-lg border border-sky-100 bg-sky-50 p-2.5 text-sky-700 transition hover:bg-sky-100">
                       <FaRegEye size={16} />
                     </button>
-                    <Link to={`/users/edit/${user.id}`} title="Edit user" aria-label={`Edit ${user.name || "user"}`} className="rounded-lg border border-orange-100 bg-orange-50 p-2.5 text-[#fc7303] transition hover:bg-orange-100">
+                    <Link to={`/users/edit/${user.id}`} title="Edit user" aria-label={`Edit ${user.name || "user"}`} className="rounded-lg border border-orange-100 bg-orange-50 p-2.5 text-[#078BDA] transition hover:bg-orange-100">
                       <BiEdit size={16} />
                     </Link>
                     <button type="button" title="Delete user" aria-label={`Delete ${user.name || "user"}`} disabled={deletingId === user.id} onClick={() => handleDelete(user)} className="rounded-lg border border-red-100 bg-red-50 p-2.5 text-red-600 transition hover:bg-red-100 disabled:opacity-50">
@@ -372,7 +372,7 @@ export default function UserList() {
               type="button"
               onClick={() => setPage((current) => Math.max(1, current - 1))}
               disabled={page === 1}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] transition hover:border-[#fc7303]/40 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] transition hover:border-[#078BDA]/40 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
               title="Previous page"
               aria-label="Previous page"
             >
@@ -392,7 +392,7 @@ export default function UserList() {
                 setPage((current) => Math.min(totalPages, current + 1))
               }
               disabled={page === totalPages}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] transition hover:border-[#fc7303]/40 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] transition hover:border-[#078BDA]/40 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
               title="Next page"
               aria-label="Next page"
             >

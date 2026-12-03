@@ -60,7 +60,7 @@ export default function LocationPopup({ onLocationSet }) {
     <div className="fixed inset-0 z-9000 bg-black/40 flex items-center justify-center">
       <div className="bg-white rounded-xl w-[90%] max-w-md p-6 text-center shadow-lg">
 
-        <MdLocationOn className="text-5xl text-[#fc7303] mx-auto mb-3" />
+        <MdLocationOn className="text-5xl text-[#078BDA] mx-auto mb-3" />
 
         <h2 className="text-xl font-semibold text-[#0A1C4F]">
           Enable Location

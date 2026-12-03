@@ -100,7 +100,7 @@ export default function EditUser() {
     return (
       <div className="min-h-[60vh] bg-slate-50/70 px-4 py-10">
         <div className="mx-auto flex min-h-[40vh] max-w-5xl flex-col items-center justify-center gap-3">
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-[#fc7303]" />
+          <span className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-[#078BDA]" />
           <p className="text-sm font-medium text-slate-500">
             Loading user details...
           </p>
@@ -116,7 +116,7 @@ export default function EditUser() {
           <button
             type="button"
             onClick={() => navigate("/users")}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#fc7303]/50 hover:bg-orange-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#078BDA]/50 hover:bg-orange-50"
           >
             <FaArrowLeft /> Back to Users
           </button>
@@ -142,13 +142,13 @@ export default function EditUser() {
               onClick={() => navigate("/users")}
               title="Back to Users"
               aria-label="Back to Users"
-              className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:text-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/25"
+              className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:text-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/25"
             >
               <FaArrowLeft />
             </button>
             <div>
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
                 User management
               </div>
 <div className="flex flex-wrap items-center gap-3">
@@ -184,7 +184,7 @@ export default function EditUser() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_36px_rgba(32,36,76,0.06)]"
         >
-          <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#fc7303] to-orange-200" />
+          <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#078BDA] to-orange-200" />
           <div className="p-5 sm:p-7">
             <div className="mb-6 border-b border-slate-100 pb-5">
               <h2 className="text-lg font-bold text-[#20244c]">
@@ -201,7 +201,7 @@ export default function EditUser() {
                   type="text"
                   value={form.name}
                   onChange={(event) => updateField("name", event.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/40 hover:bg-orange-50/30 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/40 hover:bg-orange-50/30 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                   placeholder="Enter full name"
                   required
                 />
@@ -212,7 +212,7 @@ export default function EditUser() {
                   type="email"
                   value={form.email}
                   onChange={(event) => updateField("email", event.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/40 hover:bg-orange-50/30 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/40 hover:bg-orange-50/30 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                   placeholder="Enter email address"
                   required
                 />
@@ -223,7 +223,7 @@ export default function EditUser() {
                   type="text"
                   value={form.phone}
                   onChange={(event) => updateField("phone", event.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/40 hover:bg-orange-50/30 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/40 hover:bg-orange-50/30 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                   placeholder="Enter phone number"
                 />
               </FormField>
@@ -237,7 +237,7 @@ export default function EditUser() {
                   }
                   placeholder="Leave blank to keep current password"
                   autoComplete="new-password"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/40 hover:bg-orange-50/30 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/40 hover:bg-orange-50/30 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                 />
                 <p className="mt-1.5 text-xs leading-5 text-slate-500">
                   Leave this field empty if you don't want to change the
@@ -256,7 +256,7 @@ export default function EditUser() {
                     onChange={(event) =>
                       updateField("is_active", event.target.checked)
                     }
-                    className="h-4 w-4 accent-[#fc7303]"
+                    className="h-4 w-4 accent-[#078BDA]"
                   />
                 </label>
               </FormField>
@@ -285,14 +285,14 @@ export default function EditUser() {
                 type="button"
                 disabled={saving}
                 onClick={() => navigate("/users")}
-                className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:text-[#fc7303] disabled:opacity-60"
+                className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:text-[#078BDA] disabled:opacity-60"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#fc7303] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#fc7303]/20 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#078BDA] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#078BDA]/20 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? "Saving..." : "Save Changes"}
               </button>
@@ -308,7 +308,7 @@ function FormField({ icon, label, children }) {
   return (
     <label className="block min-w-0">
       <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#20244c]">
-        <span className="text-[#fc7303]">{icon}</span>
+        <span className="text-[#078BDA]">{icon}</span>
         {label}
       </span>
       {children}

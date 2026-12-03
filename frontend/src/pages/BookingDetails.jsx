@@ -223,7 +223,7 @@ export default function BookingDetails() {
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-gray-100 bg-[#f8f9fc] p-5">
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500">
-                  <FaCalendarAlt className="text-[#fc7303]" />
+                  <FaCalendarAlt className="text-[#078BDA]" />
                   Check-in
                 </div>
                 <p className="mt-3 text-lg font-bold text-[#20244c]">
@@ -233,7 +233,7 @@ export default function BookingDetails() {
 
               <div className="rounded-xl border border-gray-100 bg-[#f8f9fc] p-5">
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500">
-                  <FaCalendarAlt className="text-[#fc7303]" />
+                  <FaCalendarAlt className="text-[#078BDA]" />
                   Check-out
                 </div>
                 <p className="mt-3 text-lg font-bold text-[#20244c]">
@@ -402,7 +402,7 @@ export default function BookingDetails() {
                 type="button"
                 disabled={cancelling}
                 onClick={confirmCancel}
-                className="rounded-lg bg-[#fc7303] px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-lg bg-[#078BDA] px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {cancelling ? "Cancelling..." : "Confirm Cancellation"}
               </button>

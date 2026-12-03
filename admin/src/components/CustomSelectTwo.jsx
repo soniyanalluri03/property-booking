@@ -40,9 +40,9 @@ export default function CustomSelectTwo({
           ${
             disabled
               ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400"
-              : `cursor-pointer bg-white hover:border-[#fc7303]/70 focus-visible:border-[#fc7303] focus-visible:ring-4 focus-visible:ring-[#fc7303]/10 ${
+              : `cursor-pointer bg-white hover:border-[#078BDA]/70 focus-visible:border-[#078BDA] focus-visible:ring-4 focus-visible:ring-[#078BDA]/10 ${
                   open
-                    ? "border-[#fc7303] ring-4 ring-[#fc7303]/10"
+                    ? "border-[#078BDA] ring-4 ring-[#078BDA]/10"
                     : "border-slate-200"
                 }`
           }
@@ -95,7 +95,7 @@ export default function CustomSelectTwo({
                 >
                   <span className="truncate">{option.label}</span>
                   {selected && (
-                    <span className="ml-auto pl-3 text-xs font-bold text-[#fc7303]">
+                    <span className="ml-auto pl-3 text-xs font-bold text-[#078BDA]">
                       ✓
                     </span>
                   )}

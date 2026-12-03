@@ -178,7 +178,7 @@ function SidebarContent({ collapsed }) {
   "
 >
   <img
-    src={collapsed ? "/icon.svg" : "/logo.svg"}
+    src={collapsed ? "/icon.png" : "/logo.png"}
     alt="TripAlt"
     onClick={() => navigate("/owner/dashboard")}
     className={`cursor-pointer object-contain ${

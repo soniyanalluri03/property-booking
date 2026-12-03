@@ -298,7 +298,7 @@ export default function AddAdmin() {
           onClick={() => navigate("/admins")}
           aria-label="Back to admins"
           title="Back to admins"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition-all duration-200 hover:border-[#fc7303]/50 hover:bg-orange-50 hover:text-[#fc7303] focus:outline-none focus:ring-4 focus:ring-[#fc7303]/10"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition-all duration-200 hover:border-[#078BDA]/50 hover:bg-orange-50 hover:text-[#078BDA] focus:outline-none focus:ring-4 focus:ring-[#078BDA]/10"
         >
           <FaArrowLeft className="text-base" />
         </button>
@@ -330,7 +330,7 @@ export default function AddAdmin() {
         onSubmit={handleSubmit}
         className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_36px_rgba(32,36,76,0.06)]"
       >
-        <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#fc7303] to-orange-200" />
+        <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#078BDA] to-orange-200" />
         <div className="space-y-7 p-5 sm:p-7">
         <div>
           <h2 className="mb-5 text-lg font-bold tracking-tight text-[#20244c]">
@@ -346,7 +346,7 @@ export default function AddAdmin() {
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
                 placeholder="Enter full name"
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/70 focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/70 focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
               />
             </label>
 
@@ -358,7 +358,7 @@ export default function AddAdmin() {
                 value={form.email}
                 onChange={(event) => updateField("email", event.target.value)}
                 placeholder="Enter email"
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/70 focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/70 focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
               />
             </label>
 
@@ -370,7 +370,7 @@ export default function AddAdmin() {
                 value={form.phone}
                 onChange={(event) => updateField("phone", event.target.value)}
                 placeholder="Enter phone number"
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/70 focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/70 focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
               />
             </label>
 
@@ -386,7 +386,7 @@ export default function AddAdmin() {
                   updateField("password", event.target.value)
                 }
                 placeholder="Minimum 6 characters"
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/70 focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/70 focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
               />
             </label>
 
@@ -399,7 +399,7 @@ export default function AddAdmin() {
                   onClick={() => setRoleDropdownOpen((prev) => !prev)}
                   aria-haspopup="listbox"
                   aria-expanded={roleDropdownOpen}
-                  className={`flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-[#20244c] shadow-sm outline-none transition-all duration-200 hover:border-slate-300 hover:shadow-md focus-visible:border-[#fc7303] focus-visible:ring-4 focus-visible:ring-[#fc7303]/10 ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-[#20244c] shadow-sm outline-none transition-all duration-200 hover:border-slate-300 hover:shadow-md focus-visible:border-[#078BDA] focus-visible:ring-4 focus-visible:ring-[#078BDA]/10 ${
                     roleDropdownOpen ? "border-[#20244c] shadow-md" : ""
                   }`}
                 >
@@ -456,10 +456,10 @@ export default function AddAdmin() {
                 Account Status
               </span>
 
-              <label className="mt-1.5 flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 transition hover:border-[#fc7303]/50 hover:bg-orange-50/30 has-[:checked]:border-[#fc7303]/50 has-[:checked]:bg-orange-50/40 focus-within:ring-2 focus-within:ring-[#fc7303]/20">
+              <label className="mt-1.5 flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 transition hover:border-[#078BDA]/50 hover:bg-orange-50/30 has-[:checked]:border-[#078BDA]/50 has-[:checked]:bg-orange-50/40 focus-within:ring-2 focus-within:ring-[#078BDA]/20">
                 <input
                   type="checkbox"
-                  className="h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#fc7303] checked:bg-[#fc7303] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc7303]/30"
+                  className="h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#078BDA] checked:bg-[#078BDA] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BDA]/30"
                   checked={form.is_active}
                   onChange={(event) =>
                     updateField("is_active", event.target.checked)
@@ -495,7 +495,7 @@ export default function AddAdmin() {
                     updateField("aadhar", event.target.value)
                   }
                   placeholder="Enter Aadhaar number"
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/70 focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/70 focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
                 />
               </label>
 
@@ -507,7 +507,7 @@ export default function AddAdmin() {
                   value={form.pan}
                   onChange={(event) => updateField("pan", event.target.value)}
                   placeholder="Enter PAN number"
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#fc7303]/70 focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-[#078BDA]/70 focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10 autofill:shadow-[inset_0_0_0_1000px_white] autofill:[-webkit-text-fill-color:#20244c]"
                 />
               </label>
             </div>
@@ -531,10 +531,10 @@ export default function AddAdmin() {
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50 focus-within:ring-2 focus-within:ring-[#fc7303]/20">
+              <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50 focus-within:ring-2 focus-within:ring-[#078BDA]/20">
                 <input
                   type="checkbox"
-                  className="h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#fc7303] checked:bg-[#fc7303] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc7303]/30"
+                  className="h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#078BDA] checked:bg-[#078BDA] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BDA]/30"
                   checked={allPermissionsSelected}
                   onChange={toggleAllPermissions}
                 />
@@ -553,13 +553,13 @@ export default function AddAdmin() {
                     key={property.id}
                     className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${
                       form.property_ids.includes(property.id)
-                        ? "border-[#fc7303]/60 bg-orange-50/40"
+                        ? "border-[#078BDA]/60 bg-orange-50/40"
                         : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70"
                     }`}
                   >
                     <input
                       type="checkbox"
-                      className="h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#fc7303] checked:bg-[#fc7303] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc7303]/30"
+                      className="h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#078BDA] checked:bg-[#078BDA] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BDA]/30"
                       checked={form.property_ids.includes(property.id)}
                       onChange={() => toggleProperty(property.id)}
                     />
@@ -596,10 +596,10 @@ export default function AddAdmin() {
               </div>
             </div>
             <div className="mb-4 flex justify-start pl-5">
-              <label className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50 focus-within:ring-2 focus-within:ring-[#fc7303]/20">
+              <label className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50 focus-within:ring-2 focus-within:ring-[#078BDA]/20">
                 <input
                   type="checkbox"
-                  className="m-0 h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#fc7303] checked:bg-[#fc7303] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc7303]/30"
+                  className="m-0 h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#078BDA] checked:bg-[#078BDA] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BDA]/30"
                   checked={allPermissionsSelected}
                   onChange={toggleAllPermissions}
                 />
@@ -629,13 +629,13 @@ export default function AddAdmin() {
                             key={permission.id}
                             className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${
                               form.permission_ids.includes(permission.id)
-                                ? "border-[#fc7303]/60 bg-orange-50/40"
+                                ? "border-[#078BDA]/60 bg-orange-50/40"
                                 : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70"
                             }`}
                           >
                             <input
                               type="checkbox"
-                              className="m-0 mt-0.5 h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#fc7303] checked:bg-[#fc7303] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fc7303]/30"
+                              className="m-0 mt-0.5 h-5 w-5 shrink-0 appearance-none cursor-pointer rounded-md border-2 border-slate-300 bg-white transition-all duration-200 checked:border-[#078BDA] checked:bg-[#078BDA] checked:after:block checked:after:text-center checked:after:text-sm checked:after:font-bold checked:after:leading-4 checked:after:text-white checked:after:content-['✓'] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BDA]/30"
                               checked={form.permission_ids.includes(
                                 permission.id,
                               )}
@@ -663,7 +663,7 @@ export default function AddAdmin() {
         )}
 
         {form.role === "super_admin" && (
-          <div className="rounded-xl border border-[#fc7303]/25 bg-orange-50/70 p-4 text-sm leading-6 text-[#20244c]">
+          <div className="rounded-xl border border-[#078BDA]/25 bg-orange-50/70 p-4 text-sm leading-6 text-[#20244c]">
             Super Admin has full platform access automatically. Property
             assignments and individual permissions are not required.
           </div>
@@ -674,7 +674,7 @@ export default function AddAdmin() {
             type="button"
             disabled={saving}
             onClick={() => navigate("/admins")}
-            className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#fc7303]/20 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#078BDA]/20 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -682,7 +682,7 @@ export default function AddAdmin() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-[#20244c] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-400 focus:outline-none focus:ring-2 focus:ring-[#fc7303]/30 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl bg-[#20244c] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-400 focus:outline-none focus:ring-2 focus:ring-[#078BDA]/30 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? "Creating..." : "Create Admin"}
           </button>

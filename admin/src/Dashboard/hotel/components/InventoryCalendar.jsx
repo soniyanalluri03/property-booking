@@ -100,7 +100,7 @@ export default function InventoryCalendar({ value, onChange }) {
                   isSelected
                     ? "bg-[#20244c] text-white"
                     : isToday
-                    ? "border border-[#fc7303]"
+                    ? "border border-[#078BDA]"
                     : "hover:bg-gray-100"
                 }
               `}

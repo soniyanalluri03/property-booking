@@ -193,7 +193,7 @@ return (
      <div className="mx-auto max-w-7xl space-y-6">
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#fc7303]">
+        <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#078BDA]">
           Property management
         </p>
         <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -204,7 +204,7 @@ return (
         </p>
       </div>
 
-      <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 focus-within:border-[#fc7303] focus-within:ring-4 focus-within:ring-[#fc7303]/10 lg:max-w-sm">
+      <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 focus-within:border-[#078BDA] focus-within:ring-4 focus-within:ring-[#078BDA]/10 lg:max-w-sm">
         <input
           className="w-full bg-transparent text-sm text-[#20244c] outline-none placeholder:text-slate-400"
           placeholder="Search property, city, area, type"
@@ -214,13 +214,13 @@ return (
             setPage(1);
           }}
         />
-        <FaSearch className="shrink-0 text-[#fc7303]" />
+        <FaSearch className="shrink-0 text-[#078BDA]" />
       </div>
     </div>
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-600">
           Total properties
-          <span className="ml-2 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#fc7303]">
+          <span className="ml-2 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#078BDA]">
             {filteredProperties.length}
           </span>
         </p>
@@ -311,7 +311,7 @@ return (
           type="button"
           onClick={exportExcel}
           disabled={!filteredProperties.length}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <BiExport className="text-base" />
           Export
@@ -319,7 +319,7 @@ return (
 
         <Link
           to="/owner/properties/add"
-          className="inline-flex h-10 items-center justify-center rounded-xl bg-[#20244c] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/40 focus:ring-offset-2"
+          className="inline-flex h-10 items-center justify-center rounded-xl bg-[#20244c] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/40 focus:ring-offset-2"
         >
           + Add Property
         </Link>
@@ -478,7 +478,7 @@ return (
 
                     <Link
                       to={`/owner/properties/edit/${property.id}`}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#fc7303] transition-all duration-200 hover:border-orange-200 hover:bg-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#078BDA] transition-all duration-200 hover:border-orange-200 hover:bg-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-200"
                       title="Edit Property"
                     >
                       <FaRegEdit className="text-sm" />

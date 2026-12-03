@@ -312,7 +312,7 @@ useEffect(() => {
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#fc7303]">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#078BDA]">
             Property Owner
           </p>
 
@@ -363,7 +363,7 @@ useEffect(() => {
         <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#fc7303]">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#078BDA]">
                 Selected Property
               </p>
 
@@ -379,7 +379,7 @@ useEffect(() => {
               </p>
             </div>
 
-            <span className="w-fit rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold capitalize text-[#fc7303]">
+            <span className="w-fit rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold capitalize text-[#078BDA]">
               {String(selectedProperty.property_type || "").replaceAll(
                 "_",
                 " ",
@@ -424,7 +424,7 @@ useEffect(() => {
       {/* Loading Earnings */}
       {loadingEarnings ? (
         <section className="rounded-xl border border-gray-200 bg-white px-6 py-20 text-center shadow-sm">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-[#fc7303]" />
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-[#078BDA]" />
 
           <p className="mt-4 text-sm font-semibold text-[#20244c]">
             Loading earnings data...
@@ -484,7 +484,7 @@ useEffect(() => {
                     <Line
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#fc7303"
+                      stroke="#078BDA"
                       strokeWidth={3}
                       dot={{ r: 3 }}
                       activeDot={{ r: 5 }}
@@ -569,7 +569,7 @@ useEffect(() => {
                 </p>
               </div>
 
-              <span className="w-fit rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-[#fc7303]">
+              <span className="w-fit rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-[#078BDA]">
                 {sortedEarnings.length} days
               </span>
             </div>
@@ -595,7 +595,7 @@ useEffect(() => {
                         </p>
                       </div>
 
-                      <p className="text-lg font-bold text-[#fc7303]">
+                      <p className="text-lg font-bold text-[#078BDA]">
                         {money(row.amount)}
                       </p>
                     </div>
@@ -629,7 +629,7 @@ function SummaryCard({ label, value, subValue, icon }) {
           )}
         </div>
 
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-lg text-[#fc7303]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-lg text-[#078BDA]">
           {icon}
         </div>
       </div>

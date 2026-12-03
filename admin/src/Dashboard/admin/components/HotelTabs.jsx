@@ -16,7 +16,7 @@ export default function HotelTabs({ activeTab, setActiveTab }) {
           ${
             activeTab === tab.id
               ? "bg-[#0A1C4F] text-white border-[#0A1C4F]"
-              : "bg-orange-50 hover:bg-[#20244c] hover:text-white border border-[#fc7303] text-[#fc7303] duration-300 hover:border-[#0A1C4F]"
+              : "bg-orange-50 hover:bg-[#20244c] hover:text-white border border-[#078BDA] text-[#078BDA] duration-300 hover:border-[#0A1C4F]"
           }`}
         >
           {tab.label}

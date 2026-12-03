@@ -662,7 +662,7 @@ if (missingFields.length > 0) {
           <button
             disabled={!agree || submitting}
             onClick={handleConfirm}
-            className={`px-6 py-3 rounded-lg shadow-md font-semibold transition ${agree && !submitting ? "bg-primary hover:bg-[#fc7303] text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+            className={`px-6 py-3 rounded-lg shadow-md font-semibold transition ${agree && !submitting ? "bg-primary hover:bg-[#078BDA] text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
           >
             {submitting
               ? paymentMethod === "pay_online"

@@ -127,7 +127,7 @@ export default function HotelReviews({
         className="w-full bg-transparent text-sm text-[#0A1C4F] outline-none placeholder:text-gray-400"
       />
 
-      <FaSearch className="shrink-0 text-[#fc7303]" />
+      <FaSearch className="shrink-0 text-[#078BDA]" />
     </div>
 
     <CustomSelect

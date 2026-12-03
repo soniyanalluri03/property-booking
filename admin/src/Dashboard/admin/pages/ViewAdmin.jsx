@@ -37,7 +37,7 @@ export default function ViewAdmin() {
           <button
             type="button"
             onClick={() => navigate("/admins")}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#fc7303]/50 hover:bg-orange-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#078BDA]/50 hover:bg-orange-50"
           >
             <FaArrowLeft /> Back to Admins
           </button>
@@ -60,13 +60,13 @@ export default function ViewAdmin() {
               onClick={() => navigate(-1)}
               title="Back to Admins"
               aria-label="Back to Admins"
-              className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#fc7303]/50 hover:bg-orange-50 hover:text-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/30"
+              className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#078BDA]/50 hover:bg-orange-50 hover:text-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/30"
             >
               <FaArrowLeft />
             </button>
             <div>
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
                 Admin management
               </div>
               <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">Admin Details</h1>
@@ -79,11 +79,11 @@ export default function ViewAdmin() {
 
         {/* ADMIN PROFILE SUMMARY */}
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_36px_rgba(32,36,76,0.06)]">
-          <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#fc7303] to-orange-200" />
+          <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#078BDA] to-orange-200" />
           <div className="p-5 sm:p-7">
             <div className="flex flex-col gap-5 border-b border-slate-100 pb-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-4">
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-[#fc7303] ring-1 ring-orange-100 sm:h-20 sm:w-20">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-[#078BDA] ring-1 ring-orange-100 sm:h-20 sm:w-20">
                   <FaUserShield className="text-2xl sm:text-3xl" />
                 </div>
                 <div className="min-w-0">
@@ -135,7 +135,7 @@ export default function ViewAdmin() {
             {/* ACCESS PERMISSIONS */}
             <section className="mt-8 border-t border-slate-100 pt-6">
               <div className="mb-3 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303] ring-1 ring-orange-100">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA] ring-1 ring-orange-100">
                   <FaUserShield />
                 </div>
                 <div>
@@ -163,7 +163,7 @@ export default function ViewAdmin() {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-[#20244c] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] focus:outline-none focus:ring-4 focus:ring-[#fc7303]/20"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-[#20244c] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] focus:outline-none focus:ring-4 focus:ring-[#078BDA]/20"
             >
               Back to Admins
             </button>
@@ -187,7 +187,7 @@ function InfoCard({ icon, label, value }) {
   return (
     <div className="group min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-orange-200 hover:bg-orange-50/30">
       <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#fc7303] shadow-sm ring-1 ring-slate-100">{icon}</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#078BDA] shadow-sm ring-1 ring-slate-100">{icon}</span>
         {label}
       </p>
       <p className="break-words text-sm font-semibold text-[#20244c]">{value || "N/A"}</p>

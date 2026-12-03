@@ -181,7 +181,7 @@ export default function OwnerDashboard() {
       {/* Header */}
       <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#07183F] via-[#0A1C4F] to-[#20244c] px-5 py-7 shadow-sm md:px-7">
         <div
-          className="absolute -right-16 -top-20 h-60 w-60 rounded-full bg-[#fc7303]/10 blur-3xl"
+          className="absolute -right-16 -top-20 h-60 w-60 rounded-full bg-[#078BDA]/10 blur-3xl"
           aria-hidden="true"
         />
 
@@ -192,7 +192,7 @@ export default function OwnerDashboard() {
 
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fc7303]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#078BDA]">
               Property Owner
             </p>
 
@@ -210,7 +210,7 @@ export default function OwnerDashboard() {
             </p>
           </div>
 
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-2xl text-[#fc7303]">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-2xl text-[#078BDA]">
             <IoHomeSharp />
           </div>
         </div>
@@ -322,12 +322,12 @@ export default function OwnerDashboard() {
         {/* Booking card */}
         <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#081A46] to-[#20244c] p-6 text-white shadow-sm">
           <div
-            className="absolute -right-12 -top-14 h-44 w-44 rounded-full bg-[#fc7303]/10 blur-2xl"
+            className="absolute -right-12 -top-14 h-44 w-44 rounded-full bg-[#078BDA]/10 blur-2xl"
             aria-hidden="true"
           />
 
           <div className="relative">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#fc7303]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#078BDA]">
               <FaCalendarCheck />
             </div>
 
@@ -344,7 +344,7 @@ export default function OwnerDashboard() {
                 Total Bookings
               </p>
 
-              <p className="mt-1 text-lg font-semibold text-[#fc7303]">
+              <p className="mt-1 text-lg font-semibold text-[#078BDA]">
                 {totalBookings}
               </p>
             </div>
@@ -357,7 +357,7 @@ export default function OwnerDashboard() {
       <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
         <div className="flex flex-col gap-4 bg-gradient-to-r from-[#0A1C4F] to-[#20244c] px-5 py-6 md:flex-row md:items-center md:justify-between md:px-6">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#fc7303]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#078BDA]">
               Earnings
             </p>
 
@@ -387,7 +387,7 @@ function DashboardCard({
   icon,
 }) {
   return (
-    <article className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#fc7303]/50 hover:shadow-md">
+    <article className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#078BDA]/50 hover:shadow-md">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
@@ -403,7 +403,7 @@ function DashboardCard({
           </p>
         </div>
 
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#20244c]/5 text-lg text-[#20244c] transition group-hover:bg-[#fc7303]/15 group-hover:text-[#8A7000]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#20244c]/5 text-lg text-[#20244c] transition group-hover:bg-[#078BDA]/15 group-hover:text-[#8A7000]">
           {icon}
         </div>
       </div>
@@ -432,7 +432,7 @@ function PerformanceCard({
   return (
     <article className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
       <div className="flex items-start gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fc7303]/15 text-lg text-[#8A7000]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#078BDA]/15 text-lg text-[#8A7000]">
           {icon}
         </div>
 
@@ -453,7 +453,7 @@ function PerformanceCard({
           {progress !== undefined && (
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-gray-100">
               <div
-                className="h-full rounded-full bg-[#fc7303] transition-all duration-500"
+                className="h-full rounded-full bg-[#078BDA] transition-all duration-500"
                 style={{
                   width: `${safeProgress}%`,
                 }}

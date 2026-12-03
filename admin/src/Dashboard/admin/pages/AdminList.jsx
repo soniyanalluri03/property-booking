@@ -226,8 +226,8 @@ export default function AdminList() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
               Admin management
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">Admins</h1>
@@ -236,14 +236,14 @@ export default function AdminList() {
             </p>
           </div>
         </div>
-        <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:shadow-sm focus-within:border-[#fc7303] focus-within:ring-4 focus-within:ring-[#fc7303]/10 lg:w-80">
+        <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:shadow-sm focus-within:border-[#078BDA] focus-within:ring-4 focus-within:ring-[#078BDA]/10 lg:w-80">
           <input
             className="w-full bg-transparent text-sm text-[#20244c] outline-none placeholder:text-slate-400"
             placeholder="Search name, email or phone"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <FaSearch className="text-[#fc7303]" />
+          <FaSearch className="text-[#078BDA]" />
         </div>
       </div>
 
@@ -264,7 +264,7 @@ export default function AdminList() {
         {canCreate && (
           <Link
             to="/admins/add"
-            className="ml-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/40 focus:ring-offset-2"
+            className="ml-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/40 focus:ring-offset-2"
           >
             + Add Admin
           </Link>
@@ -345,7 +345,7 @@ export default function AdminList() {
                 paginatedAdmins.map((admin, index) => (
                   <tr
                     key={admin.id}
-                    className={`border-b border-slate-100 transition-colors duration-150 hover:border-[#fc7303]/30 hover:bg-orange-50/60 ${
+                    className={`border-b border-slate-100 transition-colors duration-150 hover:border-[#078BDA]/30 hover:bg-orange-50/60 ${
                       index % 2 === 0 ? "bg-white" : "bg-slate-50/50"
                     }`}
                   >
@@ -453,7 +453,7 @@ export default function AdminList() {
                         {canUpdate && (
                           <Link
                             to={`/admins/edit/${admin.id}`}
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#fc7303] transition-all duration-200 hover:border-purple-200 hover:bg-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-200"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#078BDA] transition-all duration-200 hover:border-purple-200 hover:bg-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-200"
                             title="Edit admin"
                           >
                             <BiEdit size={18} />
@@ -496,7 +496,7 @@ export default function AdminList() {
             type="button"
             onClick={() => setPage((current) => Math.max(1, current - 1))}
             disabled={page === 1}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:text-[#fc7303] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:text-[#078BDA] disabled:cursor-not-allowed disabled:opacity-40"
             title="Previous page"
             aria-label="Previous page"
           >
@@ -516,7 +516,7 @@ export default function AdminList() {
               setPage((current) => Math.min(totalPages, current + 1))
             }
             disabled={page === totalPages}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:text-[#fc7303] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:text-[#078BDA] disabled:cursor-not-allowed disabled:opacity-40"
             title="Next page"
             aria-label="Next page"
           >

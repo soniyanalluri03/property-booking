@@ -130,7 +130,7 @@ export default function OwnerPricings() {
         {roomTypes.map((room, index) => (
           <div
             key={index}
-            className="bg-white p-5 rounded-xl shadow-sm border border-[#fc7303] space-y-3"
+            className="bg-white p-5 rounded-xl shadow-sm border border-[#078BDA] space-y-3"
           >
             <h3 className="font-semibold text-[#20244c]">
               {room.name}
@@ -193,33 +193,33 @@ export default function OwnerPricings() {
 
       <div className="grid grid-col-1 md:grid-cols-2 gap-6">
         {/* RECOMMENDATIONS SECTION */}
-      <div className="bg-white p-6 rounded-xl shadow-md border border-[#fc7303] space-y-4 ">
+      <div className="bg-white p-6 rounded-xl shadow-md border border-[#078BDA] space-y-4 ">
         <h2 className="text-xl font-bold text-[#20244c] flex items-center gap-2">
           Recommended For You
         </h2>
 
         <ul className="space-y-2 text-gray-700">
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Increase room price on weekends to match high demand.
           </li>
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Add 10–20% discount on weekdays to boost occupancy.
           </li>
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Update pricing regularly to stay competitive in your area.
           </li>
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Reduce price if occupancy is below 40% this week.
           </li>
         </ul>
       </div>
 
       {/* MY PROMOTIONS SECTION */}
-      <div className="bg-white p-6 rounded-xl shadow-md border border-[#fc7303] space-y-4 ">
+      <div className="bg-white p-6 rounded-xl shadow-md border border-[#078BDA] space-y-4 ">
         <h2 className="text-xl font-bold text-[#20244c] flex items-center gap-2">
           My Promotions
         </h2>
@@ -249,33 +249,33 @@ export default function OwnerPricings() {
       </div>
 
       {/* PROMOTION BENEFITS SECTION */}
-      <div className="bg-white p-6 rounded-xl shadow-md border border-[#fc7303] space-y-4">
+      <div className="bg-white p-6 rounded-xl shadow-md border border-[#078BDA] space-y-4">
         <h2 className="text-xl font-bold text-[#20244c]">
           Benefits of Promotions
         </h2>
 
         <ul className="space-y-2 text-gray-700">
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Attract more customers during low occupancy days.
           </li>
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Increase visibility in search results.
           </li>
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Get more repeat customers with exclusive offers.
           </li>
           <li className="flex gap-2">
-            <span className="text-[#fc7303] font-bold">•</span>
+            <span className="text-[#078BDA] font-bold">•</span>
             Improve conversion rate with competitive pricing.
           </li>
         </ul>
       </div>
 
       {/* SMART PRICING TIPS */}
-      <div className="bg-white p-6 rounded-xl shadow-md border border-[#fc7303] space-y-4">
+      <div className="bg-white p-6 rounded-xl shadow-md border border-[#078BDA] space-y-4">
         <h2 className="text-xl font-bold text-[#20244c]">Smart Pricing Tips</h2>
 
         <ul className="space-y-2 text-gray-700">
@@ -328,7 +328,7 @@ function Input({ value, onChange }) {
       onChange={(e) => onChange(Number(e.target.value))}
       className="
         w-28 p-2 rounded-lg border border-gray-300
-        focus:outline-none focus:ring-2 focus:ring-[#fc7303]/70
+        focus:outline-none focus:ring-2 focus:ring-[#078BDA]/70
       "
     />
   );
@@ -344,7 +344,7 @@ function MobileField({ label, value, onChange }) {
         onChange={(e) => onChange(Number(e.target.value))}
         className="
           w-28 p-2 rounded-lg border border-gray-300 text-right
-          focus:outline-none focus:ring-2 focus:ring-[#fc7303]/70
+          focus:outline-none focus:ring-2 focus:ring-[#078BDA]/70
         "
       />
     </div>

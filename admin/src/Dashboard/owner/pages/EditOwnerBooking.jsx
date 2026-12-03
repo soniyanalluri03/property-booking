@@ -309,7 +309,7 @@ export default function EditOwnerBooking() {
         </section>
 
         {/* Editable Status */}
-        <section className="rounded-2xl border border-[#fc7303]/30 bg-white shadow-sm">
+        <section className="rounded-2xl border border-[#078BDA]/30 bg-white shadow-sm">
           <div className="border-b border-gray-100 px-5 py-4">
             <h2 className="font-semibold text-[#0A1C4F]">
               Booking & Payment Status

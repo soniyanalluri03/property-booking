@@ -43,7 +43,7 @@ export default function TransferPropertyModal({
                 onChange={(event) =>
                   setSelectedTransferUser(event.target.value)
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#20244c] shadow-sm outline-none transition focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10"
               >
                 <option value="">Select person</option>
 
@@ -75,7 +75,7 @@ export default function TransferPropertyModal({
                 type="button"
                 onClick={onTransfer}
                 disabled={transferLoading || !selectedTransferUser}
-                className="rounded-xl bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-xl bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {transferLoading ? "Transferring..." : "Transfer"}
               </button>

@@ -376,15 +376,15 @@ export default function AddHotel() {
             <button
               type="button"
               onClick={() => navigate("/hotels")}
-              className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#fc7303]/50 hover:bg-orange-50 hover:text-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/30"
+              className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#20244c] shadow-sm transition hover:border-[#078BDA]/50 hover:bg-orange-50 hover:text-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/30"
               title="Back to Properties"
               aria-label="Back to Properties"
             >
               <FaArrowLeft />
             </button>
             <div>
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
                 Property management
               </div>
               <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -396,7 +396,7 @@ export default function AddHotel() {
             </div>
           </div>
           <div className="flex w-fit items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
               </svg>
@@ -477,7 +477,7 @@ export default function AddHotel() {
               type="submit"
               form="add-property-form"
               disabled={saving || masters.loading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#20244c]/10 transition hover:bg-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/40 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#20244c]/10 transition hover:bg-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/40 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
                 <>

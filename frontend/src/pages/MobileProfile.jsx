@@ -55,7 +55,7 @@ export default function MobileProfile() {
   return (
     <div className="min-h-screen bg-[#f3f4f6] px-4 pb-6 pt-25 md:hidden ">
       {/* User Card */}
-      <section className="flex items-center gap-4 rounded-[28px] bg-gradient-to-r from-[#fc7303] to-[#20244c] p-5 text-white shadow-lg">
+      <section className="flex items-center gap-4 rounded-[28px] bg-gradient-to-r from-[#078BDA] to-[#20244c] p-5 text-white shadow-lg">
         <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full border-2 border-white/20 bg-white/20 text-3xl font-bold">
           {initial}
         </div>
@@ -88,7 +88,7 @@ export default function MobileProfile() {
                 onClick={() => navigate(path)}
                 className="flex min-h-[60px] w-full items-center gap-4 px-5 text-left transition hover:bg-orange-50/50"
               >
-                <Icon className="shrink-0 text-lg text-[#fc7303]" />
+                <Icon className="shrink-0 text-lg text-[#078BDA]" />
 
                 <span className="flex-1 text-sm font-medium text-[#20244c]">
                   {label}

@@ -49,7 +49,7 @@ const cleanPayload = (tab, form) => {
   return payload;
 };
 
-const inputClass = "mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-[#20244c] outline-none transition focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-orange-100";
+const inputClass = "mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-[#20244c] outline-none transition focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-orange-100";
 const labelClass = "block text-sm font-semibold text-slate-700";
 
 export default function MasterData() {
@@ -204,8 +204,8 @@ export default function MasterData() {
     <div className="min-h-full space-y-7 bg-slate-50/70 p-4 sm:p-6 lg:p-8">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
             System configuration
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">Master Data</h1>
@@ -214,7 +214,7 @@ export default function MasterData() {
           </p>
         </div>
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]">
             <FaLayerGroup size={20} />
           </span>
           <div>
@@ -231,7 +231,7 @@ export default function MasterData() {
         {[
           { label: "Total records", value: rows.length, icon: FaLayerGroup, style: "bg-blue-50 text-[#20244c]" },
           { label: "Active records", value: activeCount, icon: IoCheckmarkCircleOutline, style: "bg-emerald-50 text-emerald-600" },
-          { label: "Inactive records", value: inactiveCount, icon: FaRegTrashAlt, style: "bg-orange-50 text-[#fc7303]" },
+          { label: "Inactive records", value: inactiveCount, icon: FaRegTrashAlt, style: "bg-orange-50 text-[#078BDA]" },
         ].map((item) => (
           <div key={item.label} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.style}`}><item.icon size={21} /></span>
@@ -257,7 +257,7 @@ export default function MasterData() {
                   : "border-slate-200 bg-slate-50 text-slate-600 hover:border-orange-200 hover:bg-orange-50/60"
               }`}
             >
-              <Icon size={19} className={tab === key ? "text-[#fc7303]" : "text-slate-400"} />
+              <Icon size={19} className={tab === key ? "text-[#078BDA]" : "text-slate-400"} />
               <span className="mt-3 text-xs font-semibold leading-4 sm:text-sm">{label}</span>
             </button>
           ))}
@@ -281,7 +281,7 @@ export default function MasterData() {
           <form onSubmit={save} className="p-5 sm:p-7">
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {tab === "states" && (
-                <label className={labelClass}>Country <span className="text-[#fc7303]">*</span>
+                <label className={labelClass}>Country <span className="text-[#078BDA]">*</span>
                   <select required className={inputClass} value={form.country_id} onChange={(e) => setForm((p) => ({ ...p, country_id: e.target.value }))}>
                     <option value="">Select country</option>
                     {countries.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
@@ -289,18 +289,18 @@ export default function MasterData() {
                 </label>
               )}
               {tab === "cities" && (
-                <label className={labelClass}>State <span className="text-[#fc7303]">*</span>
+                <label className={labelClass}>State <span className="text-[#078BDA]">*</span>
                   <select required className={inputClass} value={form.state_id} onChange={(e) => setForm((p) => ({ ...p, state_id: e.target.value }))}>
                     <option value="">Select state</option>
                     {states.map((item) => <option key={item.id} value={item.id}>{item.name} ({countryName(item.country_id)})</option>)}
                   </select>
                 </label>
               )}
-              <label className={labelClass}>Name <span className="text-[#fc7303]">*</span>
+              <label className={labelClass}>Name <span className="text-[#078BDA]">*</span>
                 <input required className={inputClass} placeholder={`Enter ${currentLabel.toLowerCase()} name`} value={form.name || ""} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} />
               </label>
               {["countries", "states", "paymentMethods", "propertyTypes"].includes(tab) && (
-                <label className={labelClass}>Code {["paymentMethods", "propertyTypes"].includes(tab) && <span className="text-[#fc7303]">*</span>}
+                <label className={labelClass}>Code {["paymentMethods", "propertyTypes"].includes(tab) && <span className="text-[#078BDA]">*</span>}
                   <input required={["paymentMethods", "propertyTypes"].includes(tab)} className={inputClass} placeholder="Enter unique code" value={form.code || ""} onChange={(e) => setForm((p) => ({ ...p, code: e.target.value }))} />
                 </label>
               )}
@@ -331,7 +331,7 @@ export default function MasterData() {
                     ["addons_required", "Add-ons required"],
                   ].map(([key, label]) => (
                     <label key={key} className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700 transition hover:border-orange-200">
-                      <input type="checkbox" className="h-4 w-4 accent-[#fc7303]" checked={Boolean(form[key])} onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))} />
+                      <input type="checkbox" className="h-4 w-4 accent-[#078BDA]" checked={Boolean(form[key])} onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))} />
                       {label}
                     </label>
                   ))}
@@ -341,7 +341,7 @@ export default function MasterData() {
 
             <div className="mt-6 flex flex-col-reverse justify-end gap-3 sm:flex-row">
               {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ ...emptyForms[tab] }); setError(""); }} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">Cancel edit</button>}
-              <button type="submit" disabled={saving} className="flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#fc7303] disabled:cursor-not-allowed disabled:opacity-60">
+              <button type="submit" disabled={saving} className="flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#078BDA] disabled:cursor-not-allowed disabled:opacity-60">
                 {editingId ? <FaEdit /> : <FaPlus />}
                 {saving ? "Saving..." : editingId ? "Update record" : "Add record"}
               </button>
@@ -401,7 +401,7 @@ export default function MasterData() {
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2">
                         <button type="button" aria-label={`View ${row.name}`} onClick={() => setViewingRow(row)} className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"><FaRegEye size={14} /></button>
-                        {canUpdate && <button type="button" aria-label={`Edit ${row.name}`} onClick={() => edit(row)} className="rounded-lg border border-orange-100 bg-orange-50 p-2.5 text-[#fc7303] transition hover:bg-orange-100"><BiEdit size={15} /></button>}
+                        {canUpdate && <button type="button" aria-label={`Edit ${row.name}`} onClick={() => edit(row)} className="rounded-lg border border-orange-100 bg-orange-50 p-2.5 text-[#078BDA] transition hover:bg-orange-100"><BiEdit size={15} /></button>}
                         {canDelete && <button type="button" aria-label={`Delete ${row.name}`} onClick={() => remove(row)} className="rounded-lg border border-red-100 bg-red-50 p-2.5 text-red-600 transition hover:bg-red-100"><FaRegTrashAlt size={14} /></button>}
                       </div>
                     </td>
@@ -418,7 +418,7 @@ export default function MasterData() {
           <div role="dialog" aria-modal="true" aria-labelledby="master-detail-title" className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-slate-100 p-5 sm:p-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#fc7303]">{currentLabel} details</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#078BDA]">{currentLabel} details</p>
                 <h2 id="master-detail-title" className="mt-1 text-xl font-bold text-[#20244c]">{viewingRow.name}</h2>
               </div>
               <button type="button" aria-label="Close details" onClick={() => setViewingRow(null)} className="rounded-xl bg-slate-100 p-2 text-slate-500 transition hover:bg-slate-200"><IoCloseOutline size={22} /></button>
@@ -432,7 +432,7 @@ export default function MasterData() {
               ))}
             </div>
             <div className="border-t border-slate-100 p-5 text-right sm:px-6">
-              <button type="button" onClick={() => setViewingRow(null)} className="rounded-xl bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#fc7303]">Close details</button>
+              <button type="button" onClick={() => setViewingRow(null)} className="rounded-xl bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#078BDA]">Close details</button>
             </div>
           </div>
         </div>

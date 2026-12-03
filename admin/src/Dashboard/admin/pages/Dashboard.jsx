@@ -257,7 +257,7 @@ const confirmedBookings =
               "rgba(0, 53, 102, 0.08)",
 
             pointBackgroundColor:
-              "#fc7303",
+              "#078BDA",
 
             pointBorderColor:
               "#20244c",
@@ -391,8 +391,8 @@ const confirmedBookings =
       {/* Header */}
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />TRIPALT SUPER ADMINISTRATION
+          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />TRIPALT SUPER ADMINISTRATION
           </p>
 
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -588,7 +588,7 @@ const confirmedBookings =
                       className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-orange-50/40 md:px-6"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]">
                           <IoCalendarSharp />
                         </div>
 
@@ -622,12 +622,12 @@ const confirmedBookings =
         {/* Highest Revenue */}
         <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#20244c] via-[#20244c] to-[#111735] p-6 text-white shadow-[0_14px_36px_rgba(32,36,76,0.18)]">
           <div
-            className="absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[#fc7303]/10 blur-2xl"
+            className="absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[#078BDA]/10 blur-2xl"
             aria-hidden="true"
           />
 
           <div className="relative">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#fc7303]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#078BDA]">
               <IoTrendingUpSharp />
             </div>
 
@@ -648,7 +648,7 @@ const confirmedBookings =
                 Recorded On
               </p>
 
-              <p className="mt-1 font-medium text-[#fc7303]">
+              <p className="mt-1 font-medium text-[#078BDA]">
                 {highestRevenueDay
                   ? formatDate(
                       highestRevenueDay.date
@@ -671,7 +671,7 @@ function SummaryCard({
   icon,
 }) {
   return (
-    <article className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_rgba(32,36,76,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-[#fc7303]/40 hover:shadow-[0_14px_32px_rgba(32,36,76,0.09)]">
+    <article className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_rgba(32,36,76,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-[#078BDA]/40 hover:shadow-[0_14px_32px_rgba(32,36,76,0.09)]">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
@@ -687,7 +687,7 @@ function SummaryCard({
           </p>
         </div>
 
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-xl text-[#fc7303] transition group-hover:bg-[#fc7303] group-hover:text-white">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-xl text-[#078BDA] transition group-hover:bg-[#078BDA] group-hover:text-white">
           {icon}
         </div>
       </div>
@@ -705,7 +705,7 @@ function PerformanceCard({
   return (
     <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_24px_rgba(32,36,76,0.04)]">
       <div className="flex items-center gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-lg text-[#fc7303]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-lg text-[#078BDA]">
           {icon}
         </div>
 

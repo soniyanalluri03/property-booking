@@ -14,13 +14,13 @@ export default function AddOnEditor({ addons, setAddons, title = "Add-ons" }) {
     setAddons((prev) => prev.filter((_, i) => i !== index));
 
   const inputClass =
-    "w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10";
+    "w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10";
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(32,36,76,0.04)] sm:p-7">
       <div className="mb-6 flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -86,14 +86,14 @@ export default function AddOnEditor({ addons, setAddons, title = "Add-ons" }) {
               />
             </label>
 
-            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50/40">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50/40">
               <input
                 type="checkbox"
                 checked={Boolean(addon.per_person)}
                 onChange={(event) =>
                   update(index, "per_person", event.target.checked)
                 }
-                className="h-4 w-4 rounded accent-[#fc7303] focus:ring-[#fc7303]"
+                className="h-4 w-4 rounded accent-[#078BDA] focus:ring-[#078BDA]"
               />
               <span className="whitespace-nowrap">Per person</span>
             </label>
@@ -121,7 +121,7 @@ export default function AddOnEditor({ addons, setAddons, title = "Add-ons" }) {
 
         {addons.length === 0 && (
           <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/60 px-5 py-8 text-center">
-            <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-xl text-[#fc7303]">
+            <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-xl text-[#078BDA]">
               +
             </span>
             <p className="mt-3 text-sm font-semibold text-[#20244c]">

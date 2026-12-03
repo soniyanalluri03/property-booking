@@ -201,7 +201,7 @@ export default function EditProfile() {
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-[#fc7303] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-[#078BDA] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <FaSave />
               {saving ? "Saving..." : "Save Changes"}

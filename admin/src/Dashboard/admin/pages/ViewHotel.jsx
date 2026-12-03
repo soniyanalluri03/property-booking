@@ -310,7 +310,7 @@ export default function ViewHotel() {
       {/* Property heading */}
       <div className="flex flex-col gap-5 border-b border-slate-200/80 pb-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#fc7303] before:h-1.5 before:w-1.5 before:rounded-full before:bg-[#fc7303]">
+          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#078BDA] before:h-1.5 before:w-1.5 before:rounded-full before:bg-[#078BDA]">
             Property Management
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -319,7 +319,7 @@ export default function ViewHotel() {
             </h1>
             <Link
               to={`/hotels/edit/${property.id}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#20244c] p-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#fc7303] hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#20244c] p-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#078BDA] hover:shadow-md"
             >
               <FaEdit />
             </Link>
@@ -327,7 +327,7 @@ export default function ViewHotel() {
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
             {(property.area || property.city || property.state) && (
               <span className="inline-flex items-center gap-2">
-                <FaMapMarkerAlt className="shrink-0 text-[#fc7303]" />
+                <FaMapMarkerAlt className="shrink-0 text-[#078BDA]" />
                 {[property.area, property.city, property.state]
                   .filter(Boolean)
                   .join(", ")}
@@ -335,7 +335,7 @@ export default function ViewHotel() {
             )}
             {property.rating !== null && property.rating !== undefined && (
               <span className="inline-flex items-center gap-2 font-semibold text-[#20244c]">
-                <FaStar className="text-[#fc7303]" />
+                <FaStar className="text-[#078BDA]" />
                 {Number(property.rating).toFixed(1)}{" "}
                 <span className="font-normal text-slate-500">Rating</span>
               </span>
@@ -386,7 +386,7 @@ export default function ViewHotel() {
               <button
                 type="button"
                 onClick={openTransfer}
-                className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50 hover:text-[#fc7303]"
+                className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50 hover:text-[#078BDA]"
               >
                 Transfer
               </button>
@@ -411,7 +411,7 @@ export default function ViewHotel() {
             >
               <span
                 className={
-                  activeTab === tab.id ? "text-[#fc7303]" : "text-gray-400"
+                  activeTab === tab.id ? "text-[#078BDA]" : "text-gray-400"
                 }
               >
                 {tab.icon}

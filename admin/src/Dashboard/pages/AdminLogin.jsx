@@ -52,29 +52,29 @@ export default function AdminLogin() {
       style={{ backgroundImage: `url(${loginBg})` }}
     >
       {/* Background decoration */}
-      <div className="absolute -top-24 -right-20 h-80 w-80 rounded-full bg-[#fc7303]/20 blur-3xl" />
+      <div className="absolute -top-24 -right-20 h-80 w-80 rounded-full bg-[#078BDA]/20 blur-3xl" />
       <div className="absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
 
       <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/60 bg-white shadow-2xl shadow-black/30">
         {/* Orange accent */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#fc7303] via-orange-400 to-[#20244c]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#078BDA] via-[#54B5EA] to-[#20244c]" />
 
         <div className="px-6 py-6 sm:px-9 sm:py-7">
           {/* Logo and heading */}
           <div className="mb-8 text-center">
-            <div className="mx-auto mb-3 flex w-30 items-center justify-center">
+            <div className="mx-auto mb-3 flex h-16 w-44 items-center justify-center">
               <img
-                src="/logo.svg"
-                alt="TripAlt icon"
-                className="h-full w-full object-contain"
+                src="/logo.png"
+                alt="StayLuxe logo"
+                className="max-h-full max-w-full object-contain"
               />
             </div>
             <p className="mt-2 text-sm font-medium text-gray-500">
               Welcome back! Sign in to your account.
             </p>
 
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1.5 text-xs font-semibold text-[#20244c]">
-              <span className="h-2 w-2 rounded-full bg-[#fc7303]" />
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D6EAF8] bg-[#EAF5FD] px-3 py-1.5 text-xs font-semibold tracking-wide text-[#20244c]">
+              <span className="h-2 w-2 rounded-full bg-[#078BDA]" />
               ADMIN PORTAL
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function AdminLogin() {
                   onChange={(e) =>
                     setForm((p) => ({ ...p, email: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-sm text-[#20244c] outline-none transition-all placeholder:text-gray-400 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-sm text-[#20244c] outline-none transition-all placeholder:text-gray-400 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                   placeholder="Enter your email"
                 />
               </div>
@@ -146,7 +146,7 @@ export default function AdminLogin() {
                   onChange={(e) =>
                     setForm((p) => ({ ...p, password: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-12 text-sm text-[#20244c] outline-none transition-all placeholder:text-gray-400 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-12 text-sm text-[#20244c] outline-none transition-all placeholder:text-gray-400 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                   placeholder="Enter your password"
                 />
 
@@ -154,7 +154,7 @@ export default function AdminLogin() {
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
                   aria-label={showPass ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-gray-400 transition-colors hover:text-[#fc7303] focus:outline-none focus:ring-2 focus:ring-[#fc7303]/30"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-gray-400 transition-colors hover:text-[#078BDA] focus:outline-none focus:ring-2 focus:ring-[#078BDA]/30"
                 >
                   {showPass ? <IoEyeOff size={21} /> : <IoEye size={21} />}
                 </button>
@@ -165,7 +165,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#fc7303] to-[#e65b16] py-3.5 font-semibold text-white shadow-lg shadow-orange-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/30 focus:outline-none focus:ring-4 focus:ring-[#fc7303]/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#078BDA] to-[#056DAE] py-3.5 font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-500/30 focus:outline-none focus:ring-4 focus:ring-[#078BDA]/25 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -231,7 +231,7 @@ export default function AdminLogin() {
           </div>
 
           <p className="mt-7 text-center text-xs text-gray-400">
-            © {new Date().getFullYear()} TripAlt. All rights reserved.
+            © {new Date().getFullYear()} StayLuxe. All rights reserved.
           </p>
         </div>
       </div>

@@ -177,8 +177,8 @@ export default function HotelsList() {
         {/* PAGE HEADER */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
               Property management
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -188,7 +188,7 @@ export default function HotelsList() {
               Manage property listings, locations, status, and owner information.
             </p>
           </div>
-          <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 focus-within:border-[#fc7303] focus-within:ring-4 focus-within:ring-[#fc7303]/10 lg:max-w-sm">
+          <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 focus-within:border-[#078BDA] focus-within:ring-4 focus-within:ring-[#078BDA]/10 lg:max-w-sm">
             <input
               className="w-full bg-transparent text-sm text-[#20244c] outline-none placeholder:text-slate-400"
               placeholder="Search property, city or area"
@@ -198,7 +198,7 @@ export default function HotelsList() {
                 setPage(1);
               }}
             />
-            <FaSearch className="shrink-0 text-[#fc7303]" />
+            <FaSearch className="shrink-0 text-[#078BDA]" />
           </div>
         </div>
 
@@ -206,7 +206,7 @@ export default function HotelsList() {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-slate-600">
-              Total properties <span className="ml-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#fc7303]">{filtered.length}</span>
+              Total properties <span className="ml-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#078BDA]">{filtered.length}</span>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -252,7 +252,7 @@ export default function HotelsList() {
         {canCreate && (
           <Link
             to="/hotel/add"
-            className="ml-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary focus:outline-none focus:ring-2 focus:ring-[#fc7303]/40 focus:ring-offset-2"
+            className="ml-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary focus:outline-none focus:ring-2 focus:ring-[#078BDA]/40 focus:ring-offset-2"
           >
             + Add Property
           </Link>
@@ -263,7 +263,7 @@ export default function HotelsList() {
           disabled={!filtered.length}
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-[#20244c] shadow-sm transition hover:border-orange-200 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <BiExport className="text-lg text-[#fc7303]" />
+          <BiExport className="text-lg text-[#078BDA]" />
           <span>Export Data</span>
         </button>
           </div>
@@ -318,7 +318,7 @@ export default function HotelsList() {
                   paginated.map((p, index) => (
                     <tr
                       key={p.id}
-                      className={`border-b border-slate-100 transition-colors duration-150 hover:border-[#fc7303]/30 hover:bg-orange-50/60 ${
+                      className={`border-b border-slate-100 transition-colors duration-150 hover:border-[#078BDA]/30 hover:bg-orange-50/60 ${
                         index % 2 === 0 ? "bg-white" : "bg-slate-50/50"
                       }`}
                     >
@@ -380,7 +380,7 @@ export default function HotelsList() {
                           {canUpdate && (
                             <Link
                               to={`/hotels/edit/${p.id}`}
-                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#fc7303] transition-all duration-200 hover:border-purple-200 hover:bg-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-200"
+                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#078BDA] transition-all duration-200 hover:border-purple-200 hover:bg-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-200"
                               title="Edit property"
                             >
                               <FaRegEdit size={18} />

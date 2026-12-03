@@ -111,7 +111,7 @@ export default function HotelDetails({
       <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
         <div className="border-b border-gray-100 bg-gradient-to-r from-[#0A1C4F] to-[#20244c] px-5 py-4 md:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#fc7303]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#078BDA]">
               <FaBuilding />
             </div>
 
@@ -205,7 +205,7 @@ export default function HotelDetails({
 
           <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 p-4">
             <div className="flex gap-3">
-              <FaMapMarkerAlt className="mt-1 shrink-0 text-[#fc7303]" />
+              <FaMapMarkerAlt className="mt-1 shrink-0 text-[#078BDA]" />
 
               <div>
                 <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
@@ -371,7 +371,7 @@ export default function HotelDetails({
                       room.id
                       || index
                     }
-                    className="overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:border-[#fc7303]/70 hover:shadow-md"
+                    className="overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:border-[#078BDA]/70 hover:shadow-md"
                   >
                     <div className="flex min-h-[150px]">
                       {room.image ? (
@@ -504,7 +504,7 @@ export default function HotelDetails({
       {/* Meal Options */}
       <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:p-6">
         <div className="mb-4 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fc7303]/15 text-[#B58900]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#078BDA]/15 text-[#B58900]">
             <FaUtensils />
           </div>
 
@@ -529,7 +529,7 @@ export default function HotelDetails({
               (meal, index) => (
                 <span
                   key={`${meal}-${index}`}
-                  className="rounded-full border border-[#fc7303]/40 bg-[#fc7303]/10 px-3 py-1.5 text-sm font-medium text-[#725d00]"
+                  className="rounded-full border border-[#078BDA]/40 bg-[#078BDA]/10 px-3 py-1.5 text-sm font-medium text-[#725d00]"
                 >
                   {typeof meal
                     === "string"

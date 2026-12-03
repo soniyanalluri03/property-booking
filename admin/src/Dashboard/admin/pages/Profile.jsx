@@ -52,7 +52,7 @@ export default function Profile() {
     <div className="min-h-screen bg-[#f7f9fc] p-4 sm:p-6 lg:p-8">
       <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#fc7303]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#078BDA]">
             Account Settings
           </p>
 
@@ -86,7 +86,7 @@ export default function Profile() {
 
       <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_rgba(32,36,76,0.07)] sm:p-8">
         {/* Profile Header */}
-        <div className="mb-8 flex items-center gap-4 rounded-xl border border-slate-100 bg-gradient-to-r from-[#20244c]/[0.04] to-[#fc7303]/[0.04] p-5">
+        <div className="mb-8 flex items-center gap-4 rounded-xl border border-slate-100 bg-gradient-to-r from-[#20244c]/[0.04] to-[#078BDA]/[0.04] p-5">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#20244c] shadow-md shadow-[#20244c]/15">
             <FaUserCircle className="text-4xl text-white" />
           </div>
@@ -104,7 +104,7 @@ export default function Profile() {
 
         {/* Profile Information */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#fc7303]/40 hover:bg-white">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#078BDA]/40 hover:bg-white">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Name
             </p>
@@ -113,7 +113,7 @@ export default function Profile() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#fc7303]/40 hover:bg-white">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#078BDA]/40 hover:bg-white">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Email
             </p>
@@ -122,7 +122,7 @@ export default function Profile() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#fc7303]/40 hover:bg-white">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#078BDA]/40 hover:bg-white">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Phone
             </p>
@@ -131,7 +131,7 @@ export default function Profile() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#fc7303]/40 hover:bg-white">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-[#078BDA]/40 hover:bg-white">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Role
             </p>

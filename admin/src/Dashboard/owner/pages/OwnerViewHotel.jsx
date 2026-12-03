@@ -292,7 +292,7 @@ export default function OwnerViewHotel() {
             >
               <span
                 className={
-                  activeTab === tab.id ? "text-[#fc7303]" : "text-gray-400"
+                  activeTab === tab.id ? "text-[#078BDA]" : "text-gray-400"
                 }
               >
                 {tab.icon}
@@ -382,7 +382,7 @@ function InventorySection({ property }) {
       <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
         <div className="flex flex-col gap-4 bg-gradient-to-r from-[#0A1C4F] to-[#20244c] px-5 py-6 md:flex-row md:items-center md:justify-between md:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#fc7303]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#078BDA]">
               <MdInventory />
             </div>
 
@@ -400,7 +400,7 @@ function InventorySection({ property }) {
           <div className="rounded-xl border border-white/10 bg-white/10 px-4 py-2">
             <p className="text-xs text-white/60">Room Types</p>
 
-            <p className="mt-0.5 text-lg font-bold text-[#fc7303]">
+            <p className="mt-0.5 text-lg font-bold text-[#078BDA]">
               {rooms.length}
             </p>
           </div>
@@ -443,7 +443,7 @@ function AddonsSection({ addons, property }) {
       <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
         <div className="flex flex-col gap-4 bg-gradient-to-r from-[#0A1C4F] to-[#20244c] px-5 py-6 md:flex-row md:items-center md:justify-between md:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#fc7303]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl text-[#078BDA]">
               <FaPlusCircle />
             </div>
 
@@ -461,7 +461,7 @@ function AddonsSection({ addons, property }) {
           <div className="rounded-xl border border-white/10 bg-white/10 px-4 py-2 text-sm text-white">
             <span className="text-white/60">Total</span>
 
-            <span className="ml-3 text-lg font-bold text-[#fc7303]">
+            <span className="ml-3 text-lg font-bold text-[#078BDA]">
               {addons.length}
             </span>
           </div>
@@ -487,7 +487,7 @@ function AddonsSection({ addons, property }) {
           {addons.map((addon) => (
             <article
               key={addon.id}
-              className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:border-[#fc7303]/50 hover:shadow-md"
+              className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:border-[#078BDA]/50 hover:shadow-md"
             >
               <div className="flex items-start justify-between gap-4 p-5">
                 <div className="min-w-0">

@@ -177,11 +177,11 @@ function PublicBookingTicket() {
       <div className="mx-auto max-w-3xl">
         <header className="mb-7 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FC7303] text-xl font-black text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#078BDA] text-xl font-black text-white">
               T
             </span>
             <span className="text-xl font-extrabold tracking-tight text-[#20244C]">
-              Trip<span className="text-[#FC7303]">Alt</span>
+              Trip<span className="text-[#078BDA]">Alt</span>
             </span>
           </Link>
           <span className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600">
@@ -191,7 +191,7 @@ function PublicBookingTicket() {
 
         {loading ? (
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-            <div className="h-2 animate-pulse bg-[#FC7303]" />
+            <div className="h-2 animate-pulse bg-[#078BDA]" />
             <div className="space-y-5 p-6 sm:p-9">
               <div className="h-7 w-2/3 animate-pulse rounded bg-slate-200" />
               <div className="h-4 w-1/2 animate-pulse rounded bg-slate-100" />
@@ -219,13 +219,13 @@ function PublicBookingTicket() {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 rounded-xl bg-[#FC7303] px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+              className="mt-6 rounded-xl bg-[#078BDA] px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
             >
               Try again
             </button>
             <p className="mt-5 text-sm text-slate-500">
               Need help?{" "}
-              <Link to="/contact" className="font-semibold text-[#FC7303]">
+              <Link to="/contact" className="font-semibold text-[#078BDA]">
                 Contact TripAlt
               </Link>
             </p>
@@ -233,12 +233,12 @@ function PublicBookingTicket() {
         ) : (
           <>
             <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-              <div className="h-2 bg-gradient-to-r from-[#FC7303] via-orange-400 to-[#20244C]" />
+              <div className="h-2 bg-gradient-to-r from-[#078BDA] via-orange-400 to-[#20244C]" />
 
               <div className="p-5 sm:p-9">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div>
-                    <p className="text-sm font-semibold text-[#FC7303]">
+                    <p className="text-sm font-semibold text-[#078BDA]">
                       YOUR BOOKING DETAILS
                     </p>
                     <h1 className="mt-2 text-2xl font-extrabold text-[#20244C] sm:text-3xl">
@@ -268,7 +268,7 @@ function PublicBookingTicket() {
                       onClick={() =>
                         navigator.clipboard?.writeText(String(reference))
                       }
-                      className="rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-bold text-[#FC7303] hover:bg-orange-100"
+                      className="rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs font-bold text-[#078BDA] hover:bg-orange-100"
                     >
                       Copy reference
                     </button>
@@ -389,7 +389,7 @@ function PublicBookingTicket() {
                         <span className="font-bold text-[#20244C]">
                           Total amount
                         </span>
-                        <span className="text-xl font-extrabold text-[#FC7303]">
+                        <span className="text-xl font-extrabold text-[#078BDA]">
                           {formatCurrency(total)}
                         </span>
                       </div>
@@ -418,7 +418,7 @@ function PublicBookingTicket() {
                   </p>
                   <Link
                     to="/"
-                    className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#FC7303] px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+                    className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#078BDA] px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
                   >
                     Explore more stays
                   </Link>

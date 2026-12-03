@@ -144,8 +144,8 @@ export default function Ads() {
     <div className="min-h-full space-y-7 bg-slate-50/70 p-4 sm:p-6 lg:p-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
             Marketing management
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -157,7 +157,7 @@ export default function Ads() {
         </div>
 
         <div className="flex w-fit items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]">
             <FaLayerGroup size={19} />
           </span>
           <div>
@@ -197,9 +197,9 @@ export default function Ads() {
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="space-y-5">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-slate-700">Banner title <span className="text-[#fc7303]">*</span></label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Banner title <span className="text-[#078BDA]">*</span></label>
               <input
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-orange-100"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-orange-100"
                 placeholder="e.g. Discover your next getaway"
                 value={bannerForm.title}
                 onChange={(e) => setBannerForm((p) => ({ ...p, title: e.target.value }))}
@@ -208,7 +208,7 @@ export default function Ads() {
 
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">Redirect link <span className="font-normal text-slate-400">(optional)</span></label>
-              <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 transition focus-within:border-[#fc7303] focus-within:ring-4 focus-within:ring-orange-100">
+              <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 transition focus-within:border-[#078BDA] focus-within:ring-4 focus-within:ring-orange-100">
                 <IoLinkOutline className="shrink-0 text-lg text-slate-400" />
                 <input
                   className="w-full bg-transparent py-3 text-sm outline-none"
@@ -224,7 +224,7 @@ export default function Ads() {
               <input
                 type="number"
                 min="0"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-orange-100"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-orange-100"
                 value={bannerForm.sort_order}
                 onChange={(e) => setBannerForm((p) => ({ ...p, sort_order: e.target.value }))}
               />
@@ -232,13 +232,13 @@ export default function Ads() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-slate-700">Banner image <span className="text-[#fc7303]">*</span></label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Banner image <span className="text-[#078BDA]">*</span></label>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-5 py-7 text-center transition hover:border-[#fc7303] hover:bg-orange-50/40"
+                className="flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-5 py-7 text-center transition hover:border-[#078BDA] hover:bg-orange-50/40"
               >
-                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 text-[#fc7303]">
+                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 text-[#078BDA]">
                   <IoCloudUploadOutline size={26} />
                 </span>
                 <span className="text-sm font-semibold text-[#20244c]">
@@ -271,7 +271,7 @@ export default function Ads() {
                 type="button"
                 disabled={saving}
                 onClick={saveBanner}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#20244c]/10 transition hover:bg-[#fc7303] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-48"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#20244c]/10 transition hover:bg-[#078BDA] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-48"
               >
                 {editingBannerId ? <FaEdit /> : <FaPlus />}
                 {saving ? (editingBannerId ? "Saving changes..." : "Publishing...") : (editingBannerId ? "Save changes" : "Publish banner")}
@@ -338,7 +338,7 @@ export default function Ads() {
           </div>
         ) : banners.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center">
-            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-[#fc7303]">
+            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-[#078BDA]">
               <FaImage size={25} />
             </span>
             <h3 className="font-bold text-[#20244c]">No banners yet</h3>
@@ -364,7 +364,7 @@ export default function Ads() {
                 <div className="p-4">
                   <h3 className="truncate font-bold text-[#20244c]">{banner.title}</h3>
                   {banner.link ? (
-                    <a href={banner.link} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 truncate text-xs text-slate-500 hover:text-[#fc7303]">
+                    <a href={banner.link} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 truncate text-xs text-slate-500 hover:text-[#078BDA]">
                       <FaExternalLinkAlt className="shrink-0" size={10} />
                       <span className="truncate">{banner.link}</span>
                     </a>

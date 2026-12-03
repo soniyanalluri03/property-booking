@@ -1362,7 +1362,7 @@ export default function BookingSidebar(props) {
         <button
           type="button"
           onClick={handleBookNow}
-          className="mt-3 w-full rounded-lg bg-[#20244c] py-3 font-semibold text-white hover:bg-[#fc7303]"
+          className="mt-3 w-full rounded-lg bg-[#20244c] py-3 font-semibold text-white hover:bg-[#078BDA]"
         >
           Book Now
         </button>

@@ -6,7 +6,7 @@
 
 @theme {
   --color-primary: #20244c;
-  --color-secondary: #fc7303;
+  --color-secondary: #078BDA;
 }
 
 .input-field {
@@ -241,10 +241,10 @@
 }
 
 .custom-input {
-  @apply p-3 border border-[#fc7303] rounded-md w-full outline-none focus:ring focus:ring-[#fc7303];
+  @apply p-3 border border-[#078BDA] rounded-md w-full outline-none focus:ring focus:ring-[#078BDA];
 }
 .custom-section{
-  @apply bg-white shadow-md rounded-xl border border-[#fc7303]
+  @apply bg-white shadow-md rounded-xl border border-[#078BDA]
 }
 .navbar-li{
   @apply px-4 py-2 hover:bg-blue-100 rounded-md cursor-pointer

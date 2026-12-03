@@ -219,7 +219,7 @@ export default function RoomTypeEditor({
 
       <div className="mb-6 flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#fc7303]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#078BDA]">
             <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <path d="M3 21V7l9-4 9 4v14" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M9 21v-6h6v6M7 10h.01M12 10h.01M17 10h.01" strokeLinecap="round" strokeLinejoin="round" />
@@ -314,7 +314,7 @@ export default function RoomTypeEditor({
                   <input
                     type={type}
                     min={type === "number" ? 0 : undefined}
-                    className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                    className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                     value={room[key] ?? ""}
                     onChange={(event) => update(index, key, event.target.value)}
                   />
@@ -331,7 +331,7 @@ export default function RoomTypeEditor({
                     onChange={(event) =>
                       update(index, "extra_bed_available", event.target.checked)
                     }
-                    className="h-4 w-4 rounded accent-[#fc7303]"
+                    className="h-4 w-4 rounded accent-[#078BDA]"
                   />
                   Extra Bed Available
                 </label>
@@ -344,7 +344,7 @@ export default function RoomTypeEditor({
                         type="number"
                         min="0"
                         step="1"
-                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                         value={room.max_extra_beds ?? 0}
                         onChange={(event) =>
                           update(index, "max_extra_beds", event.target.value)
@@ -358,7 +358,7 @@ export default function RoomTypeEditor({
                         type="number"
                         min="0"
                         step="0.01"
-                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                         value={room.extra_bed_price ?? ""}
                         onChange={(event) =>
                           update(index, "extra_bed_price", event.target.value)
@@ -377,7 +377,7 @@ export default function RoomTypeEditor({
 
               <textarea
                 rows="2"
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                 value={room.description || ""}
                 onChange={(event) =>
                   update(index, "description", event.target.value)
@@ -484,7 +484,7 @@ export default function RoomTypeEditor({
 
               {/* New image drop zone */}
 
-              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/40 p-3 transition hover:border-[#fc7303]/60 hover:bg-orange-50/20"><ImageDropZone onFiles={(files) => addRoomImages(index, files)} /></div>
+              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/40 p-3 transition hover:border-[#078BDA]/60 hover:bg-orange-50/20"><ImageDropZone onFiles={(files) => addRoomImages(index, files)} /></div>
 
               {/* New image previews */}
 
@@ -537,7 +537,7 @@ export default function RoomTypeEditor({
 
             {/* Active */}
 
-            <label className="mt-5 flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#fc7303]/40">
+            <label className="mt-5 flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#078BDA]/40">
               <input
                 type="checkbox"
                 checked={room.is_active !== false}

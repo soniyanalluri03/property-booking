@@ -90,7 +90,7 @@
 //             setPage(1);
 //           }}
 //         />
-//         <FaSearch className="text-[#fc7303]" />
+//         <FaSearch className="text-[#078BDA]" />
 //       </div>
 //     </div>
 
@@ -102,7 +102,7 @@
 //           setStatusFilter(e.target.value);
 //           setPage(1);
 //         }}
-//         className="p-2 border border-[#fc7303] rounded-md w-full sm:w-auto"
+//         className="p-2 border border-[#078BDA] rounded-md w-full sm:w-auto"
 //       >
 //         <option value="">All Status</option>
 //         <option value="Confirmed">Confirmed</option>
@@ -116,7 +116,7 @@
 //           setSortBy(e.target.value);
 //           setPage(1);
 //         }}
-//         className="p-2 border border-[#fc7303] rounded-md w-full sm:w-auto"
+//         className="p-2 border border-[#078BDA] rounded-md w-full sm:w-auto"
 //       >
 //         <option value="">Sort</option>
 //         <option value="recent">Most Recent</option>
@@ -166,7 +166,7 @@
 //             `}
 //           >
 //             <td className="relative py-4 px-5 font-semibold">
-//               <div className="absolute left-0 top-0 h-full w-[5px] bg-[#fc7303] opacity-0 
+//               <div className="absolute left-0 top-0 h-full w-[5px] bg-[#078BDA] opacity-0 
 //               group-hover:opacity-100 transition-all rounded-r"></div>
 //               {b.id}
 //             </td>
@@ -236,7 +236,7 @@
 //         overflow-hidden
 //       "
 //     >
-//       <div className="absolute left-0 top-0 h-full w-[4px] bg-[#fc7303] rounded-r-lg"></div>
+//       <div className="absolute left-0 top-0 h-full w-[4px] bg-[#078BDA] rounded-r-lg"></div>
 
 //       <div className="flex justify-between items-start gap-3">
 //         {/* LEFT SIDE */}

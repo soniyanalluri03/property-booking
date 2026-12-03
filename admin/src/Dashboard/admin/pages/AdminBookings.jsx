@@ -338,7 +338,7 @@ export default function AdminBookings() {
         {/* Header */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#fc7303]">
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#078BDA]">
               Booking management
             </p>
             <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -350,14 +350,14 @@ export default function AdminBookings() {
           </div>
 
           {/* Booking search */}
-          <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#fc7303]/40 hover:bg-orange-50/60 hover:shadow-sm focus-within:border-[#fc7303] focus-within:ring-4 focus-within:ring-[#fc7303]/10 lg:max-w-sm">
+          <div className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-[#078BDA]/40 hover:bg-orange-50/60 hover:shadow-sm focus-within:border-[#078BDA] focus-within:ring-4 focus-within:ring-[#078BDA]/10 lg:max-w-sm">
             <input
               className="w-full bg-transparent text-sm text-[#20244c] outline-none placeholder:text-slate-400"
               placeholder="Search name, email or phone"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-            <FaSearch className="text-[#fc7303]" />
+            <FaSearch className="text-[#078BDA]" />
           </div>
         </div>
 
@@ -438,7 +438,7 @@ export default function AdminBookings() {
                 type="button"
                 onClick={exportExcel}
                 disabled={!filtered.length}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <BiExport className="text-base" />
                 Export Excel
@@ -457,7 +457,7 @@ export default function AdminBookings() {
                   type="date"
                   value={fromDate}
                   onChange={(event) => setFromDate(event.target.value)}
-                  className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-[#20244c] outline-none transition focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-[#20244c] outline-none transition focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10"
                 />
               </div>
 
@@ -470,7 +470,7 @@ export default function AdminBookings() {
                   type="date"
                   value={toDate}
                   onChange={(event) => setToDate(event.target.value)}
-                  className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-[#20244c] outline-none transition focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10"
+                  className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-[#20244c] outline-none transition focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10"
                 />
               </div>
             </div>
@@ -489,7 +489,7 @@ export default function AdminBookings() {
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-slate-600">
             Total bookings{" "}
-            <span className="ml-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#fc7303]">
+            <span className="ml-1 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#078BDA]">
               {filtered.length}
             </span>
           </p>
@@ -657,7 +657,7 @@ export default function AdminBookings() {
                               <button
                                 type="button"
                                 onClick={() => openEditBooking(booking)}
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#fc7303] transition-all duration-200 hover:border-purple-200 hover:bg-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-200"
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-orange-50 text-[#078BDA] transition-all duration-200 hover:border-purple-200 hover:bg-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-200"
                                 title="Edit booking"
                               >
                                 <BiEdit size={18} />
@@ -951,7 +951,7 @@ export default function AdminBookings() {
           <BookingModal title="Edit Booking" onClose={closeBookingModal}>
             <div className="space-y-5">
               <div className="rounded-xl border border-orange-100 bg-orange-50/60 p-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#fc7303]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#078BDA]">
                   Booking reference
                 </p>
 
@@ -1006,7 +1006,7 @@ export default function AdminBookings() {
                   type="button"
                   onClick={saveBookingEdit}
                   disabled={savingId === selectedBooking.id}
-                  className="rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#fc7303] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl bg-[#20244c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#078BDA] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {savingId === selectedBooking.id
                     ? "Saving..."
@@ -1027,7 +1027,7 @@ function BookingModal({ title, onClose, children }) {
       <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
           <div>
-            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#fc7303]">
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#078BDA]">
               Booking management
             </p>
             <h3 className="text-xl font-extrabold text-[#20244c] sm:text-2xl">
@@ -1038,7 +1038,7 @@ function BookingModal({ title, onClose, children }) {
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-2xl text-slate-500 transition hover:border-orange-200 hover:bg-orange-50 hover:text-[#fc7303]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-2xl text-slate-500 transition hover:border-orange-200 hover:bg-orange-50 hover:text-[#078BDA]"
             aria-label="Close"
           >
             ×

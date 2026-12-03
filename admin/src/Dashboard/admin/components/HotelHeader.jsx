@@ -72,7 +72,7 @@ export default function HotelHeader({
     <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
       <div className="relative overflow-hidden bg-gradient-to-r from-[#07183F] via-[#0A1C4F] to-[#20244c] px-5 py-6 md:px-7 md:py-7">
         <div
-          className="absolute -right-12 -top-20 h-52 w-52 rounded-full bg-[#fc7303]/10 blur-3xl"
+          className="absolute -right-12 -top-20 h-52 w-52 rounded-full bg-[#078BDA]/10 blur-3xl"
           aria-hidden="true"
         />
 
@@ -98,7 +98,7 @@ export default function HotelHeader({
                 className={`rounded-full px-3 py-1 text-xs font-medium ${
                   isActive
                     ? "bg-green-400/15 text-green-200"
-                    : "bg-[#fc7303]/15 text-[#fc7303]"
+                    : "bg-[#078BDA]/15 text-[#078BDA]"
                 }`}
               >
                 {formatStatus(status)}
@@ -106,7 +106,7 @@ export default function HotelHeader({
 
 
               {property.isFeatured && (
-                <span className="rounded-full bg-[#fc7303] px-3 py-1 text-xs font-semibold text-[#0A1C4F]">
+                <span className="rounded-full bg-[#078BDA] px-3 py-1 text-xs font-semibold text-[#0A1C4F]">
                   Featured
                 </span>
               )}
@@ -123,7 +123,7 @@ export default function HotelHeader({
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/70">
               {location && (
                 <div className="flex items-center gap-2">
-                  <FaMapMarkerAlt className="text-[#fc7303]" />
+                  <FaMapMarkerAlt className="text-[#078BDA]" />
 
                   <span>
                     {location}
@@ -135,7 +135,7 @@ export default function HotelHeader({
               {property.rating !== null
                 && property.rating !== undefined && (
                   <div className="flex items-center gap-2">
-                    <FaStar className="text-[#fc7303]" />
+                    <FaStar className="text-[#078BDA]" />
 
                     <span>
                       {Number(
@@ -164,7 +164,7 @@ export default function HotelHeader({
             {showEdit && (
               <Link
                 to={resolvedEditPath}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#fc7303] px-5 py-2.5 text-sm font-semibold text-[#0A1C4F] shadow-sm transition hover:bg-[#e5bd00]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#078BDA] px-5 py-2.5 text-sm font-semibold text-[#0A1C4F] shadow-sm transition hover:bg-[#e5bd00]"
               >
                 <FaEdit />
 

@@ -185,7 +185,7 @@ export default function HotelReviews({ reviews = [] }) {
               <button
                 type="button"
                 onClick={() => setShowAllReviews(false)}
-                className="cursor-pointer rounded-lg bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#fc7303]"
+                className="cursor-pointer rounded-lg bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#078BDA]"
               >
                 Close
               </button>

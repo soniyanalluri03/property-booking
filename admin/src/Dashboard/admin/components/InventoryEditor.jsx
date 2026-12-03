@@ -871,7 +871,7 @@ export default function InventoryEditor({
             </div>
 
 
-            <div className="rounded-xl bg-[#fc7303]/15 px-4 py-3">
+            <div className="rounded-xl bg-[#078BDA]/15 px-4 py-3">
               <p className="text-[11px] uppercase tracking-wide text-gray-500">
                 Blocked Dates
               </p>
@@ -888,7 +888,7 @@ export default function InventoryEditor({
       {/* Block Rooms */}
       <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
         <div className="flex items-center gap-3 bg-gradient-to-r from-[#0A1C4F] to-[#20244c] px-5 py-5 md:px-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#fc7303]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#078BDA]">
             <FaLock />
           </div>
 
@@ -987,7 +987,7 @@ export default function InventoryEditor({
               disabled={
                 blockSaving
               }
-              className="self-end rounded-lg bg-[#fc7303] px-5 py-2.5 text-sm font-semibold text-[#0A1C4F] transition hover:bg-[#e5bd00] disabled:cursor-not-allowed disabled:opacity-60"
+              className="self-end rounded-lg bg-[#078BDA] px-5 py-2.5 text-sm font-semibold text-[#0A1C4F] transition hover:bg-[#e5bd00] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {blockSaving
                 ? "Blocking..."
@@ -1117,7 +1117,7 @@ export default function InventoryEditor({
                       >
                         <Td>
                           <div className="flex items-center gap-2 font-medium text-[#0A1C4F]">
-                            <FaCalendarAlt className="text-[#fc7303]" />
+                            <FaCalendarAlt className="text-[#078BDA]" />
 
                             {formatDate(
                               row.date

@@ -148,15 +148,15 @@ export default function Coupons() {
   const activeCount = coupons.filter((coupon) => coupon.active).length;
   const inactiveCount = coupons.length - activeCount;
 
-  const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-orange-100";
+  const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-orange-100";
   const labelClass = "mb-2 block text-sm font-semibold text-slate-700";
 
   return (
     <div className="min-h-full space-y-7 bg-slate-50/70 p-4 sm:p-6 lg:p-8">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#fc7303]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#fc7303]" />
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />
             Marketing management
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">
@@ -167,7 +167,7 @@ export default function Coupons() {
           </p>
         </div>
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]">
             <FaTicketAlt size={20} />
           </span>
           <div>
@@ -198,7 +198,7 @@ export default function Coupons() {
           <div><p className="text-sm text-slate-500">Active coupons</p><p className="mt-1 text-2xl font-bold text-[#20244c]">{activeCount}</p></div>
         </div>
         <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]"><FaPercent size={20} /></span>
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]"><FaPercent size={20} /></span>
           <div><p className="text-sm text-slate-500">Inactive coupons</p><p className="mt-1 text-2xl font-bold text-[#20244c]">{inactiveCount}</p></div>
         </div>
       </div>
@@ -222,7 +222,7 @@ export default function Coupons() {
 
         <div className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:p-7">
           <div>
-            <label className={labelClass}>Coupon code <span className="text-[#fc7303]">*</span></label>
+            <label className={labelClass}>Coupon code <span className="text-[#078BDA]">*</span></label>
             <input className={inputClass} placeholder="e.g. TRIPALT20" value={couponForm.code} onChange={(e) => updateField("code", e.target.value.toUpperCase())} />
           </div>
           <div>
@@ -233,7 +233,7 @@ export default function Coupons() {
             </select>
           </div>
           <div>
-            <label className={labelClass}>Discount value <span className="text-[#fc7303]">*</span></label>
+            <label className={labelClass}>Discount value <span className="text-[#078BDA]">*</span></label>
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">{couponForm.discount_type === "percent" ? "%" : "₹"}</span>
               <input type="number" min="0.01" step="0.01" className={`${inputClass} pl-9`} placeholder="0.00" value={couponForm.discount_value} onChange={(e) => updateField("discount_value", e.target.value)} />
@@ -266,7 +266,7 @@ export default function Coupons() {
           </div>
 
           <div className="flex items-end gap-3">
-            <button type="button" disabled={saving} onClick={saveCoupon} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#fc7303] disabled:opacity-60">
+            <button type="button" disabled={saving} onClick={saveCoupon} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#078BDA] disabled:opacity-60">
               {couponForm.id ? <FaEdit /> : <FaPlus />}
               {saving ? "Saving..." : couponForm.id ? "Update coupon" : "Create coupon"}
             </button>
@@ -320,7 +320,7 @@ export default function Coupons() {
                     <tr key={coupon.id} className="transition hover:bg-orange-50/40">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#fc7303]"><IoPricetagOutline size={20} /></span>
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#078BDA]"><IoPricetagOutline size={20} /></span>
                           <div>
                             <p className="font-bold tracking-wide text-[#20244c]">{coupon.code}</p>
                             <p className="mt-0.5 text-xs text-slate-400">ID: {coupon.id}</p>
@@ -328,7 +328,7 @@ export default function Coupons() {
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex rounded-lg bg-orange-50 px-3 py-1.5 font-bold text-[#fc7303]">
+                        <span className="inline-flex rounded-lg bg-orange-50 px-3 py-1.5 font-bold text-[#078BDA]">
                           {coupon.discount_type === "percent" ? `${coupon.discount_value}% off` : `₹${Number(coupon.discount_value).toLocaleString("en-IN")} off`}
                         </span>
                       </td>

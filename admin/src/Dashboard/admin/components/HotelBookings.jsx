@@ -675,7 +675,7 @@ export default function HotelBookings({
     <div className="space-y-6">
       {/* Property booking overview */}
       <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(32,36,76,0.05)]">
-        <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#fc7303] to-orange-200" />
+        <div className="h-1.5 bg-gradient-to-r from-[#20244c] via-[#078BDA] to-orange-200" />
         <div className="flex flex-col gap-5 px-5 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <h2 className="text-xl font-extrabold tracking-tight text-[#20244c] sm:text-2xl">
@@ -700,8 +700,8 @@ export default function HotelBookings({
         <div className="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 sm:px-6 xl:flex-row xl:items-center xl:justify-between">
 
           <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center xl:w-[58%]">
-            <div className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/50 px-4 transition hover:border-[#fc7303]/50 hover:bg-white focus-within:border-[#fc7303] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#fc7303]/10">
-              <FaSearch className="shrink-0 text-[#fc7303]" />
+            <div className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/50 px-4 transition hover:border-[#078BDA]/50 hover:bg-white focus-within:border-[#078BDA] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#078BDA]/10">
+              <FaSearch className="shrink-0 text-[#078BDA]" />
               <input
                 id="booking-search"
                 type="text"
@@ -714,7 +714,7 @@ export default function HotelBookings({
                 <button
                   type="button"
                   onClick={() => updateFilter(setSearch, "")}
-                  className="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-slate-500 transition hover:bg-orange-50 hover:text-[#fc7303]"
+                  className="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-slate-500 transition hover:bg-orange-50 hover:text-[#078BDA]"
                   aria-label="Clear search"
                 >
                   Clear
@@ -722,7 +722,7 @@ export default function HotelBookings({
               )}
             </div>
             <div className="flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-600 sm:self-auto">
-              <span className="h-2 w-2 rounded-full bg-[#fc7303]" />
+              <span className="h-2 w-2 rounded-full bg-[#078BDA]" />
               {filteredBookings.length} {filteredBookings.length === 1 ? "result" : "results"}
             </div>
           </div>
@@ -800,7 +800,7 @@ export default function HotelBookings({
                       setCustomFrom(event.target.value);
                       setPage(1);
                     }}
-                    className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-[#20244c] outline-none transition focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10"
+                    className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-[#20244c] outline-none transition focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10"
                   />
                 </label>
 
@@ -814,7 +814,7 @@ export default function HotelBookings({
                       setCustomTo(event.target.value);
                       setPage(1);
                     }}
-                    className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-[#20244c] outline-none transition focus:border-[#fc7303] focus:ring-4 focus:ring-[#fc7303]/10"
+                    className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-[#20244c] outline-none transition focus:border-[#078BDA] focus:ring-4 focus:ring-[#078BDA]/10"
                   />
                 </label>
               </div>
@@ -838,14 +838,14 @@ export default function HotelBookings({
                   setSort("recent");
                   setPage(1);
                 }}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50/60"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50/60"
               >
                 Reset filters
               </button>
               <button
                 type="button"
                 onClick={exportBookings}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#fc7303] hover:shadow-md"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#20244c] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#078BDA] hover:shadow-md"
               >
                 <BiExport className="text-lg" />
                 Export results
@@ -857,7 +857,7 @@ export default function HotelBookings({
 
       {/* Booking Table */}
       <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_28px_rgba(32,36,76,0.05)]">
-        {/* <div className="h-1 bg-gradient-to-r from-[#20244c] via-[#fc7303] to-orange-200" /> */}
+        {/* <div className="h-1 bg-gradient-to-r from-[#20244c] via-[#078BDA] to-orange-200" /> */}
         <div className="overflow-x-auto">
           <table className="min-w-[1050px] w-full text-sm">
             <thead className="bg-[#20244c] text-white">
@@ -1115,7 +1115,7 @@ function TableHead({
 function OverviewMetric({ label, value, icon }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm text-[#fc7303]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm text-[#078BDA]">
         {icon}
       </div>
       <div className="min-w-0">

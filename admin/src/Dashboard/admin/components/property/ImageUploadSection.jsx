@@ -8,7 +8,7 @@ const PROPERTY_IMAGE_CATEGORIES = [
 ];
 
 const fieldClass =
-  "mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10";
+  "mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10";
 
 export default function ImageUploadSection({
   imageFiles = [],
@@ -113,7 +113,7 @@ export default function ImageUploadSection({
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(32,36,76,0.04)] sm:p-7">
       <div className="mb-6 flex items-start gap-3 border-b border-slate-100 pb-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#fc7303]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#078BDA]">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -177,7 +177,7 @@ export default function ImageUploadSection({
         </div>
       )}
 
-      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/40 p-3 transition hover:border-[#fc7303]/60 hover:bg-orange-50/20 sm:p-4">
+      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/40 p-3 transition hover:border-[#078BDA]/60 hover:bg-orange-50/20 sm:p-4">
         <ImageDropZone onFiles={addFiles} />
       </div>
 
@@ -185,7 +185,7 @@ export default function ImageUploadSection({
         <div className="mt-6">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="text-sm font-bold text-[#20244c]">New Images</h3>
-            <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-[#fc7303]">
+            <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-[#078BDA]">
               {imageFiles.length} selected
             </span>
           </div>

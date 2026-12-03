@@ -14,7 +14,7 @@ import {
 
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-[#20244c] outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10 disabled:cursor-not-allowed disabled:bg-slate-100";
+  "mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-[#20244c] outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10 disabled:cursor-not-allowed disabled:bg-slate-100";
 
 
 export default function PropertyForm({
@@ -291,7 +291,7 @@ export default function PropertyForm({
                   }
                   className={`rounded-xl border p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
                     selected
-                      ? "border-[#fc7303] bg-orange-50/60 ring-2 ring-[#fc7303]/15"
+                      ? "border-[#078BDA] bg-orange-50/60 ring-2 ring-[#078BDA]/15"
                       : "border-slate-200 bg-white hover:border-[#20244c]/30"
                   } ${
                     typeLocked
@@ -329,7 +329,7 @@ export default function PropertyForm({
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(32,36,76,0.04)] sm:p-7">
         <div className="mb-6 flex items-start gap-3 border-b border-slate-100 pb-4">
-          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#fc7303]">01</span>
+          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#078BDA]">01</span>
           <div>
             <h2 className="text-lg font-bold tracking-tight text-[#20244c] sm:text-xl">Basic Information & Location</h2>
             <p className="mt-1 text-sm text-slate-500">Add your property details and where guests can find it.</p>
@@ -576,7 +576,7 @@ export default function PropertyForm({
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(32,36,76,0.04)] sm:p-7">
         <div className="mb-6 flex items-start gap-3 border-b border-slate-100 pb-4">
-          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#fc7303]">02</span>
+          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#078BDA]">02</span>
           <div>
             <h2 className="text-lg font-bold tracking-tight text-[#20244c] sm:text-xl">Pricing & Guest Capacity</h2>
             <p className="mt-1 text-sm leading-5 text-slate-500">Set your pricing and guest limits. Extra guest capacity is calculated automatically.</p>
@@ -786,7 +786,7 @@ export default function PropertyForm({
         {showExtraGuestPricing &&
           minGuests > 0 &&
           maxGuests >= minGuests && (
-            <div className="mt-5 rounded-xl border border-[#fc7303]/20 bg-orange-50/70 p-4 text-sm leading-6 text-[#20244c]">
+            <div className="mt-5 rounded-xl border border-[#078BDA]/20 bg-orange-50/70 p-4 text-sm leading-6 text-[#20244c]">
 
               <span className="font-medium">
                 Guest pricing:
@@ -928,10 +928,10 @@ export default function PropertyForm({
 
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
-          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50/40">
+          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50/40">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 accent-[#fc7303] focus:ring-[#fc7303]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#078BDA] focus:ring-[#078BDA]"
               checked={
                 Boolean(
                   form.free_cancellation
@@ -949,10 +949,10 @@ export default function PropertyForm({
           </label>
 
 
-          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50/40">
+          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50/40">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 accent-[#fc7303] focus:ring-[#fc7303]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#078BDA] focus:ring-[#078BDA]"
               checked={
                 Boolean(
                   form.pay_at_property
@@ -969,10 +969,10 @@ export default function PropertyForm({
             Pay at property
           </label>
 
-          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50/40">
+          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50/40">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 accent-[#fc7303] focus:ring-[#fc7303]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#078BDA] focus:ring-[#078BDA]"
               checked={
                 Boolean(
                   form.pets_allowed
@@ -990,10 +990,10 @@ export default function PropertyForm({
           </label>
 
 
-          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#fc7303]/50 hover:bg-orange-50/40">
+          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#20244c] transition hover:border-[#078BDA]/50 hover:bg-orange-50/40">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 accent-[#fc7303] focus:ring-[#fc7303]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#078BDA] focus:ring-[#078BDA]"
               checked={
                 Boolean(
                   form.is_featured
@@ -1085,7 +1085,7 @@ export default function PropertyForm({
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_30px_rgba(32,36,76,0.04)] sm:p-7">
   <div className="mb-6 flex items-start gap-3 border-b border-slate-100 pb-4">
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#fc7303]">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#078BDA]">
       06
     </span>
     <div>
@@ -1120,7 +1120,7 @@ export default function PropertyForm({
             <button
               type="button"
               onClick={() => addArea(key)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#fc7303]/25 bg-white px-3 py-2 text-sm font-semibold text-[#fc7303] transition hover:border-[#fc7303] hover:bg-orange-50 focus:outline-none focus:ring-4 focus:ring-[#fc7303]/10"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#078BDA]/25 bg-white px-3 py-2 text-sm font-semibold text-[#078BDA] transition hover:border-[#078BDA] hover:bg-orange-50 focus:outline-none focus:ring-4 focus:ring-[#078BDA]/10"
             >
               <span className="text-base leading-none">+</span>
               Add place
@@ -1151,7 +1151,7 @@ export default function PropertyForm({
                       Place name
                     </span>
                     <input
-                      className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                      className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                       placeholder={placeholder}
                       value={row.name}
                       onChange={(e) =>
@@ -1165,7 +1165,7 @@ export default function PropertyForm({
                       Distance
                     </span>
                     <input
-                      className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#fc7303] focus:bg-white focus:ring-4 focus:ring-[#fc7303]/10"
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                       placeholder="e.g. 2 km"
                       value={row.distance}
                       onChange={(e) =>

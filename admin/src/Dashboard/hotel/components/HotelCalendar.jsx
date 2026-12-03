@@ -243,7 +243,7 @@ const groupedRanges = groupConsecutiveDates(
                   )
                 )
               }
-              className="w-full px-3 py-2 rounded-md border border-gray-200 shadow-sm focus:shadow-none  focus:outline-none  focus:border-[#fc7303]"
+              className="w-full px-3 py-2 rounded-md border border-gray-200 shadow-sm focus:shadow-none  focus:outline-none  focus:border-[#078BDA]"
             />
 
             <p className="text-xs text-gray-500 mt-1">
@@ -388,7 +388,7 @@ const groupedRanges = groupConsecutiveDates(
          {groupedRanges.map((rng, idx) => (
           <div
             key={idx}
-            className="flex justify-between items-center bg-white border border-[#fc7303]  rounded-xl p-4 shadow-sm"
+            className="flex justify-between items-center bg-white border border-[#078BDA]  rounded-xl p-4 shadow-sm"
             style={{ borderLeft: "6px solid #F5CC00" }}
           >
             <div>

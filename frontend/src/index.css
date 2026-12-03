@@ -22,7 +22,7 @@
 
 /* Hide month/year dropdowns */
 .clickButton{
-  @apply bg-[#20244c] px-5 mx-1 py-2.5 rounded-lg text-white font-semibold hover:bg-[#fc7303] transition cursor-pointer border border-[#20244c] hover:border-[#fc7303];
+  @apply bg-[#20244c] px-5 mx-1 py-2.5 rounded-lg text-white font-semibold hover:bg-[#078BDA] transition cursor-pointer border border-[#20244c] hover:border-[#078BDA];
 }
 .button-secondary{
    @apply  px-5 mx-1 py-2.5 rounded-lg border border-[#20244c] text-[#20244c] font-semibold hover:bg-primary/10 transition cursor-pointer;
@@ -246,10 +246,10 @@
 }
 
 .custom-input {
-  @apply p-3 border border-[#fc7303] rounded-md w-full outline-none focus:ring focus:ring-[#fc7303];
+  @apply p-3 border border-[#078BDA] rounded-md w-full outline-none focus:ring focus:ring-[#078BDA];
 }
 .custom-section{
-  @apply bg-white shadow-md rounded-xl border border-[#fc7303]
+  @apply bg-white shadow-md rounded-xl border border-[#078BDA]
 }
 .navbar-li{
   @apply px-4 py-2 hover:bg-blue-100 rounded-md cursor-pointer

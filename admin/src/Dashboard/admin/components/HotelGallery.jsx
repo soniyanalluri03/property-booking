@@ -321,7 +321,7 @@ export default function HotelGallery({
             <button
               type="button"
               onClick={() => setGalleryOpen(false)}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl text-white transition hover:bg-white/20 hover:text-[#fc7303]"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl text-white transition hover:bg-white/20 hover:text-[#078BDA]"
               aria-label="Close gallery"
             >
               <RxCross2 />
@@ -341,7 +341,7 @@ export default function HotelGallery({
                 }}
                 className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition md:text-sm ${
                   activeCategory === category
-                    ? "bg-[#fc7303] text-[#0A1C4F]"
+                    ? "bg-[#078BDA] text-[#0A1C4F]"
                     : "bg-white/10 text-white/70 hover:bg-white/15 hover:text-white"
                 }`}
               >
@@ -355,7 +355,7 @@ export default function HotelGallery({
             <button
               type="button"
               onClick={previousImage}
-              className="absolute left-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white/20 hover:text-[#fc7303] md:left-6 md:h-12 md:w-12 md:text-2xl"
+              className="absolute left-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white/20 hover:text-[#078BDA] md:left-6 md:h-12 md:w-12 md:text-2xl"
               aria-label="Previous image"
             >
               <MdOutlineArrowBackIos />
@@ -372,7 +372,7 @@ export default function HotelGallery({
             <button
               type="button"
               onClick={nextImage}
-              className="absolute right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white/20 hover:text-[#fc7303] md:right-6 md:h-12 md:w-12 md:text-2xl"
+              className="absolute right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-xl text-white backdrop-blur transition hover:bg-white/20 hover:text-[#078BDA] md:right-6 md:h-12 md:w-12 md:text-2xl"
               aria-label="Next image"
             >
               <MdOutlineArrowForwardIos />
@@ -398,7 +398,7 @@ export default function HotelGallery({
                     }}
                     className={`shrink-0 overflow-hidden rounded-lg border-2 transition ${
                       active
-                        ? "border-[#fc7303] opacity-100"
+                        ? "border-[#078BDA] opacity-100"
                         : "border-transparent opacity-50 hover:opacity-100"
                     }`}
                   >

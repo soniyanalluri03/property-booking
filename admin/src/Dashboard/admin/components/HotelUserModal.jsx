@@ -107,11 +107,11 @@ export default function HotelUserModal({
       >
         {/* Header */}
         <div className="relative overflow-hidden bg-gradient-to-r from-[#0A1C4F] to-[#20244c] px-5 py-5">
-          <div className="absolute -right-10 -top-16 h-36 w-36 rounded-full bg-[#fc7303]/10 blur-2xl" />
+          <div className="absolute -right-10 -top-16 h-36 w-36 rounded-full bg-[#078BDA]/10 blur-2xl" />
 
           <div className="relative flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-[#fc7303]">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#078BDA]">
                 Booking Guest
               </p>
 
@@ -133,7 +133,7 @@ export default function HotelUserModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 hover:text-[#fc7303]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 hover:text-[#078BDA]"
               aria-label="Close"
             >
               <FaTimes />
@@ -253,10 +253,10 @@ export default function HotelUserModal({
 
 
           {/* Amount */}
-          <section className="rounded-xl border border-[#fc7303]/30 bg-[#FFFBE5] p-4">
+          <section className="rounded-xl border border-[#078BDA]/30 bg-[#FFFBE5] p-4">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fc7303]/20 text-[#8A7000]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#078BDA]/20 text-[#8A7000]">
                   <RiMoneyRupeeCircleFill className="text-xl" />
                 </div>
 

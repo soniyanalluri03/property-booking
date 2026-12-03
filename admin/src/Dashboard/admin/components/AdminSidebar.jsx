@@ -199,7 +199,7 @@ export default function AdminSidebar({
             text-white
             transition
             hover:bg-white
-            hover:text-[#fc7303]
+            hover:text-[#078BDA]
           "
         >
           <IoClose />
@@ -292,8 +292,8 @@ function SidebarContent({ collapsed }) {
         <img
           src={
             collapsed
-              ? "/icon.svg"
-              : "/logo_footer.svg"
+              ? "/icon.png"
+              : "/logo_footer.png"
           }
           alt="TripAlt"
           onClick={() =>
@@ -343,8 +343,8 @@ function SidebarContent({ collapsed }) {
 
                   ${
                     isActive
-                      ? "bg-white font-semibold text-[#fc7303]"
-                      : "text-white hover:bg-white hover:text-[#fc7303]"
+                      ? "bg-white font-semibold text-[#078BDA]"
+                      : "text-white hover:bg-white hover:text-[#078BDA]"
                   }
                 `
               }
@@ -396,7 +396,7 @@ function SidebarContent({ collapsed }) {
 
                   rounded-lg
                   border
-                  border-[#fc7303]/30
+                  border-[#078BDA]/30
 
                   bg-white
 
@@ -405,7 +405,7 @@ function SidebarContent({ collapsed }) {
 
                   text-sm
                   font-semibold
-                  text-[#fc7303]
+                  text-[#078BDA]
 
                   opacity-0
 
@@ -454,7 +454,7 @@ function SidebarContent({ collapsed }) {
             text-white
             transition
             hover:bg-white
-            hover:text-[#fc7303]
+            hover:text-[#078BDA]
 
             ${
               collapsed
@@ -501,7 +501,7 @@ function SidebarContent({ collapsed }) {
 
               rounded-lg
               border
-              border-[#fc7303]/30
+              border-[#078BDA]/30
 
               bg-white
 
@@ -510,7 +510,7 @@ function SidebarContent({ collapsed }) {
 
               text-sm
               font-semibold
-              text-[#fc7303]
+              text-[#078BDA]
 
               opacity-0
 
