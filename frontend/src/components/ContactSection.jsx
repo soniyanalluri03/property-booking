@@ -17,7 +17,7 @@ export default function ContactSection() {
 
           {/* EMAIL BUTTON */}
           <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=support@tripalt.net"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=dondamurisumanth@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-w-[145px] items-center justify-center rounded-xl bg-[#20244c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#078BDA] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#078BDA]/20"

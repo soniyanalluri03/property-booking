@@ -504,57 +504,58 @@ async def create_booking(
 
 
        # -------------------------------------------------
-       # ROOM CAPACITY + EXTRA BEDS
-       # -------------------------------------------------
+        # -------------------------------------------------
+        # ROOM CAPACITY + EXTRA BEDS
+        # -------------------------------------------------
 
         extra_beds = int(data.extra_beds or 0)
+        if extra_beds < 0:
+            raise HTTPException(
+                status_code=400,
+                detail="Extra bed quantity cannot be negative",
+            )
 
         adult_excess = max(
             0,
             data.adults - (data.rooms * room.max_adults),
         )
-
         child_excess = max(
             0,
             data.children - (data.rooms * room.max_children),
         )
-
         required_extra_beds = adult_excess + child_excess
 
+        max_extra_beds_per_room = int(room.max_extra_beds or 0)
         max_extra_beds = (
-            data.rooms * room.max_extra_beds
+            data.rooms * max_extra_beds_per_room
             if room.extra_bed_available
             else 0
         )
 
         if extra_beds > max_extra_beds:
-                raise HTTPException(
+            raise HTTPException(
                 status_code=400,
                 detail=(
                     f"Maximum extra beds allowed for "
-                    f"{data.rooms} room(s) is "
-                    f"{max_extra_beds}"
+                    f"{data.rooms} room(s) is {max_extra_beds}"
                 ),
             )
 
         if required_extra_beds > extra_beds:
             if not room.extra_bed_available or max_extra_beds <= 0:
                 raise HTTPException(
-            status_code=400,
-            detail="Extra beds are not available for this room",
-        )
+                    status_code=400,
+                    detail="Extra beds are not available for this room",
+                )
 
             raise HTTPException(
-        status_code=400,
-        detail=(
-            f"Please select at least "
-            f"{required_extra_beds} extra bed(s) "
-            f"for {data.adults + data.children} guests"
-        ),
-    )
+                status_code=400,
+                detail=(
+                    f"Please select at least {required_extra_beds} "
+                    f"extra bed(s) for {guest_count} guests"
+                ),
+            )
 
-
-        # -------------------------------------------------
         # ROOM INVENTORY / PRICE
         # -------------------------------------------------
 
@@ -668,24 +669,33 @@ async def create_booking(
 
 
         # -------------------------------------------------
+        # -------------------------------------------------
         # EXTRA BED CHARGE
         # -------------------------------------------------
+
+        extra_bed_charge = Decimal("0")
+
         if extra_beds > 0:
+            if not room.extra_bed_available:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Extra beds are not available for this room.",
+                )
+
             if room.extra_bed_price is None:
                 raise HTTPException(
                     status_code=400,
-                    detail="Extra bed price is not configured for this room",
-        ) 
-        extra_bed_charge = (
-            room.extra_bed_price
-            * extra_beds
-            * nights
-        )
+                    detail="Extra bed price is not configured for this room.",
+                )
+
+            extra_bed_charge = (
+                room.extra_bed_price
+                * extra_beds
+                * nights
+            )
 
         total_base += extra_bed_charge
 
-
-        # -------------------------------------------------
         # RESORT ADD-ONS
         # -------------------------------------------------
 

@@ -53,10 +53,29 @@ export default function AddHotel() {
      MASTER DATA
   ========================================================= */
 
-  const masters = usePropertyMasterData(form);
+ 
+const masters = usePropertyMasterData(form);
 
-  console.log("PROPERTY TYPES FROM MASTER DATA:", masters.propertyTypes);
-  const flags = propertyTypeFlags(form, masters.selectedType);
+console.log("PROPERTY TYPES FROM MASTER DATA:", masters.propertyTypes);
+
+const flags = propertyTypeFlags(form, masters.selectedType);
+
+// Detect whether the currently selected property is a resort.
+const propertyTypeValue =
+  form.property_type ??
+  form.type ??
+  form.propertyType ??
+  masters.selectedType?.value ??
+  masters.selectedType?.name ??
+  masters.selectedType?.label ??
+  "";
+
+const isResort =
+  String(propertyTypeValue)
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_") === "resort";
+
 
   /* =========================================================
      EXTRA GUEST CALCULATION
@@ -434,22 +453,25 @@ export default function AddHotel() {
 
         {/* PROPERTY FORM */}
         <form id="add-property-form" onSubmit={handleSubmit} className="mt-5 space-y-6 md:mt-7 md:space-y-7">
-          <PropertyFormPage
-            form={form}
-            setForm={setForm}
-            masters={masters}
-            flags={flags}
-            maxExtraGuests={maxExtraGuests}
-            onTypeChange={changeType}
-            imageFiles={imageFiles}
-            setImageFiles={setImageFiles}
-            imageCategory={imageCategory}
-            setImageCategory={setImageCategory}
-            rooms={rooms}
-            setRooms={setRooms}
-            roomAmenities={masters.roomAmenities}
-            createEmptyRoom={emptyRoom}
-          />
+      
+<PropertyFormPage
+  form={form}
+  setForm={setForm}
+  masters={masters}
+  flags={flags}
+  isResort={isResort}
+  maxExtraGuests={maxExtraGuests}
+  onTypeChange={changeType}
+  imageFiles={imageFiles}
+  setImageFiles={setImageFiles}
+  imageCategory={imageCategory}
+  setImageCategory={setImageCategory}
+  rooms={rooms}
+  setRooms={setRooms}
+  roomAmenities={masters.roomAmenities}
+  createEmptyRoom={emptyRoom}
+/>
+
 
           {flags.addonsAllowed && (
             <AddOnEditor addons={addons} setAddons={setAddons} />

@@ -7,6 +7,7 @@ export default function PropertyFormPage({
   setForm,
   masters,
   flags,
+  isResort = false,
   maxExtraGuests,
   onTypeChange,
   typeLocked = false,
@@ -53,7 +54,7 @@ export default function PropertyFormPage({
           setRooms={setRooms}
           roomAmenities={roomAmenities || []}
           createEmptyRoom={createEmptyRoom}
-          isResort={form.property_type === "resort"}
+          isResort={isResort}
           allowRemove={allowRemoveRooms}
           allowAdd={allowAddRooms}
         />

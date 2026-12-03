@@ -535,9 +535,35 @@ export default function BookingSidebar(props) {
   const extraBedPrice = Number(
     safeRoom.extraBedPrice ?? safeRoom.extra_bed_price ?? 0,
   );
-  const extraBedTotal = isResort
-    ? Number(selectedExtraBeds || 0) * extraBedPrice * validNights
+  const extraBedAvailable = Boolean(
+    safeRoom.extraBedAvailable ?? safeRoom.extra_bed_available,
+  );
+  const allowedExtraBeds = extraBedAvailable
+    ? Math.max(0, maxExtraBeds) * currentRooms
     : 0;
+  const selectedBedCount = Math.max(0, Number(selectedExtraBeds) || 0);
+  const extraBedTotal = isResort
+    ? selectedBedCount * extraBedPrice * validNights
+    : 0;
+
+  useEffect(() => {
+    if (typeof setSelectedExtraBeds !== "function") return;
+
+    if (!isResort || !extraBedAvailable || allowedExtraBeds <= 0) {
+      if (selectedBedCount !== 0) setSelectedExtraBeds(0);
+      return;
+    }
+
+    if (selectedBedCount > allowedExtraBeds) {
+      setSelectedExtraBeds(allowedExtraBeds);
+    }
+  }, [
+    isResort,
+    extraBedAvailable,
+    allowedExtraBeds,
+    selectedBedCount,
+    setSelectedExtraBeds,
+  ]);
 
   const calculateTotal = useMemo(() => {
     return Math.max(
@@ -623,11 +649,11 @@ export default function BookingSidebar(props) {
       const maxExtraBeds = Number(
         safeRoom.maxExtraBeds ?? safeRoom.max_extra_beds ?? 0,
       );
-      const extraBedAvailable = Boolean(
+      const extraBedAvailableForRoom = Boolean(
         safeRoom.extraBedAvailable ?? safeRoom.extra_bed_available,
       );
       const selectedBeds = Math.max(0, Number(selectedExtraBeds) || 0);
-      const allowedExtraBeds = extraBedAvailable
+      const allowedExtraBedsForBooking = extraBedAvailableForRoom
         ? maxExtraBeds * currentRooms
         : 0;
       const adultExcess =
@@ -643,15 +669,15 @@ export default function BookingSidebar(props) {
           : 0;
       const requiredExtraBeds = adultExcess + childExcess;
 
-      if (selectedBeds > allowedExtraBeds) {
+      if (selectedBeds > allowedExtraBedsForBooking) {
         setCalendarError(
-          `Maximum ${allowedExtraBeds} extra bed${allowedExtraBeds === 1 ? "" : "s"} allowed for ${currentRooms} room${currentRooms === 1 ? "" : "s"}.`,
+          `Maximum ${allowedExtraBedsForBooking} extra bed${allowedExtraBedsForBooking === 1 ? "" : "s"} allowed for ${currentRooms} room${currentRooms === 1 ? "" : "s"}.`,
         );
         return;
       }
 
       if (requiredExtraBeds > selectedBeds) {
-        if (!extraBedAvailable || allowedExtraBeds <= 0) {
+        if (!extraBedAvailableForRoom || allowedExtraBedsForBooking <= 0) {
           setCalendarError("Extra beds are not available for this room.");
         } else {
           setCalendarError(
@@ -1044,6 +1070,60 @@ export default function BookingSidebar(props) {
                 </p>
               )}
             </div>
+
+            {/* EXTRA BED SELECTION */}
+            {extraBedAvailable && allowedExtraBeds > 0 && (
+              <div className="mt-4 rounded-xl border border-[#078BDA]/20 bg-[#EAF5FD]/50 p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-[#20244c]">
+                      Extra Bed
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-gray-500">
+                      ₹{money(extraBedPrice)} per bed / night
+                    </p>
+                    <p className="mt-1 text-[11px] text-gray-500">
+                      Up to {allowedExtraBeds} bed{allowedExtraBeds === 1 ? "" : "s"} for {currentRooms} room{currentRooms === 1 ? "" : "s"}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-1.5">
+                    <button
+                      type="button"
+                      aria-label="Remove one extra bed"
+                      disabled={selectedBedCount <= 0}
+                      onClick={() =>
+                        typeof setSelectedExtraBeds === "function" &&
+                        setSelectedExtraBeds(Math.max(0, selectedBedCount - 1))
+                      }
+                      className="text-[#20244c] disabled:cursor-not-allowed disabled:text-gray-300"
+                    >
+                      <CiCircleMinus className="text-2xl" />
+                    </button>
+                    <span className="min-w-5 text-center text-sm font-semibold text-[#20244c]">
+                      {selectedBedCount}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Add one extra bed"
+                      disabled={selectedBedCount >= allowedExtraBeds}
+                      onClick={() =>
+                        typeof setSelectedExtraBeds === "function" &&
+                        setSelectedExtraBeds(Math.min(allowedExtraBeds, selectedBedCount + 1))
+                      }
+                      className="text-[#20244c] disabled:cursor-not-allowed disabled:text-gray-300"
+                    >
+                      <CiCirclePlus className="text-2xl" />
+                    </button>
+                  </div>
+                </div>
+                {extraBedPrice <= 0 && (
+                  <p className="mt-2 text-xs text-amber-700">
+                    The room price for an extra bed has not been configured.
+                  </p>
+                )}
+              </div>
+            )}
           </>
         )}
 

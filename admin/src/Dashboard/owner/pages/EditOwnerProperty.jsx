@@ -116,6 +116,21 @@ export default function EditOwnerProperty() {
 
   const flags = propertyTypeFlags(form, masters.selectedType);
 
+  const propertyTypeValue =
+    form.property_type ??
+    form.type ??
+    form.propertyType ??
+    masters.selectedType?.value ??
+    masters.selectedType?.name ??
+    masters.selectedType?.label ??
+    "";
+
+  const isResort =
+    String(propertyTypeValue)
+      .trim()
+      .toLowerCase()
+      .replace(/[\\s-]+/g, "_") === "resort";
+
   const minGuests = Number(form.min_guests || 0);
 
   const maxGuests = Number(form.max_guests || 0);
@@ -143,6 +158,12 @@ export default function EditOwnerProperty() {
       setExistingRooms(
         (property.room_types || []).map((room) => ({
           ...room,
+          extra_bed_available:
+            room.extra_bed_available ?? room.extraBedAvailable ?? false,
+          max_extra_beds:
+            room.max_extra_beds ?? room.maxExtraBeds ?? 0,
+          extra_bed_price:
+            room.extra_bed_price ?? room.extraBedPrice ?? "",
           imageCategory: "bedroom",
           imageFiles: [],
 
@@ -241,6 +262,23 @@ export default function EditOwnerProperty() {
       max_adults: Number(room.max_adults || 1),
 
       max_children: Number(room.max_children || 0),
+
+      // Extra-bed settings are stored per room type.
+      extra_bed_available: Boolean(
+        room.extra_bed_available ?? room.extraBedAvailable ?? false,
+      ),
+      max_extra_beds: Boolean(
+        room.extra_bed_available ?? room.extraBedAvailable ?? false,
+      )
+        ? Math.max(
+            0,
+            Number(room.max_extra_beds ?? room.maxExtraBeds ?? 0) || 0,
+          )
+        : 0,
+      extra_bed_price:
+        room.extra_bed_available ?? room.extraBedAvailable
+          ? room.extra_bed_price ?? room.extraBedPrice ?? null
+          : null,
 
       size: room.size?.trim() || null,
 
@@ -553,6 +591,7 @@ export default function EditOwnerProperty() {
               setRooms={setExistingRooms}
               roomAmenities={masters.roomAmenities}
               createEmptyRoom={emptyRoom}
+              isResort={isResort}
               allowRemove={false}
               allowAdd={false}
             />
@@ -571,6 +610,7 @@ export default function EditOwnerProperty() {
               setRooms={setNewRooms}
               roomAmenities={masters.roomAmenities}
               createEmptyRoom={emptyRoom}
+              isResort={isResort}
               allowRemove
               allowAdd={false}
             />

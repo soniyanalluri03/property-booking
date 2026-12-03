@@ -113,10 +113,23 @@ export default function EditHotel() {
   const [success, setSuccess] = useState("");
 
   // Master data
-  const masters = usePropertyMasterData(form);
+  // Master data
+const masters = usePropertyMasterData(form);
 
-  const flags = propertyTypeFlags(form, masters.selectedType);
+const flags = propertyTypeFlags(form, masters.selectedType);
 
+// Detect whether the current property is a resort.
+const isResort =
+  String(
+    form.property_type ??
+    form.type ??
+    masters.selectedType?.value ??
+    masters.selectedType?.name ??
+    ""
+  )
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_") === "resort";
   // Extra guests
   const minGuests = Number(form.min_guests || 0);
 
@@ -540,6 +553,7 @@ navigate(`/hotels/view/${id}`, {
           setForm={setForm}
           masters={masters}
           flags={flags}
+          isResort={isResort}
           maxExtraGuests={maxExtraGuests}
           typeLocked
           imageFiles={propertyImageFiles}

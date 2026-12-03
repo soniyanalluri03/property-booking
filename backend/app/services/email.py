@@ -1,6 +1,5 @@
 import asyncio
 import smtplib
-from pathlib import Path
 from email.message import EmailMessage
 
 from app.core.config import settings
@@ -29,37 +28,6 @@ def _send_email_sync(
         subtype="html"
     )
 
-    # Load and attach the TripAlt logo if it exists.
-    # Expected location: project_root/tripalt_frontend/public/logo.png
-        # Attach the logo without allowing image errors to stop email sending.
-    project_root = Path(__file__).resolve().parents[2].parent
-    logo_path = (
-        project_root
-        / "tripalt_frontend"
-        / "public"
-        / "logo.png"
-    )
-
-    try:
-        if logo_path.is_file():
-            with logo_path.open("rb") as logo_file:
-                logo_data = logo_file.read()
-
-            html_part.add_related(
-                logo_data,
-                maintype="image",
-                subtype="png",
-                cid="<tripalt-logo>",
-                filename="tripalt-logo.png",
-                disposition="inline",
-            )
-            print(f"TripAlt logo attached: {logo_path}")
-        else:
-            print(f"WARNING: TripAlt logo not found: {logo_path}")
-
-    except Exception as logo_error:
-        print(f"WARNING: Unable to attach TripAlt logo: {logo_error}")
-
     # SMTP sending must remain outside the try/except.
     with smtplib.SMTP(
         settings.SMTP_HOST,
@@ -83,7 +51,7 @@ async def send_verification_email(
     user_name: str,
     otp: str
 ) -> None:
-    subject = "Verify your TripAlt email"
+    subject = "Verify your StayLuxe email"
 
     html_content = f"""
     <!DOCTYPE html>
@@ -91,12 +59,12 @@ async def send_verification_email(
     <body style="
         margin:0;
         padding:0;
-        background:#f4f7fb;
+        background:#f3f7fc;
         font-family:Arial,Helvetica,sans-serif;
         color:#1f2937;
     ">
         <table width="100%" cellpadding="0" cellspacing="0" border="0"
-            style="background:#f4f7fb;padding:32px 16px;">
+            style="background:#f3f7fc;padding:32px 16px;">
             <tr>
                 <td align="center">
 
@@ -112,25 +80,31 @@ async def send_verification_email(
 
                         <tr>
                             <td style="
-                                background:#f5e1b3;
+                                background:#20244c;
                                 padding:24px 32px;
                                 text-align:center;
                             ">
-                                <img
-                                    src="https://res.cloudinary.com/w8akqejv/image/upload/v1794221033/logo.png"
-                                    alt="TripAlt - Go Smarter"
-                                    width="150"
-                                    style="
-                                        display:block;
-                                        width:150px;
-                                        max-width:100%;
-                                        height:auto;
-                                        margin:0 auto;
-                                        border:0;
-                                        outline:none;
-                                        text-decoration:none;
-                                    "
-                                />
+                                <div style="
+                                    color:#ffffff;
+                                    font-family:Arial,Helvetica,sans-serif;
+                                    font-size:25px;
+                                    line-height:1.2;
+                                    font-weight:800;
+                                    letter-spacing:1.2px;
+                                    text-align:center;
+                                ">
+                                    StayLuxe
+                                </div>
+                                <div style="
+                                    margin-top:7px;
+                                    color:#dbeafe;
+                                    font-size:11px;
+                                    letter-spacing:2px;
+                                    text-transform:uppercase;
+                                    text-align:center;
+                                ">
+                                    STAYS THAT FEEL LIKE HOME
+                                </div>
                             </td>
                         </tr>
 
@@ -139,8 +113,8 @@ async def send_verification_email(
 
                                 <div style="
                                     display:inline-block;
-                                    background:#fff7ed;
-                                    color:#f97316;
+                                    background:#eff6ff;
+                                    color:#078BDA;
                                     padding:7px 12px;
                                     border-radius:20px;
                                     font-size:12px;
@@ -177,7 +151,7 @@ async def send_verification_email(
                                 ">
                                     Use the verification code below to
                                     confirm your email address and continue
-                                    using your TripAlt account.
+                                    using your StayLuxe account.
                                 </p>
 
                                 <table width="100%" cellpadding="0"
@@ -186,8 +160,8 @@ async def send_verification_email(
                                     <tr>
                                         <td align="center"
                                             style="
-                                                background:#f8fafc;
-                                                border:1px solid #e2e8f0;
+                                                background:#f8fbff;
+                                                border:1px solid #dbe7f3;
                                                 border-radius:14px;
                                                 padding:24px;
                                             ">
@@ -231,10 +205,10 @@ async def send_verification_email(
                                 <div style="
                                     margin-top:26px;
                                     padding:14px 16px;
-                                    background:#fff7ed;
-                                    border-left:4px solid #f97316;
+                                    background:#eff6ff;
+                                    border-left:4px solid #078BDA;
                                     border-radius:8px;
-                                    color:#7c2d12;
+                                    color:#1e40af;
                                     font-size:13px;
                                     line-height:1.6;
                                 ">
@@ -248,8 +222,8 @@ async def send_verification_email(
                         <tr>
                             <td style="
                                 padding:22px 36px;
-                                background:#f8fafc;
-                                border-top:1px solid #e2e8f0;
+                                background:#f8fbff;
+                                border-top:1px solid #dbe7f3;
                                 text-align:center;
                             ">
                                 <p style="
@@ -258,7 +232,7 @@ async def send_verification_email(
                                     font-size:12px;
                                     line-height:1.6;
                                 ">
-                                    Need help? Contact TripAlt Support.
+                                    Need help? Contact StayLuxe Support.
                                 </p>
 
                                 <p style="
@@ -267,7 +241,7 @@ async def send_verification_email(
                                     font-size:13px;
                                     font-weight:700;
                                 ">
-                                    TripAlt Team
+                                    StayLuxe Team
                                 </p>
                             </td>
                         </tr>
@@ -301,7 +275,7 @@ async def send_booking_confirmation_email(
     total_amount,
     payment_method: str | None,
 ) -> None:
-    subject = f"TripAlt Booking Confirmation - {booking_number}"
+    subject = f"StayLuxe Booking Confirmation - {booking_number}"
 
     room_row = f"""
         <tr>
@@ -309,7 +283,7 @@ async def send_booking_confirmation_email(
                 padding:12px 0;
                 color:#64748b;
                 font-size:14px;
-                border-bottom:1px solid #eef2f7;
+                border-bottom:1px solid #e8eef6;
             ">
                 Rooms
             </td>
@@ -319,7 +293,7 @@ async def send_booking_confirmation_email(
                 font-size:14px;
                 font-weight:700;
                 text-align:right;
-                border-bottom:1px solid #eef2f7;
+                border-bottom:1px solid #e8eef6;
             ">
                 {rooms}
             </td>
@@ -332,12 +306,12 @@ async def send_booking_confirmation_email(
     <body style="
         margin:0;
         padding:0;
-        background:#f4f7fb;
+        background:#f3f7fc;
         font-family:Arial,Helvetica,sans-serif;
         color:#1f2937;
     ">
         <table width="100%" cellpadding="0" cellspacing="0" border="0"
-            style="background:#f4f7fb;padding:32px 16px;">
+            style="background:#f3f7fc;padding:32px 16px;">
             <tr>
                 <td align="center">
 
@@ -353,25 +327,31 @@ async def send_booking_confirmation_email(
 
                         <tr>
                             <td style="
-                                background:#f5e1b3;
+                                background:#20244c;
                                 padding:24px 32px;
                                 text-align:center;
                             ">
-                                <img
-                                src="https://res.cloudinary.com/w8akqejv/image/upload/v1794221033/logo.png"
-                                alt="TripAlt - Go Smarter"
-                                width="150"
-                                style="
-                                    display:block;
-                                    width:150px;
-                                    max-width:100%;
-                                    height:auto;
-                                    margin:0 auto;
-                                    border:0;
-                                    outline:none;
-                                    text-decoration:none;
-                                "   
-/>
+                                <div style="
+                                    color:#ffffff;
+                                    font-family:Arial,Helvetica,sans-serif;
+                                    font-size:25px;
+                                    line-height:1.2;
+                                    font-weight:800;
+                                    letter-spacing:1.2px;
+                                    text-align:center;
+                                ">
+                                    StayLuxe
+                                </div>
+                                <div style="
+                                    margin-top:7px;
+                                    color:#dbeafe;
+                                    font-size:11px;
+                                    letter-spacing:2px;
+                                    text-transform:uppercase;
+                                    text-align:center;
+                                ">
+                                    STAYS THAT FEEL LIKE HOME
+                                </div>
                             </td>
                         </tr>
 
@@ -387,8 +367,8 @@ async def send_booking_confirmation_email(
                                         height:54px;
                                         line-height:54px;
                                         margin:0 auto 14px;
-                                        background:#ecfdf5;
-                                        color:#16a34a;
+                                        background:#eaf5fd;
+                                        color:#078BDA;
                                         border-radius:50%;
                                         font-size:28px;
                                         font-weight:700;
@@ -411,7 +391,7 @@ async def send_booking_confirmation_email(
                                         font-size:14px;
                                         line-height:1.6;
                                     ">
-                                        Your TripAlt reservation is confirmed.
+                                        Your StayLuxe reservation is confirmed.
                                     </p>
                                 </div>
 
@@ -419,8 +399,8 @@ async def send_booking_confirmation_email(
                                     cellspacing="0" border="0"
                                     style="
                                         margin-bottom:24px;
-                                        background:#f8fafc;
-                                        border:1px solid #e2e8f0;
+                                        background:#f8fbff;
+                                        border:1px solid #dbe7f3;
                                         border-radius:12px;
                                     ">
                                     <tr>
@@ -465,7 +445,7 @@ async def send_booking_confirmation_email(
                                     font-size:14px;
                                     line-height:1.7;
                                 ">
-                                    Thank you for choosing TripAlt.
+                                    Thank you for choosing StayLuxe.
                                     Here are your booking details.
                                 </p>
 
@@ -481,7 +461,7 @@ async def send_booking_confirmation_email(
                                 <table width="100%" cellpadding="0"
                                     cellspacing="0" border="0"
                                     style="
-                                        border-top:1px solid #eef2f7;
+                                        border-top:1px solid #e8eef6;
                                         margin-bottom:24px;
                                     ">
 
@@ -490,7 +470,7 @@ async def send_booking_confirmation_email(
                                             padding:12px 0;
                                             color:#64748b;
                                             font-size:14px;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             Property
                                         </td>
@@ -500,7 +480,7 @@ async def send_booking_confirmation_email(
                                             font-size:14px;
                                             font-weight:700;
                                             text-align:right;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             {property_name}
                                         </td>
@@ -511,7 +491,7 @@ async def send_booking_confirmation_email(
                                             padding:12px 0;
                                             color:#64748b;
                                             font-size:14px;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             Check-in
                                         </td>
@@ -521,7 +501,7 @@ async def send_booking_confirmation_email(
                                             font-size:14px;
                                             font-weight:700;
                                             text-align:right;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             {check_in}
                                         </td>
@@ -532,7 +512,7 @@ async def send_booking_confirmation_email(
                                             padding:12px 0;
                                             color:#64748b;
                                             font-size:14px;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             Check-out
                                         </td>
@@ -542,7 +522,7 @@ async def send_booking_confirmation_email(
                                             font-size:14px;
                                             font-weight:700;
                                             text-align:right;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             {check_out}
                                         </td>
@@ -553,7 +533,7 @@ async def send_booking_confirmation_email(
                                             padding:12px 0;
                                             color:#64748b;
                                             font-size:14px;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             Guests
                                         </td>
@@ -563,7 +543,7 @@ async def send_booking_confirmation_email(
                                             font-size:14px;
                                             font-weight:700;
                                             text-align:right;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             {guests}
                                         </td>
@@ -576,7 +556,7 @@ async def send_booking_confirmation_email(
                                             padding:12px 0;
                                             color:#64748b;
                                             font-size:14px;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             Payment Method
                                         </td>
@@ -586,7 +566,7 @@ async def send_booking_confirmation_email(
                                             font-size:14px;
                                             font-weight:700;
                                             text-align:right;
-                                            border-bottom:1px solid #eef2f7;
+                                            border-bottom:1px solid #e8eef6;
                                         ">
                                             {payment_method or "N/A"}
                                         </td>
@@ -603,7 +583,7 @@ async def send_booking_confirmation_email(
                                         </td>
                                         <td style="
                                             padding:16px 0 4px;
-                                            color:#f97316;
+                                            color:#078BDA;
                                             font-size:20px;
                                             font-weight:800;
                                             text-align:right;
@@ -615,11 +595,11 @@ async def send_booking_confirmation_email(
                                 </table>
 
                                 <div style="
-                                    background:#ecfdf5;
-                                    border:1px solid #bbf7d0;
+                                    background:#eaf5fd;
+                                    border:1px solid #bfdbfe;
                                     border-radius:10px;
                                     padding:14px 16px;
-                                    color:#166534;
+                                    color:#1e40af;
                                     font-size:13px;
                                     line-height:1.6;
                                 ">
@@ -634,8 +614,8 @@ async def send_booking_confirmation_email(
                         <tr>
                             <td style="
                                 padding:22px 36px;
-                                background:#f8fafc;
-                                border-top:1px solid #e2e8f0;
+                                background:#f8fbff;
+                                border-top:1px solid #dbe7f3;
                                 text-align:center;
                             ">
                                 <p style="
@@ -644,7 +624,7 @@ async def send_booking_confirmation_email(
                                     font-size:12px;
                                     line-height:1.6;
                                 ">
-                                    Thank you for travelling with TripAlt.
+                                    Thank you for choosing StayLuxe.
                                 </p>
 
                                 <p style="
@@ -653,7 +633,7 @@ async def send_booking_confirmation_email(
                                     font-size:13px;
                                     font-weight:700;
                                 ">
-                                    TripAlt Team
+                                    StayLuxe Team
                                 </p>
                             </td>
                         </tr>

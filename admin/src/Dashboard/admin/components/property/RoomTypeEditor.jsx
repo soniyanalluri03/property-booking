@@ -26,7 +26,7 @@ const createDefaultRoom = () => ({
   bed_count: 1,
 
   max_adults: 2,
-  max_extra_beds: 0,
+  max_extra_beds: 1,
   extra_bed_price: "",
   extra_bed_available: false,
 
@@ -63,7 +63,7 @@ export default function RoomTypeEditor({
     return {
       ...rest,
       extra_bed_available: rest.extra_bed_available ?? false,
-      max_extra_beds: rest.max_extra_beds ?? 0,
+      max_extra_beds: rest.max_extra_beds ?? 1,
       extra_bed_price: rest.extra_bed_price ?? "",
 
       imageCategory: rest.imageCategory || "bedroom",
@@ -323,14 +323,27 @@ export default function RoomTypeEditor({
             </div>
 
             {isResort && (
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-                <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
+              <div className="mt-5 rounded-xl border border-[#078BDA]/20 bg-[#EAF5FD]/50 p-4">
+                <div className="mb-3">
+                  <h4 className="text-sm font-bold text-[#20244c]">Extra Bed Configuration</h4>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    Configure extra beds for this resort room type. This setting is saved with the room type, not as a separate master-data item.
+                  </p>
+                </div>
+                <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#20244c]">
                   <input
                     type="checkbox"
                     checked={Boolean(room.extra_bed_available)}
-                    onChange={(event) =>
-                      update(index, "extra_bed_available", event.target.checked)
-                    }
+                    onChange={(event) => {
+                      const enabled = event.target.checked;
+                      update(index, "extra_bed_available", enabled);
+                      if (enabled && Number(room.max_extra_beds || 0) < 1) {
+                        update(index, "max_extra_beds", 1);
+                      }
+                      if (!enabled) {
+                        update(index, "max_extra_beds", 0);
+                      }
+                    }}
                     className="h-4 w-4 rounded accent-[#078BDA]"
                   />
                   Extra Bed Available
@@ -339,25 +352,26 @@ export default function RoomTypeEditor({
                 {room.extra_bed_available && (
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <label className="block">
-                      <span className="text-xs">Max Extra Beds</span>
+                      <span className="text-xs font-semibold text-[#20244c]">Maximum Extra Beds per Room</span>
                       <input
                         type="number"
-                        min="0"
+                        min="1"
                         step="1"
                         className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                         value={room.max_extra_beds ?? 0}
                         onChange={(event) =>
-                          update(index, "max_extra_beds", event.target.value)
+                          update(index, "max_extra_beds", Math.max(1, Number(event.target.value) || 1))
                         }
                       />
                     </label>
 
                     <label className="block">
-                      <span className="text-xs">Extra Bed Price / Night</span>
+                      <span className="text-xs font-semibold text-[#20244c]">Extra Bed Price / Night (₹)</span>
                       <input
                         type="number"
                         min="0"
                         step="0.01"
+                        required
                         className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-[#20244c] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
                         value={room.extra_bed_price ?? ""}
                         onChange={(event) =>
