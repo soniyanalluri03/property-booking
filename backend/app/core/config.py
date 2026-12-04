@@ -3,15 +3,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "TripAlt API"
-    ENVIRONMENT: str = "development"
-    DEBUG: bool = True
+    APP_NAME: str 
+    ENVIRONMENT: str 
+    DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"
     SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     DATABASE_URL: str
     SYNC_DATABASE_URL: str
-    CORS_ORIGINS: str = "http://localhost:5173"
+    CORS_ORIGINS: str
     FRONTEND_URL: str = "http://localhost:5173"
 
     # Cloudinary
@@ -20,15 +20,15 @@ class Settings(BaseSettings):
     CLOUDINARY_API_SECRET: str
 
     OTP_TTL_MINUTES: int = 5
-    OTP_BYPASS_CODE: str | None = "123456"
+    OTP_BYPASS_CODE: str | None = None
 
     # Email configuration
-    SMTP_HOST: str = "smtp.zoho.in"
+    SMTP_HOST: str
     SMTP_PORT: int = 587
     SMTP_USERNAME: str
     SMTP_PASSWORD: str
     SMTP_FROM_EMAIL: str
-    SMTP_FROM_NAME: str = "TripAlt"
+    SMTP_FROM_NAME: str = "StayLuxe"
     EMAIL_VERIFICATION_TTL_MINUTES: int = 10
     EMAIL_VERIFICATION_RESEND_SECONDS: int = 60
     EMAIL_VERIFICATION_MAX_ATTEMPTS: int = 5
