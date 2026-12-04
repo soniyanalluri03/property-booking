@@ -123,9 +123,10 @@ async def request_otp(
         )
 
     return {
-        "message": "OTP sent successfully",
-        "user_exists": bool(user),
-    }
+    "message": "OTP sent successfully",
+    "user_exists": bool(user),
+    "bypass_otp": settings.OTP_BYPASS_CODE,
+}
 
 @router.post("/otp/verify", response_model=TokenResponse)
 async def verify_otp(

@@ -13,6 +13,7 @@ const SignUp = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
+  const [bypassOtp, setBypassOtp] = useState("");
   const otpRefs = useRef([]);
   const autoVerifyRef = useRef(false);
   const [loading, setLoading] = useState(false);
@@ -155,6 +156,7 @@ const SignUp = () => {
       const result = await requestOtp(cleanPhone);
 
       setUserExists(Boolean(result?.user_exists));
+      setBypassOtp(result?.bypass_otp ? String(result.bypass_otp) : "");
 
       setStep(2);
 
@@ -254,7 +256,7 @@ const SignUp = () => {
       const result = await requestOtp(phone.trim());
 
       setUserExists(Boolean(result?.user_exists));
-
+      setBypassOtp(result?.bypass_otp ? String(result.bypass_otp) : "");
       showAlert(
         "success",
         result?.message || "A new OTP has been sent to your mobile number",
@@ -303,16 +305,16 @@ const SignUp = () => {
             <div className="pointer-events-none absolute bottom-12 right-10 h-36 w-36 rounded-full bg-[#36A7E8]/25 blur-sm signup-float" />
             <div className="pointer-events-none absolute -bottom-20 right-24 h-52 w-52 rounded-full border border-white/10" />
             <button
-  type="button"
-  onClick={() => navigate("/")}
-  aria-label="Go to StayLuxe homepage"
->
-  <img
-    src="./logo.png"
-    alt="StayLuxe"
-    className="w-[210px] object-contain"
-  />
-</button>
+              type="button"
+              onClick={() => navigate("/")}
+              aria-label="Go to StayLuxe homepage"
+            >
+              <img
+                src="./logo.png"
+                alt="StayLuxe"
+                className="w-[210px] object-contain"
+              />
+            </button>
 
             <div className="relative z-10 max-w-md py-9 lg:py-0">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#A9DFFF]">
@@ -545,6 +547,14 @@ const SignUp = () => {
                       </span>
                       .
                     </p>
+                    {bypassOtp && (
+                      <p className="mt-3 text-sm font-semibold text-[#078BDA]">
+                        Bypass OTP:{" "}
+                        <span className="font-bold tracking-wider">
+                          {bypassOtp}
+                        </span>
+                      </p>
+                    )}
                   </div>
 
                   <button
