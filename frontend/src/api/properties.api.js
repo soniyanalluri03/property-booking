@@ -4,11 +4,7 @@ export async function getProperties(params = {}) {
   const searchParams = new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {
-    if (
-      value === undefined ||
-      value === null ||
-      value === ""
-    ) {
+    if (value === undefined || value === null || value === "") {
       return;
     }
 
@@ -26,11 +22,18 @@ export async function getProperties(params = {}) {
 
   const query = searchParams.toString();
 
-  const { data } = await apiClient.get(
-    query ? `/properties?${query}` : "/properties",
+  const response = await apiClient.get(
+    query ? `/properties?${query}` : "/properties"
   );
 
-  return data;
+  console.log("PROPERTIES:", {
+    url: response.config.url,
+    data: response.data,
+    isArray: Array.isArray(response.data),
+    contentType: response.headers["content-type"],
+  });
+
+  return response.data;
 }
 
 export async function getProperty(propertyId) {

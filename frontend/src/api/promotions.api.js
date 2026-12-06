@@ -20,8 +20,15 @@ export async function validateCoupon(code, amount) {
   return data;
 }
 export async function getBanners() {
-  const { data } = await apiClient.get("/promotions/banners");
-  return data;
+  const response = await apiClient.get("/promotions/banners");
+
+  console.log("BANNERS:", {
+    data: response.data,
+    isArray: Array.isArray(response.data),
+    contentType: response.headers["content-type"],
+  });
+
+  return response.data;
 }
 export async function createBanner(payload) {
   const { data } = await apiClient.post("/promotions/banners", payload);
