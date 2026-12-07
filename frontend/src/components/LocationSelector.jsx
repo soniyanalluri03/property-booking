@@ -339,7 +339,7 @@ export default function LocationSelector({
       longitude: Number(selected.longitude),
     };
 
-    localStorage.setItem("tripalt_location", JSON.stringify(locationToSave));
+    localStorage.setItem("stayluxe_location", JSON.stringify(locationToSave));
 
     onLocationConfirm(locationToSave);
 

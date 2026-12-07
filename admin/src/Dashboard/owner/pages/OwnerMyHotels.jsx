@@ -175,7 +175,7 @@ export default function OwnerMyHotels() {
       new Blob([excelBuffer], {
         type: "application/octet-stream",
       }),
-      `tripalt_my_properties_${Date.now()}.xlsx`,
+      `stayluxe_my_properties_${Date.now()}.xlsx`,
     );
   };
 

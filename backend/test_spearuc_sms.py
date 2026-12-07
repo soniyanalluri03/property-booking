@@ -28,7 +28,7 @@ async def main():
         result = await send_booking_confirmed_sms(
             mobile_number=MOBILE_NUMBER,
             booking_id="TEST123456",
-            details_url="https://tripalt.net/booking/TEST123456",
+            details_url="https://stayluxe.net/booking/TEST123456",
         )
         print("✅ CONFIRMED SMS SUCCESS:", result)
     except Exception as error:
@@ -40,7 +40,7 @@ async def main():
         result = await send_booking_cancelled_sms(
             mobile_number=MOBILE_NUMBER,
             booking_id="TEST123456",
-            details_url="https://tripalt.net/booking/TEST123456",
+            details_url="https://stayluxe.net/booking/TEST123456",
         )
         print("✅ CANCELLED SMS SUCCESS:", result)
     except Exception as error:

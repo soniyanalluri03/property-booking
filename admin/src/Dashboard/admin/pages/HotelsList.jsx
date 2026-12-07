@@ -134,7 +134,7 @@ export default function HotelsList() {
     const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
     saveAs(
       new Blob([excelBuffer], { type: "application/octet-stream" }),
-      `tripalt_properties_${Date.now()}.xlsx`,
+      `stayluxe_properties_${Date.now()}.xlsx`,
     );
   };
 

@@ -73,7 +73,7 @@ async def upload_image(
         result = await run_in_threadpool(
             cloudinary.uploader.upload,
             io.BytesIO(data),
-            folder="tripalt/images",
+            folder="stayluxe/images",
             public_id=public_id,
             resource_type="image",
             overwrite=False,

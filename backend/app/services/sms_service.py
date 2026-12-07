@@ -120,7 +120,7 @@ async def send_otp_sms(
         )
 
     message = (
-        f"Your TRIPALT OTP is {otp}. It is valid for 2 minutes. Please do not share this OTP with anyone. - www.tripalt.net"
+        f"Your TRIPALT OTP is {otp}. It is valid for 2 minutes. Please do not share this OTP with anyone. - www.stayluxe.net"
     )
 
     await send_sms(

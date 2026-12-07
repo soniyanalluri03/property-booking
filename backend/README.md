@@ -5,13 +5,13 @@ Backend matched to the uploaded TripAlt React frontend. It provides PostgreSQL p
 ## 1. PostgreSQL
 
 ```sql
-CREATE DATABASE tripalt_db;
+CREATE DATABASE stayluxe_db;
 ```
 
 ## 2. Setup (Windows)
 
 ```bat
-cd tripalt_backend
+cd stayluxe_backend
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
@@ -26,7 +26,7 @@ Open `http://localhost:8000/docs`.
 
 ## 3. Frontend configuration
 
-Create `tripalt_frontend-main/.env`:
+Create `stayluxe_frontend-main/.env`:
 
 ```env
 VITE_API_URL=http://localhost:8000/api/v1

@@ -26,7 +26,7 @@ const NavBar = () => {
   const [propertyTypesLoading, setPropertyTypesLoading] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(() => {
     try {
-      const saved = localStorage.getItem("tripalt_location");
+      const saved = localStorage.getItem("stayluxe_location");
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
