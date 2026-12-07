@@ -392,7 +392,7 @@ const confirmedBookings =
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#078BDA]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />TRIPALT SUPER ADMINISTRATION
+            <span className="h-1.5 w-1.5 rounded-full bg-[#078BDA]" />stayluxe SUPER ADMINISTRATION
           </p>
 
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">

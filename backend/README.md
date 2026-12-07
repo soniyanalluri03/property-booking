@@ -1,6 +1,6 @@
-# TripAlt FastAPI Backend
+# stayluxe FastAPI Backend
 
-Backend matched to the uploaded TripAlt React frontend. It provides PostgreSQL persistence, JWT role-based access, customer OTP login, hotel/room/inventory management, booking calculations, coupons, banners, reviews, uploads, dashboard metrics, and Swagger documentation.
+Backend matched to the uploaded stayluxe React frontend. It provides PostgreSQL persistence, JWT role-based access, customer OTP login, hotel/room/inventory management, booking calculations, coupons, banners, reviews, uploads, dashboard metrics, and Swagger documentation.
 
 ## 1. PostgreSQL
 

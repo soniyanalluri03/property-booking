@@ -180,13 +180,13 @@ export default function BookingDetails() {
           <div className="relative">
             <img
               src={image || "/images/h1room.jpeg"}
-              alt={property?.name || "TripAlt property"}
+              alt={property?.name || "stayluxe property"}
               className="h-52 w-full object-cover sm:h-72"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">
-                Your TripAlt Stay
+                Your stayluxe Stay
               </p>
               <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
                 {property?.name || `Property ${booking.property_id}`}

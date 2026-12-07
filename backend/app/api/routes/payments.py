@@ -343,7 +343,7 @@ async def verify_razorpay_payment(
                 property_name=(
                     property_row.name
                     if property_row
-                    else "TripAlt Property"
+                    else "stayluxe Property"
                 ),
                 check_in=booking.check_in,
                 check_out=booking.check_out,

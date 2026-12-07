@@ -398,7 +398,7 @@ export default function OwnerBookings() {
       new Blob([data], {
         type: "application/octet-stream",
       }),
-      `TripAlt_Owner_Bookings_${Date.now()}.xlsx`,
+      `stayluxe_Owner_Bookings_${Date.now()}.xlsx`,
     );
   };
 

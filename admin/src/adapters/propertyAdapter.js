@@ -53,7 +53,7 @@ export function adaptReview(review = {}) {
   return {
     ...review,
     id: review.id,
-    user: review.user || "TripAlt Guest",
+    user: review.user || "stayluxe Guest",
     rating: toNumber(review.rating),
     title: review.title || "",
     comment: review.comment || "",

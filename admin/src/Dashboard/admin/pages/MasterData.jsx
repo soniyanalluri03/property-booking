@@ -210,7 +210,7 @@ export default function MasterData() {
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-[#20244c] sm:text-4xl">Master Data</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-            Manage countries, locations, property types, amenities, and payment methods used throughout TripAlt.
+            Manage countries, locations, property types, amenities, and payment methods used throughout stayluxe.
           </p>
         </div>
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">

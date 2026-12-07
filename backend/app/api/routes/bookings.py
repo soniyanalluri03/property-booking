@@ -1533,7 +1533,7 @@ async def update_booking_status(
                         property_name=(
                             property_row.name
                             if property_row
-                            else "TripAlt Property"
+                            else "stayluxe Property"
                         ),
                         check_in=booking.check_in,
                         check_out=booking.check_out,

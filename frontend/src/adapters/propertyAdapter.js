@@ -113,7 +113,7 @@ export function adaptReview(review = {}) {
 
     id: review.id,
 
-    user: review.user || "TripAlt Guest",
+    user: review.user || "stayluxe Guest",
 
     rating: toNumber(review.rating),
 

@@ -9,7 +9,7 @@ from app.models.entities import User, UserRole, UserStatus
 
 
 async def main():
-    print("TripAlt Super Admin Bootstrap")
+    print("stayluxe Super Admin Bootstrap")
     print()
 
     name = input("Name: ").strip()

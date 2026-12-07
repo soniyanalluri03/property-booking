@@ -179,7 +179,7 @@ function SidebarContent({ collapsed }) {
 >
   <img
     src={collapsed ? "/icon.png" : "/logo.png"}
-    alt="TripAlt"
+    alt="stayluxe"
     onClick={() => navigate("/owner/dashboard")}
     className={`cursor-pointer object-contain ${
       collapsed ? "w-6" : "h-10"

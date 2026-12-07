@@ -803,7 +803,7 @@ export default function HotelDetails() {
         await navigator.share({
           title: hotel.name,
 
-          text: `Check out ${hotel.name} on TripAlt`,
+          text: `Check out ${hotel.name} on stayluxe`,
 
           url,
         });

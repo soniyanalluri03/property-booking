@@ -97,7 +97,7 @@ function PublicBookingTicket() {
           err.response?.status === 403
         ) {
           setError(
-            "This booking link could not be accessed. Please contact TripAlt support.",
+            "This booking link could not be accessed. Please contact stayluxe support.",
           );
         } else {
           setError(
@@ -128,7 +128,7 @@ function PublicBookingTicket() {
     booking?.property_name ||
     booking?.hotel_name ||
     property?.name ||
-    "Your TripAlt Stay";
+    "Your stayluxe Stay";
 
   const location = [
     property?.area || booking?.area,
@@ -226,7 +226,7 @@ function PublicBookingTicket() {
             <p className="mt-5 text-sm text-slate-500">
               Need help?{" "}
               <Link to="/contact" className="font-semibold text-[#078BDA]">
-                Contact TripAlt
+                Contact stayluxe
               </Link>
             </p>
           </section>
@@ -414,7 +414,7 @@ function PublicBookingTicket() {
                 <div className="mt-6 text-center">
                   <p className="text-sm text-slate-500">
                     Thank you for choosing{" "}
-                    <span className="font-bold text-[#20244C]">TripAlt</span>.
+                    <span className="font-bold text-[#20244C]">stayluxe</span>.
                   </p>
                   <Link
                     to="/"
@@ -427,7 +427,7 @@ function PublicBookingTicket() {
             </section>
 
             <p className="mt-5 text-center text-xs leading-5 text-slate-400">
-              This page displays booking information provided by TripAlt. If any
+              This page displays booking information provided by stayluxe. If any
               details appear incorrect, please contact our support team.
             </p>
           </>

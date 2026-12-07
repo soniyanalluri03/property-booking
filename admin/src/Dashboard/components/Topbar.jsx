@@ -274,7 +274,7 @@ export default function Topbar({
 
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-white">
-              {user?.name || "TripAlt User"}
+              {user?.name || "stayluxe User"}
             </p>
 
             <p className="mt-1 text-xs font-medium text-white/70">

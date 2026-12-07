@@ -120,7 +120,7 @@ async def send_otp_sms(
         )
 
     message = (
-        f"Your TRIPALT OTP is {otp}. It is valid for 2 minutes. Please do not share this OTP with anyone. - www.stayluxe.net"
+        f"Your stayluxe OTP is {otp}. It is valid for 2 minutes. Please do not share this OTP with anyone. - www.stayluxe.net"
     )
 
     await send_sms(
@@ -140,7 +140,7 @@ async def send_booking_confirmed_sms(
     message = (
         f"Confirmed ! Booking ID : {booking_id}\n"
         f"Click for the details : {details_url}\n"
-        "-TripAlt"
+        "-stayluxe"
     )
 
     await send_sms(
@@ -160,7 +160,7 @@ async def send_booking_cancelled_sms(
     message = (
         f"Cancelled ! Booking ID : {booking_id}\n"
         f"Click for the details : {details_url}\n"
-        "- TripAlt"
+        "- stayluxe"
     )
 
     await send_sms(

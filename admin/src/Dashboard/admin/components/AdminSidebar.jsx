@@ -295,7 +295,7 @@ function SidebarContent({ collapsed }) {
               ? "/icon.png"
               : "/logo_footer.png"
           }
-          alt="TripAlt"
+          alt="stayluxe"
           onClick={() =>
             navigate("/dashboard")
           }

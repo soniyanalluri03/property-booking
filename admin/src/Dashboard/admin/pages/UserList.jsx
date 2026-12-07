@@ -148,7 +148,7 @@ export default function UserList() {
               Users
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-              Manage TripAlt customer accounts, review verification status, and maintain user records.
+              Manage stayluxe customer accounts, review verification status, and maintain user records.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">

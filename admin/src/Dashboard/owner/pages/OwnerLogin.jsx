@@ -65,7 +65,7 @@ export default function OwnerLogin() {
             <div className="mx-auto mb-3 flex w-30 items-center justify-center">
               <img
                 src="/logo.png"
-                alt="TripAlt icon"
+                alt="stayluxe icon"
                 className="h-full w-full object-contain"
               />
             </div>
@@ -231,7 +231,7 @@ export default function OwnerLogin() {
           </div>
 
           <p className="mt-7 text-center text-xs text-gray-400">
-            © {new Date().getFullYear()} TripAlt. All rights reserved.
+            © {new Date().getFullYear()} stayluxe. All rights reserved.
           </p>
         </div>
       </div>

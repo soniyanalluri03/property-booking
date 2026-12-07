@@ -163,7 +163,7 @@ export default function Coupons() {
             Coupons & Offers
           </h1>
           <p className="mt-2 text-sm leading-6 text-slate-500">
-            Create discounts and manage promotional codes for TripAlt customers.
+            Create discounts and manage promotional codes for stayluxe customers.
           </p>
         </div>
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
@@ -223,7 +223,7 @@ export default function Coupons() {
         <div className="grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:p-7">
           <div>
             <label className={labelClass}>Coupon code <span className="text-[#078BDA]">*</span></label>
-            <input className={inputClass} placeholder="e.g. TRIPALT20" value={couponForm.code} onChange={(e) => updateField("code", e.target.value.toUpperCase())} />
+            <input className={inputClass} placeholder="e.g. stayluxe20" value={couponForm.code} onChange={(e) => updateField("code", e.target.value.toUpperCase())} />
           </div>
           <div>
             <label className={labelClass}>Discount type</label>

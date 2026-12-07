@@ -28,7 +28,7 @@ const menuGroups = [
   ],
   [
     { label: "Explore Properties", icon: FaCalendarAlt, path: "/properties/resort" },
-    { label: "About TripAlt", icon: FaQuestionCircle, path: "/about_us" },
+    { label: "About stayluxe", icon: FaQuestionCircle, path: "/about_us" },
     { label: "Contact", icon: FaPhoneAlt, path: "/contact" },
   ],
 ];
@@ -41,7 +41,7 @@ export default function MobileProfile() {
     user?.full_name ||
     user?.name ||
     user?.username ||
-    "TripAlt Traveller";
+    "stayluxe Traveller";
 
   const initial = userName.charAt(0).toUpperCase();
 

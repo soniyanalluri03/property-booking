@@ -301,7 +301,7 @@ if (missingFields.length > 0) {
         key: order.key_id,
         amount: order.amount,
         currency: order.currency,
-        name: "TripAlt",
+        name: "stayluxe",
         description: `Booking ${created.booking_number}`,
         order_id: order.order_id,
 

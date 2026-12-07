@@ -328,7 +328,7 @@ export default function AdminBookings() {
       new Blob([data], {
         type: "application/octet-stream",
       }),
-      `TripAlt_Bookings_${Date.now()}.xlsx`,
+      `stayluxe_Bookings_${Date.now()}.xlsx`,
     );
   };
 
