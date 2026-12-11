@@ -9,7 +9,7 @@ import loginBg from "../../../public/login.png";
 export default function AdminLogin() {
   const { login } = useAdminAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({ email: "admin@gmail.com", password: "Admin@123" });
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [alert, setAlert] = useState({
@@ -111,7 +111,7 @@ export default function AdminLogin() {
                     setForm((p) => ({ ...p, email: e.target.value }))
                   }
                   className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-sm text-[#20244c] outline-none transition-all placeholder:text-gray-400 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
-                  placeholder="Enter your email"
+                  placeholder="admin@gmail.com"
                 />
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function AdminLogin() {
                     setForm((p) => ({ ...p, password: e.target.value }))
                   }
                   className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-12 text-sm text-[#20244c] outline-none transition-all placeholder:text-gray-400 focus:border-[#078BDA] focus:bg-white focus:ring-4 focus:ring-[#078BDA]/10"
-                  placeholder="Enter your password"
+                  placeholder="Admin@123"
                 />
 
                 <button

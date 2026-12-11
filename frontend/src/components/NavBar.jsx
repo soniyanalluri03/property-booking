@@ -1,4 +1,3 @@
-
 import { useState, useRef, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
@@ -12,13 +11,10 @@ import {
   FiX,
   FiMapPin,
   FiArrowUpRight,
+  FiShield,
 } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
-import {
-  getStoredUser,
-  logoutUser,
-  getPropertyTypes,
-} from "../api";
+import { getStoredUser, logoutUser, getPropertyTypes } from "../api";
 import LocationSelector from "./LocationSelector";
 
 const NavBar = () => {
@@ -55,7 +51,7 @@ const NavBar = () => {
         const data = await getPropertyTypes();
 
         setPropertyTypes(
-          Array.isArray(data) ? data : data?.items || data?.data || []
+          Array.isArray(data) ? data : data?.items || data?.data || [],
         );
       } catch (error) {
         console.error("Failed to load property types:", error);
@@ -71,10 +67,7 @@ const NavBar = () => {
   // Close profile dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (
-        profileRef.current &&
-        !profileRef.current.contains(event.target)
-      ) {
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
         setProfileOpen(false);
       }
     };
@@ -113,10 +106,7 @@ const NavBar = () => {
 
   const userEmail = currentUser?.email || "";
 
-  const userInitial = userName
-    .trim()
-    .charAt(0)
-    .toUpperCase();
+  const userInitial = userName.trim().charAt(0).toUpperCase();
 
   const isActiveProperty = (value) =>
     location.pathname === `/properties/${value}`;
@@ -151,15 +141,11 @@ const NavBar = () => {
   return (
     <nav className="fixed top-0 left-0 z-[1000] w-full px-3 sm:px-5 lg:px-8 pt-3">
       <div className="max-w-[1440px] mx-auto">
-
         {/* MAIN NAVBAR */}
         <div className="relative bg-white/95 backdrop-blur-2xl border border-slate-200/80 rounded-2xl shadow-[0_8px_35px_rgba(20,43,80,0.09)]">
-
           <div className="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-7 py-3">
-
             {/* LOGO + LOCATION */}
             <div className="flex items-center gap-5 lg:gap-8 min-w-0">
-
               <button
                 onClick={() => navigateTo("/")}
                 className="flex-shrink-0"
@@ -182,11 +168,8 @@ const NavBar = () => {
 
             {/* DESKTOP PROPERTY NAVIGATION */}
             <div className="hidden md:flex items-center justify-center gap-1 lg:gap-2">
-
               {propertyTypesLoading ? (
-                <span className="text-sm text-slate-400 px-4">
-                  Loading...
-                </span>
+                <span className="text-sm text-slate-400 px-4">Loading...</span>
               ) : (
                 propertyTypes.map((type) => {
                   const active = isActiveProperty(type.value);
@@ -194,9 +177,7 @@ const NavBar = () => {
                   return (
                     <button
                       key={type.value}
-                      onClick={() =>
-                        navigateTo(`/properties/${type.value}`)
-                      }
+                      onClick={() => navigateTo(`/properties/${type.value}`)}
                       className={`relative px-3 lg:px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
                         active
                           ? "bg-[#EFF6FF] text-[#2685E8]"
@@ -216,6 +197,16 @@ const NavBar = () => {
 
             {/* PROFILE / LOGIN */}
             <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+              <a
+                href="https://property-booking-zmy1.vercel.app/dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#142B50] text-[#142B50] text-sm font-semibold hover:bg-[#EFF6FF] hover:border-[#2685E8] hover:text-[#2685E8] transition-all duration-300 whitespace-nowrap"
+              >
+                <FiShield className="text-base" />
+                Admin Login
+                <FiArrowUpRight className="text-sm" />
+              </a>
 
               {!currentUser && (
                 <button
@@ -229,7 +220,6 @@ const NavBar = () => {
 
               {currentUser && (
                 <div ref={profileRef} className="relative">
-
                   {/* PROFILE TRIGGER */}
                   <button
                     type="button"
@@ -242,9 +232,7 @@ const NavBar = () => {
                   >
                     <div className="w-10 h-10 rounded-full bg-[#142B50] text-white flex items-center justify-center text-sm font-bold shadow-sm">
                       {userInitial || <FaUserCircle />}
-                    </div>                 
-
-                    
+                    </div>
                   </button>
 
                   {/* CLEAN PROFILE DROPDOWN */}
@@ -322,7 +310,6 @@ const NavBar = () => {
                 <FiMenu className="text-xl" />
               )}
             </button>
-
           </div>
 
           {/* MOBILE NAVIGATION */}
@@ -334,7 +321,6 @@ const NavBar = () => {
             }`}
           >
             <div className="p-4 sm:p-5 space-y-5">
-
               {/* MOBILE LOCATION */}
               <div className="lg:hidden">
                 <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-slate-400 mb-3">
@@ -360,9 +346,7 @@ const NavBar = () => {
                     return (
                       <button
                         key={type.value}
-                        onClick={() =>
-                          navigateTo(`/properties/${type.value}`)
-                        }
+                        onClick={() => navigateTo(`/properties/${type.value}`)}
                         className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                           active
                             ? "bg-[#EFF6FF] text-[#2685E8] border border-blue-100"
@@ -406,7 +390,17 @@ const NavBar = () => {
                   <FiArrowUpRight />
                 </button>
               )}
-
+              <a
+                href="https://property-booking-zmy1.vercel.app/dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-[#142B50] text-[#142B50] text-sm font-semibold hover:bg-[#EFF6FF] hover:text-[#2685E8] transition-all duration-300"
+              >
+                <FiShield className="text-lg" />
+                Admin Login
+                <FiArrowUpRight />
+              </a>
               {/* MOBILE MENU LINKS */}
               <div className="border-t border-slate-100 pt-3 space-y-1">
                 {profileLinks.map((item) => {
@@ -441,10 +435,8 @@ const NavBar = () => {
                   Stay Better. Live Luxuriously.
                 </p>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
     </nav>
